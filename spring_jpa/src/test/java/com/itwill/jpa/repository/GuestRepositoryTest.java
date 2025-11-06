@@ -32,11 +32,12 @@ public class GuestRepositoryTest {
     @DisplayName("방명록찾기")
     @Test
     void select(){
+        
         System.out.println("--------findById----------");
         Optional<Guest> guestOptional =  guestRepository.findById(1L);
         if(guestOptional.isPresent()){
             Guest guest=guestOptional.get();
-            System.out.println(guest);
+            System.out.println("### "+guest);
         }else{
             System.out.println("guest 없다.");
         }

@@ -2,6 +2,7 @@ package com.itwill.jpa.entity;
 
 import java.sql.Date;
 
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
@@ -32,6 +33,7 @@ public class Guest {
 	private String guestName;
 
 	@CreationTimestamp//JPA insert시 자동삽입
+	@ColumnDefault(value = "sysdate")
 	private Date guestDate;
 
 	private String guestEmail;
