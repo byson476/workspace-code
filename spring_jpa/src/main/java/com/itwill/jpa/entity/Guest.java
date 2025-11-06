@@ -2,8 +2,12 @@ package com.itwill.jpa.entity;
 
 import java.sql.Date;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -20,10 +24,14 @@ import lombok.NoArgsConstructor;
 @Table(name="guest")
 public class Guest {
 	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long guestNo;
 	@Column(name="guestName",length = 50)
 	private String guestName;
+
+	@CreationTimestamp//JPA insert시 자동삽입
 	private Date guestDate;
+
 	private String guestEmail;
 	private String guestHomepage;
 	private String guestTitle;
