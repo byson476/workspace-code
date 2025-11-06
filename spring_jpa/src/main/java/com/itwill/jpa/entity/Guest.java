@@ -9,6 +9,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -22,9 +23,10 @@ import lombok.NoArgsConstructor;
 
 @Entity(name = "guest")
 @Table(name="guest")
+@SequenceGenerator(name="GUEST_SEQ",initialValue = 1,allocationSize = 1)
 public class Guest {
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "GUEST_SEQ")
 	private Long guestNo;
 	@Column(name="guestName",length = 50)
 	private String guestName;
