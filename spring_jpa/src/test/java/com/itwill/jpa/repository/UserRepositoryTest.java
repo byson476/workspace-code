@@ -58,40 +58,27 @@ public class UserRepositoryTest {
         System.out.println(">>>"+userRepository.findByNameLike("%경호%"));
         System.out.println(">>>"+userRepository.findByNameLike("김경호_"));
     }
-
-  
+ 
 
     @Test
     void testFindByNameOrderByUserIdDesc() {
-
+          System.out.println(">>>"+userRepository.findByNameOrderByUserIdDesc("김경호20"));
     }
-
-   
-
     @Test
     void testFindFirst1ByNameOrderByUserIdDesc() {
-
     }
-
     @Test
     void testFindTop10ByNameOrderByUserIdDesc() {
-
     }
-
     @Test
     void testFindTop1ByNameOrderByUserIdDesc() {
-
     }
-
     @Test
     void testFindTop2ByNameOrderByUserIdDesc() {
-
     }
 
     @Test
     void testFindTop3ByNameOrderByUserIdDesc() {
-
     }
-
     
 }
