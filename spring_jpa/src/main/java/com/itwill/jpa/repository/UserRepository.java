@@ -31,7 +31,7 @@ public interface UserRepository extends JpaRepository<User,String>{
 	List<User> findByNameEndingWith(String name);
 	List<User> findByNameLike(String name);
 
-	@Query(value = "select * from userinfo where name=? or email=?",nativeQuery = true)
+	@Query(value = "select * from userinfo where name=?1 or email=?2",nativeQuery = true)
 	List<User> findByNameOrEmailSQL(String name,String email);
 
 
