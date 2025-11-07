@@ -92,6 +92,7 @@ public class UserRepositoryTest {
         System.out.println(">>> "+userRepository.findByNameOrEmailSQL("김경호1", "guard1@gmail.com"));
 
     }
+    
 
     
 }
