@@ -1,6 +1,36 @@
 package com.itwill.jpa.repository;
 
-public interface UserRepository {
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.itwill.jpa.entity.User;
+
+public interface UserRepository extends JpaRepository<User,String>{
+
+	List<User> findByName(String name);
+	List<User> searchByName(String name);
+	List<User> readByName(String name);
+	List<User> getByName(String name);
+
+	List<User> findByNameAndEmail(String name,String email);
+	List<User> findByNameOrEmail(String name,String email);
+
+	//limit order
+	List<User> findByNameOrderByUserIdDesc(String name);
+	List<User> findFirst1ByNameOrderByUserIdDesc(String name);
+	List<User> findTop1ByNameOrderByUserIdDesc(String name);
+	List<User> findTop2ByNameOrderByUserIdDesc(String name);
+	List<User> findTop3ByNameOrderByUserIdDesc(String name);
+	List<User> findTop10ByNameOrderByUserIdDesc(String name);
+	
+	//like
+	List<User> findByNameContains(String name);
+	List<User> findByNameStartingWith(String name);
+	List<User> findByNameEndingWith(String name);
+	List<User> findByNameLike(String name);
+
+
 
 	/*
 	 * JPQL(Java Persistence Query Language)
