@@ -1,0 +1,70 @@
+package com.itwill.jpa.relation.repository;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
+
+import com.itwill.jpa.relation.SpringJpaRelationApplicationTests;
+
+import jakarta.transaction.Transactional;
+
+@SpringBootTest
+public class ProviderRepositoryTest extends SpringJpaRelationApplicationTests {
+
+	@DisplayName("2-1.공급자+제품들저장")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void providerWithProductsSave1() {
+
+		/*
+		 * 연관설정
+		 * Provider --> Product
+		 * Product --> Provider
+		 * OWNER TABLE(X)
+		 */
+
+	}
+
+	@DisplayName("2-2.공급자+제품들저장")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void providerWithProductsSave2() {
+
+		/*
+		 * 연관설정
+		 * Provider --> Product
+		 * Product --> Provider
+		 * OWNER TABLE(X)
+		 */
+
+	}
+
+	@DisplayName("3.공급자+제품들읽기")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void providerWithProductsRead() {
+
+	}
+
+	@DisplayName("4.공급자+제품들삭제")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void providerWithProductsDelete() {
+		System.out.println("----부모엔티티삭제시자식엔티티도같이삭제[CascadeType.REMOVE]------");
+
+	}
+
+	@DisplayName("5.공급자삭제 제품FK null")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void providerDelete() {
+		System.out.println("----부모엔티티삭제시자식엔티티도같이안삭제[CascadeType.REMOVE]------");
+
+	}
+}

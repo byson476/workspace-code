@@ -1,0 +1,76 @@
+package com.itwill.jpa.relation.repository;
+
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
+
+import jakarta.transaction.Transactional;
+
+@SpringBootTest
+public class ProductRepositoryTest {
+
+	@DisplayName("1.제품+제품상세 저장")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void productWithProductDetailSave() {
+		/*
+		 * 연관관계설정(OWNER테이블아닌경우)
+		 * Product에 ProductDetail set
+		 * ProductDetail에 Product set
+		 */
+
+	}
+
+	@DisplayName("2.제품+제품상세 읽기")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void productWithProductDetailRead() {
+		/*
+		 * 연관관계설정(OWNER테이블아닌경우)
+		 * Product-->ProductDetail
+		 */
+		System.out.println("--------------productWithProductDetailRead-------------------");
+
+	}
+
+	@Disabled
+	@DisplayName("3-1.제품+카테고리 저장1")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void productWithCategorySave1() {
+
+		/*
+		 * 연관관계설정
+		 * Product-->Category[OWNER테이블인경우]
+		 */
+
+	}
+
+	/*******************************************************/
+	@Disabled
+	@DisplayName("3-2.제품+카테고리 저장2")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void productWithCategorySave2() {
+
+	}
+
+	/*******************************************************/
+
+	/**************** product :category ********************/
+	@Test
+	@DisplayName("5.제품+카테고리읽기")
+	@Transactional
+	@Rollback(false)
+	void productWithCategoryRead() {
+		System.out.println("-------------5.제품+카테고리읽기[FetchType=LAZY]----------------");
+
+	}
+
+}
