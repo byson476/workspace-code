@@ -1,28 +1,28 @@
-# spring:
-#   sql:
-#     init:
-#       continue-on-error: 'false'
-#       mode: never
-#       data-locations: classpath:data-insert.sql
-#   datasource:
-#     username: jpa
-#     url: jdbc:oracle:thin:@localhost:1521:XE
-#     password: jpa
-#   jpa:
-#     properties:
-#       hibernate:
-#         format_sql: 'true'
-#     defer-datasource-initialization: 'true'
-#     hibernate:
-#       ddl-auto: 'create '
-#     show-sql: 'true'
-# logging:
-#   level:
-#     org:
-#       hibernate:
-#         orm:
-#           jdbc:
-#             bind: trace
-#         type:
-#           descriptor:
-#             sql: trace
+spring:
+  sql:
+    init:
+      continue-on-error: 'false'
+      mode: never
+      data-locations: classpath:data-insert.sql
+  datasource:
+    username: jpa
+    url: jdbc:oracle:thin:@localhost:1521:XE
+    password: jpa
+  jpa:
+    properties:
+      hibernate:
+        format_sql: 'true'
+    defer-datasource-initialization: 'true'
+    hibernate:
+      ddl-auto: 'create '
+    show-sql: 'true'
+logging:
+  level:
+    org:
+      hibernate:
+        orm:
+          jdbc:
+            bind: trace
+        type:
+          descriptor:
+            sql: trace
