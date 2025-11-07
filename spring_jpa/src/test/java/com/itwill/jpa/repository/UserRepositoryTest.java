@@ -40,20 +40,23 @@ public class UserRepositoryTest {
     void testFindByNameOrEmail() {
          System.out.println(">>>"+userRepository.findByNameOrEmail("김경호1","guard2@gmail.com"));
     }
-
     @Test
     void testFindByNameContains() {
-
+         System.out.println(">>>"+userRepository.findByNameContains("김경호1"));
     }
-
+     @Test
+    void testFindByNameStartingWith() {
+         System.out.println(">>>"+userRepository.findByNameStartingWith("김경호1"));
+    }
     @Test
     void testFindByNameEndingWith() {
-
+        System.out.println(">>>"+userRepository.findByNameEndingWith("김경호1"));
     }
 
     @Test
     void testFindByNameLike() {
-
+        System.out.println(">>>"+userRepository.findByNameLike("%경호%"));
+        System.out.println(">>>"+userRepository.findByNameLike("김경호_"));
     }
 
   
@@ -63,10 +66,7 @@ public class UserRepositoryTest {
 
     }
 
-    @Test
-    void testFindByNameStartingWith() {
-
-    }
+   
 
     @Test
     void testFindFirst1ByNameOrderByUserIdDesc() {
