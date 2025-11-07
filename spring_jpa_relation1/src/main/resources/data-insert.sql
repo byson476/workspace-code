@@ -2,7 +2,7 @@ INSERT INTO
     category (id, code, name)
 VALUES (
         category_seq.nextval,
-        'FICTION',
+        '01',
         '소설'
     );
 
@@ -10,7 +10,7 @@ INSERT INTO
     category (id, code, name)
 VALUES (
         category_seq.nextval,
-        'ESSAY',
+        '02',
         '에세이'
     );
 
@@ -18,23 +18,51 @@ INSERT INTO
     category (id, code, name)
 VALUES (
         category_seq.nextval,
-        'ENGLISH',
-        '영어일반'
+        '03',
+        '요리'
     );
 
 INSERT INTO
     category (id, code, name)
 VALUES (
         category_seq.nextval,
-        'ENGLISH BUSINESS ',
-        '비지니스영어'
+        '04',
+        '컴퓨터/IT'
     );
 
-insert into provider (id, name) values (provider_seq.nextval, '삼송출판사');
+INSERT INTO
+    category (id, code, name)
+VALUES (
+        category_seq.nextval,
+        '05',
+        '여행'
+    );
 
-insert into provider (id, name) values ( provider_seq.nextval, '오릴리출판사' );
+insert into
+    provider (id, name)
+values (provider_seq.nextval, '문학동네');
 
-insert into provider (id, name) values ( provider_seq.nextval, '아이티윌출판사' );
+insert into
+    provider (id, name)
+values (provider_seq.nextval, '창비');
+
+insert into
+    provider (id, name)
+values (provider_seq.nextval, '길벗');
+
+insert into
+    provider (id, name)
+values (
+        provider_seq.nextval,
+        '이지스퍼블리싱'
+    );
+
+insert into
+    provider (id, name)
+values (
+        provider_seq.nextval,
+        '아이티윌출판사'
+    );
 
 insert into
     product (
@@ -47,9 +75,9 @@ insert into
     )
 values (
         product_seq.nextval,
-        '모순',
-        3000,
-        34,
+        '안녕이라그랬어',
+        15120,
+        300,
         1,
         1
     );
@@ -65,9 +93,9 @@ insert into
     )
 values (
         product_seq.nextval,
-        '철도원3대',
-        2000,
-        45,
+        '혼모노노',
+        16200,
+        500,
         1,
         1
     );
@@ -83,9 +111,9 @@ insert into
     )
 values (
         product_seq.nextval,
-        '삼체세트',
-        2500,
-        56,
+        '소년이온다',
+        13500,
+        250,
         1,
         1
     );
@@ -101,9 +129,9 @@ insert into
     )
 values (
         product_seq.nextval,
-        '길 떠나기 그리고 걷기',
-        2200,
-        12,
+        '우리의낙원에서만나자',
+        17550,
+        550,
         2,
         2
     );
@@ -119,18 +147,108 @@ insert into
     )
 values (
         product_seq.nextval,
-        '우미의 사랑별 편지',
-        1200,
-        23,
+        '단 한 번의 삶',
+        15120,
+        250,
         2,
         2
+    );
+
+insert into
+    product (
+        id,
+        name,
+        price,
+        stock,
+        category_id,
+        provider_id
+    )
+values (
+        product_seq.nextval,
+        '삐뽀삐뽀 119 이유식',
+        17010,
+        250,
+        3,
+        2
+    );
+
+insert into
+    product (
+        id,
+        name,
+        price,
+        stock,
+        category_id,
+        provider_id
+    )
+values (
+        product_seq.nextval,
+        '뿐이 토핑 이유식',
+        26820,
+        100,
+        3,
+        3
+    );
+
+insert into
+    product (
+        id,
+        name,
+        price,
+        stock,
+        category_id,
+        provider_id
+    )
+values (
+        product_seq.nextval,
+        '자바프로그래밍',
+        45000,
+        250,
+        4,
+        3
+    );
+
+insert into
+    product (
+        id,
+        name,
+        price,
+        stock,
+        category_id,
+        provider_id
+    )
+values (
+        product_seq.nextval,
+        'JPA프로그래밍',
+        54000,
+        100,
+        4,
+        4
+    );
+
+insert into
+    product (
+        id,
+        name,
+        price,
+        stock,
+        category_id,
+        provider_id
+    )
+values (
+        product_seq.nextval,
+        'Mybatis프로그래밍',
+        34000,
+        100,
+        4,
+        4
     );
 
 insert into
     product_detail (id, description, product_id)
 values (
         product_detail_seq.nextval,
-        '진짜모순이네요~~',
+        '안녕이라그랬어 책의상세',
         1
     );
 
@@ -138,7 +256,7 @@ insert into
     product_detail (id, description, product_id)
 values (
         product_detail_seq.nextval,
-        '철도원3대좋아요',
+        '혼모노노 상세',
         2
     );
 
@@ -146,6 +264,6 @@ insert into
     product_detail (id, description, product_id)
 values (
         product_detail_seq.nextval,
-        '삼체세트좋아요',
+        '소년이온다상세',
         3
     );
