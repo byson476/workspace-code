@@ -60,4 +60,8 @@ public interface UserRepository extends JpaRepository<User,String>{
 	@Query(value = "select u from User u where u.name=:name or u.email =:email")
 	List<User> findByNameOrEmailJPQL2(@Param("name") String name,@Param("email") String email);
 
+
+	@Query(value = "select new com.itwill.jpa.entity.User(u.userId,u.password,u.name,u.email) from User u where u.name=:name or u.email =:email")
+	List<User> findByNameOrEmailJPQL3(@Param("name") String name,@Param("email") String email);
+
 }

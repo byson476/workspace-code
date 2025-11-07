@@ -92,7 +92,11 @@ public class UserRepositoryTest {
         System.out.println(">>> "+userRepository.findByNameOrEmailSQL("김경호1", "guard1@gmail.com"));
 
     }
-    
+    @Test
+    void jpql(){
+        //System.out.println(">>> "+userRepository.findByNameOrEmailJPQL1("김경호1", "guard1@gmail.com"));
+        System.out.println(">>> "+userRepository.findByNameOrEmailJPQL2("김경호1", "guard1@gmail.com"));
+    }
 
     
 }
