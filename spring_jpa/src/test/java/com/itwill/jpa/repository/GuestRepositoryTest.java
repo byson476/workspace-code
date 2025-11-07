@@ -75,4 +75,12 @@ public class GuestRepositoryTest {
         guestRepository.save(guest1);
     }
 
+
+    @DisplayName("사용자정의메쏘드")
+    @Test
+    void customMethod() throws Exception{
+        System.out.println(">>> "+guestRepository.findByGuestSuperName("guest1"));
+    }
+
+
 }
