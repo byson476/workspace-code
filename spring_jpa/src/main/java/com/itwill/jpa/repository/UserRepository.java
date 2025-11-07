@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.itwill.jpa.dto.UserDTO;
 import com.itwill.jpa.entity.User;
 
 public interface UserRepository extends JpaRepository<User,String>{
@@ -61,7 +62,7 @@ public interface UserRepository extends JpaRepository<User,String>{
 	List<User> findByNameOrEmailJPQL2(@Param("name") String name,@Param("email") String email);
 
 
-	@Query(value = "select new com.itwill.jpa.entity.User(u.userId,u.password,u.name,u.email) from User u where u.name=:name or u.email =:email")
-	List<User> findByNameOrEmailJPQL3(@Param("name") String name,@Param("email") String email);
+	@Query(value = "select new com.itwill.jpa.dto.UserDTO(u.userId,u.password,u.name,u.email) from User u where u.name=:name or u.email =:email")
+	List<UserDTO> findByNameOrEmailJPQL3(@Param("name") String name,@Param("email") String email);
 
 }
