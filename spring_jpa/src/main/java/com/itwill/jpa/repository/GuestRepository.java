@@ -16,6 +16,8 @@ public interface GuestRepository extends JpaRepository<Guest,Long> {
     public List<Guest> findByGuestNoLessThanEqual(Long guestNo);
 
     public int removeByGuestEmail(String guestEmail);
+    public int countByGuestEmail(String guestEmail);
+    public boolean existsByGuestEmail(String guestEmail);
 
     
 }

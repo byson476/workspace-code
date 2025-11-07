@@ -61,7 +61,6 @@ public class GuestRepositoryTest {
     @Test
     void delete(){
         guestRepository.deleteById(16L);
-        
     }
 
     @Test
@@ -78,8 +77,21 @@ public class GuestRepositoryTest {
 
     @DisplayName("사용자정의메쏘드")
     @Test
+    @Transactional
+    @Rollback(false)
     void customMethod() throws Exception{
-        System.out.println(">>> "+guestRepository.findByGuestSuperName("guest1"));
+        System.out.println(">>> "+guestRepository.findByGuestName("guest1"));
+        System.out.println(">>> "+guestRepository.findByGuestNameAndGuestEmail("guest1","guest1@gmail.com"));
+        System.out.println(">>> "+guestRepository.findByGuestNameOrGuestEmail("guest1","guest2@gmail.com"));
+        System.out.println(">>> "+guestRepository.findByGuestNoBetween(1L,10L));
+        System.out.println(">>> "+guestRepository.findByGuestNoGreaterThan(10L).size());
+        System.out.println(">>> "+guestRepository.findByGuestNoLessThanEqual(10L).size());
+        System.out.println(">>> "+guestRepository.findByGuestNoLessThanEqual(10L).size());
+        System.out.println("--------removeByGuestEmail-------");
+        System.out.println(">>> "+guestRepository.removeByGuestEmail("guest1@gmail.com"));
+        System.out.println(">>> "+guestRepository.countByGuestEmail("guest1@gmail.com"));
+        System.out.println(">>> "+guestRepository.existsByGuestEmail("guest1@gmail.com"));
+    
     }
 
 
