@@ -3,6 +3,7 @@ package com.itwill.jpa.repository;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import com.itwill.jpa.entity.User;
 
@@ -29,6 +30,9 @@ public interface UserRepository extends JpaRepository<User,String>{
 	List<User> findByNameStartingWith(String name);
 	List<User> findByNameEndingWith(String name);
 	List<User> findByNameLike(String name);
+
+	@Query(value = "select * from userinfo where name=? or email=?",nativeQuery = true)
+	List<User> findByNameOrEmailSQL(String name,String email);
 
 
 

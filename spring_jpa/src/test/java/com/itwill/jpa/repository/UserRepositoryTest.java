@@ -66,19 +66,32 @@ public class UserRepositoryTest {
     }
     @Test
     void testFindFirst1ByNameOrderByUserIdDesc() {
+        System.out.println(">>>"+userRepository.findFirst1ByNameOrderByUserIdDesc("김경호20"));
     }
-    @Test
-    void testFindTop10ByNameOrderByUserIdDesc() {
-    }
-    @Test
+     @Test
     void testFindTop1ByNameOrderByUserIdDesc() {
+         System.out.println(">>>"+userRepository.findTop1ByNameOrderByUserIdDesc("김경호20"));
     }
+
+
     @Test
     void testFindTop2ByNameOrderByUserIdDesc() {
+         System.out.println(">>>"+userRepository.findTop2ByNameOrderByUserIdDesc("김경호20"));
     }
 
     @Test
     void testFindTop3ByNameOrderByUserIdDesc() {
+         System.out.println(">>>"+userRepository.findTop3ByNameOrderByUserIdDesc("김경호20"));
     }
+    @Test
+    void testFindTop10ByNameOrderByUserIdDesc() {
+        System.out.println(">>>"+userRepository.findTop10ByNameOrderByUserIdDesc("김경호20"));
+    }
+   @Test
+    void nativeQuery(){
+        System.out.println(">>> "+userRepository.findByNameOrEmailSQL("김경호1", "guard1@gmail.com"));
+
+    }
+
     
 }
