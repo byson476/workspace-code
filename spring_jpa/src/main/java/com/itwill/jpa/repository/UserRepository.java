@@ -53,5 +53,7 @@ public interface UserRepository extends JpaRepository<User,String>{
 	 * - 별칭은 필수입니다. (m) (as는 생략 가능)
 	 * - 엔티티 클래스 이름, 엔티티 필드의 대소문자가 일치해야한다.
 	 */
+	@Query(value = "select u.userId ,u.password,u.name,u.email from User u where u.name=?1 or email =?2")
+	List<User> findByNameOrEmailJPQL1(String name,String email);
 
 }
