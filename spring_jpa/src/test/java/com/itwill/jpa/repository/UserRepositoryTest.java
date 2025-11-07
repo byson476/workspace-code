@@ -15,10 +15,30 @@ public class UserRepositoryTest {
     void testFindByName() {
         System.out.println(">>>"+userRepository.findByName("김경호1"));
     }
+    @Test
+    void testGetByName() {
+          System.out.println(">>>"+userRepository.getByName("김경호1"));
+    }
+
+    @Test
+    void testReadByName() {
+          System.out.println(">>>"+userRepository.readByName("김경호1"));
+    }
+
+    @Test
+    void testSearchByName() {
+          System.out.println(">>>"+userRepository.searchByName("김경호1"));
+    }
+
 
     @Test
     void testFindByNameAndEmail() {
+        System.out.println(">>>"+userRepository.findByNameAndEmail("김경호1","guard1@gmail.com"));
+    }
 
+      @Test
+    void testFindByNameOrEmail() {
+         System.out.println(">>>"+userRepository.findByNameOrEmail("김경호1","guard2@gmail.com"));
     }
 
     @Test
@@ -36,10 +56,7 @@ public class UserRepositoryTest {
 
     }
 
-    @Test
-    void testFindByNameOrEmail() {
-
-    }
+  
 
     @Test
     void testFindByNameOrderByUserIdDesc() {
@@ -76,18 +93,5 @@ public class UserRepositoryTest {
 
     }
 
-    @Test
-    void testGetByName() {
-
-    }
-
-    @Test
-    void testReadByName() {
-
-    }
-
-    @Test
-    void testSearchByName() {
-
-    }
+    
 }
