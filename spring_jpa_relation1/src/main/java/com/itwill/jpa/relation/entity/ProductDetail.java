@@ -1,7 +1,11 @@
 package com.itwill.jpa.relation.entity;
 
-public class ProductDetail {
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
+@Entity
+public class ProductDetail {
+	@Id
 	private Long id;
 	private String description;
 	/***
