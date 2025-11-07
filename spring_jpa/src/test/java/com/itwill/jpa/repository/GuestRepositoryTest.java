@@ -1,14 +1,18 @@
 package com.itwill.jpa.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
 import org.springframework.test.context.ActiveProfiles;
 
 import com.itwill.jpa.entity.Guest;
+
+import jakarta.transaction.Transactional;
 
 @SpringBootTest
 @ActiveProfiles("guest")
@@ -43,6 +47,32 @@ public class GuestRepositoryTest {
         }else{
             System.out.println("guest 없다.");
         }
+        System.out.println("--------findAll----------");
+        List<Guest> guestList= guestRepository.findAll();
+        System.out.println("### "+guestList.size()+"-->"+guestList.get(guestList.size()-1));
+        System.out.println("--------count----------");
+        System.out.println("### "+guestRepository.count());
+        System.out.println("--------existsById----------");
+        System.out.println("### "+guestRepository.existsById(100L));
+        System.out.println("### "+guestRepository.existsById(7L));
+
+
+    }
+    @Test
+    void delete(){
+        guestRepository.deleteById(16L);
+        
+    }
+
+    @Test
+    //@Transactional
+    //@Rollback(false)
+    void update(){
+        Guest guest1=guestRepository.findById(1L).get();
+        System.out.println("guest 1:"+guest1);
+        guest1.setGuestName("김창섭");
+        guest1.setGuestEmail("change@naver.com");
+        guestRepository.save(guest1);
     }
 
 }

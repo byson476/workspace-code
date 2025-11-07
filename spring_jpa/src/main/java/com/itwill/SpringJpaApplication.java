@@ -10,6 +10,7 @@ public class SpringJpaApplication {
 		System.setProperty("spring.profiles.active","guest");
 		//System.setProperty("spring.profiles.active","user");
 		SpringApplication.run(SpringJpaApplication.class, args);
+		
 	}
 
 }
