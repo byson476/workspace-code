@@ -1,5 +1,11 @@
 package com.itwill.jpa.relation.entity;
 
+import java.util.Date;
+
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,6 +21,15 @@ public class ProductDetail {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "product_detail_seq")
 	private Long id;
 	private String description;
+	
+	@CreationTimestamp//JPA에서 생성시간 자동입력
+	@ColumnDefault("sysdate")
+	private Date createdAt;
+	@UpdateTimestamp//JPA에서 수정시간자동입력
+	@ColumnDefault("sysdate")
+	private Date updatedAt;
+
+
 	/***
 	 * PRODUCT_DETAIL:PRODUCT*****
 	 * 1(PRODUCT_DETAIL):1(PRODUCT)
