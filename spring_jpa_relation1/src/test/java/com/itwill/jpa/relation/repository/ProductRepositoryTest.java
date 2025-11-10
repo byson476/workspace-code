@@ -129,6 +129,7 @@ public class ProductRepositoryTest {
 		Category category=product1.getCategory();
 		System.out.println(">>>> Category ==>"+category.getId()+","+category.getName());
 	}
+	
 	@DisplayName("6.제품+제품상세  삭제")
 	@Test
 	@Transactional
