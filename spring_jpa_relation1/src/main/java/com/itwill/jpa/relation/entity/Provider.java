@@ -14,7 +14,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
-
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
 @Entity
 public class Provider {
 	@Id
@@ -31,6 +38,7 @@ public class Provider {
 
 
 	@OneToMany(mappedBy = "provider")
+	@Builder.Default
 	private List<Product> products=new ArrayList<Product>();
 
 }

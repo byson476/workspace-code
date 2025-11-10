@@ -10,7 +10,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
-
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
 @Entity
 public class Category {
 	@Id
@@ -26,6 +33,7 @@ public class Category {
 	 * OWNER TABLE(x)
 	 */
 	@OneToMany(mappedBy = "category")
+	@Builder.Default
 	private List<Product> products = new ArrayList<Product>();
 
 }
