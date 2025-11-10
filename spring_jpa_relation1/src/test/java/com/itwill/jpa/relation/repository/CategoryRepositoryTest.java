@@ -2,6 +2,8 @@ package com.itwill.jpa.relation.repository;
 
 
 
+import java.util.List;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,7 @@ import com.itwill.jpa.relation.entity.Category;
 import com.itwill.jpa.relation.entity.Product;
 
 import jakarta.transaction.Transactional;
+import oracle.net.aso.c;
 
 @SpringBootTest
 public class CategoryRepositoryTest {
@@ -47,7 +50,13 @@ public class CategoryRepositoryTest {
 	@Transactional
 	@Rollback(false)
 	void categoryWithProductsRead() {
-
+		System.out.println("1.-----------------------------");
+		Category category1= categoryRepository.findById(1L).get();
+		System.out.println("2.-----------------------------");
+		List<Product> products=category1.getProducts();
+		for (Product product : products) {
+			System.out.println(">>> "+product.getId()+","+product.getName());	
+		}
 	}
 
 	@DisplayName("3.카테고리+제품들  삭제")

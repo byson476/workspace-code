@@ -6,6 +6,7 @@ import java.util.List;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -33,7 +34,7 @@ public class Category {
 	 * 1(CATEGORY):N(PRODUCT)
 	 * OWNER TABLE(x)
 	 */
-	@OneToMany(mappedBy = "category",cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "category",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
 	@Builder.Default
 	private List<Product> products = new ArrayList<Product>();
 
