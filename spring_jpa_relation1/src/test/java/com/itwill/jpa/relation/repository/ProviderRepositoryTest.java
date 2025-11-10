@@ -1,11 +1,15 @@
 package com.itwill.jpa.relation.repository;
 
+
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
 
 import com.itwill.jpa.relation.SpringJpaRelationApplicationTests;
+import com.itwill.jpa.relation.entity.Product;
+import com.itwill.jpa.relation.entity.Provider;
 
 import jakarta.transaction.Transactional;
 
@@ -17,6 +21,14 @@ public class ProviderRepositoryTest extends SpringJpaRelationApplicationTests {
 	@Transactional
 	@Rollback(false)
 	void providerWithProductsSave1() {
+		/********************* CascadeType.PERSIST **********************/
+		Provider provider=Provider.builder().name("한빛미디어").build();
+		Product product1 = 
+			Product.builder().name("SPRING").price(30000).stock(100).build();
+		Product product2 = 
+			Product.builder().name("JPA").price(40000).stock(200).build();
+		Product product3 = 
+			Product.builder().name("MYBATIS").price(20000).stock(300).build();
 
 		/*
 		 * 연관설정
