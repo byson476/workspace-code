@@ -51,6 +51,9 @@ public class ProductRepositoryTest {
 		 */
 		System.out.println("--------------productWithProductDetailRead-------------------");
 		Product product = productRepository.findById(1L).get();
+		System.out.println(">>> "+product.getId()+","+product.getName());
+		ProductDetail productDetail = product.getProductDetail();
+		System.out.println(">>> "+productDetail.getId()+","+productDetail.getDescription());
 	}
 
 	

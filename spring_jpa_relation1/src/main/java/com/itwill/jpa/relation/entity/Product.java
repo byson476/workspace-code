@@ -67,7 +67,11 @@ public class Product {
 	 * PRODUCT:PRODUCT_DETAIL*****
 	 * 1(PRODUCT):1(PRODUCT_DETAIL)
 	 * OWNER TABLE(X)
+	 *
+	 * @OneToOne 양방향 매핑에서 연관관계의 주인이 아닌 쪽에서 조회하게 되면
+	 *           프록시 객체를 생성할 수 없기 때문에 지연 로딩으로 설정해도
+	 *           즉시 로딩으로 동작하게 된다.
 	 */
-	@OneToOne(mappedBy = "product",cascade = CascadeType.PERSIST)
+	@OneToOne(mappedBy = "product",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
 	private ProductDetail productDetail;
 }
