@@ -18,7 +18,7 @@ public class ProductRepositoryTest {
 	@Autowired
 	private ProductRepository productRepository;
 	@Autowired
-	private ProviderRepository categoryRepository;
+	private CategoryRepository categoryRepository;
 
 	@DisplayName("1.제품+제품상세 저장")
 	@Test
@@ -62,8 +62,7 @@ public class ProductRepositoryTest {
 	@Transactional
 	@Rollback(false)
 	void productWithCategorySave1() {
-
-		
+		/********************* CascadeType.PERSIST **********************/
 		Category category1 = Category.builder()
 				.code("A01")
 				.name("프로그래밍")
@@ -100,6 +99,7 @@ public class ProductRepositoryTest {
 	@Transactional
 	@Rollback(false)
 	void productWithCategorySave2() {
+		/********************* CascadeType.MERGE **********************/
 		Product product1=Product.builder().name("JAVA1").price(30000).stock(100).build();
 		Product product2=Product.builder().name("SPRING").price(40000).stock(200).build();
 		Product product3=Product.builder().name("HTML").price(27000).stock(120).build();

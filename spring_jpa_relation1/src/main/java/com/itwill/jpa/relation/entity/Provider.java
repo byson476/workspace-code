@@ -39,7 +39,7 @@ public class Provider {
 	private Date updatedAt;
 
 
-	@OneToMany(mappedBy = "provider",cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "provider",cascade = {CascadeType.PERSIST,CascadeType.MERGE})
 	@Builder.Default
 	private List<Product> products=new ArrayList<Product>();
 

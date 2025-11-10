@@ -19,7 +19,7 @@ import jakarta.transaction.Transactional;
 @SpringBootTest
 public class CategoryRepositoryTest {
 	@Autowired
-	private ProviderRepository categoryRepository;
+	private CategoryRepository categoryRepository;
 
 
 	@DisplayName("1.카테고리+제품들저장")
