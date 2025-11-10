@@ -59,10 +59,6 @@ public class Product {
 	 */
 	@ManyToOne
 	private Provider provider;
-
-
-
-	
 	/***
 	 * PRODUCT:PRODUCT_DETAIL*****
 	 * 1(PRODUCT):1(PRODUCT_DETAIL)
@@ -72,6 +68,6 @@ public class Product {
 	 *           프록시 객체를 생성할 수 없기 때문에 지연 로딩으로 설정해도
 	 *           즉시 로딩으로 동작하게 된다.
 	 */
-	@OneToOne(mappedBy = "product",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+	@OneToOne(mappedBy = "product",cascade = {CascadeType.PERSIST,CascadeType.REMOVE},fetch = FetchType.LAZY)
 	private ProductDetail productDetail;
 }

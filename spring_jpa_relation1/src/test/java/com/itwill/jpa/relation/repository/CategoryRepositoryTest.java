@@ -65,6 +65,9 @@ public class CategoryRepositoryTest {
 	@Rollback(false)
 	void categoryWithProductsDelete() {
 		System.out.println("----부모엔티티삭제시자식엔티티도같이삭제[CascadeType.REMOVE]------");
+		Category category1 = categoryRepository.findById(1L).get();
+		categoryRepository.delete(category1);
+		//categoryRepository.deleteById(1L);
 
 	}
 

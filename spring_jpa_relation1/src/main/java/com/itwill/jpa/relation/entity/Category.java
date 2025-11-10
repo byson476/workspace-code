@@ -34,7 +34,9 @@ public class Category {
 	 * 1(CATEGORY):N(PRODUCT)
 	 * OWNER TABLE(x)
 	 */
-	@OneToMany(mappedBy = "category",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+	@OneToMany(	mappedBy = "category",
+				cascade = {CascadeType.PERSIST,CascadeType.REMOVE},
+				fetch = FetchType.LAZY)
 	@Builder.Default
 	private List<Product> products = new ArrayList<Product>();
 
