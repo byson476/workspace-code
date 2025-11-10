@@ -51,7 +51,7 @@ public class ProductRepositoryTest {
 		Product product = productRepository.findById(1L).get();
 	}
 
-	@Disabled
+	//@Disabled
 	@DisplayName("3-1.제품+카테고리 저장1")
 	@Test
 	@Transactional
@@ -85,7 +85,7 @@ public class ProductRepositoryTest {
 		productRepository.save(product1);
 		productRepository.save(product2);
 		productRepository.save(product3);
-		
+
 	}
 
 	/*******************************************************/
