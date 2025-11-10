@@ -6,6 +6,6 @@ import jakarta.persistence.Id;
 @Entity
 public class Provider {
 	@Id
-	private Long providerId;
+	private Long id;
 	private String name;
 }

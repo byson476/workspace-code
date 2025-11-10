@@ -1,28 +1,51 @@
 package com.itwill.jpa.relation.entity;
 
+import java.util.Date;
+
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.SequenceGenerator;
 
 @Entity
+
 public class Product {
 	@Id
+	@SequenceGenerator(name="product_seq",initialValue = 1,allocationSize = 1)
+	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "product_seq")
 	private Long id;
 	private String name;
 	private Integer price;
+	@ColumnDefault(value = "0")
 	private Integer stock;
+	@CreationTimestamp//JPA에서 생성시간 자동입력
+	@ColumnDefault("sysdate")
+	private Date createdAt;
+	@UpdateTimestamp//JPA에서 수정시간자동입력
+	@ColumnDefault("sysdate")
+	private Date updatedAt;
 
 	/***
 	 * PRODUCT:CATEGORY*****
 	 * N(PRODUCT):1(CATEGORY)
 	 * OWNER TABLE(o)
 	 */
-
+	@ManyToOne
+	private Category category;
 	/***
 	 * PRODUCT:PROVIDER*****
 	 * N(PRODUCT):1(PROVIDER)
 	 * OWNER TABLE(o)
 	 */
-
+	@ManyToOne
+	private Provider provider;
 	/***
 	 * PRODUCT:PRODUCT_DETAIL*****
 	 * 1(PRODUCT):1(PRODUCT_DETAIL)
