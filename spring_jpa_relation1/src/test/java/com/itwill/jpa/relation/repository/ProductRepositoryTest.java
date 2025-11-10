@@ -6,6 +6,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
 
+import com.itwill.jpa.relation.entity.Product;
+import com.itwill.jpa.relation.entity.ProductDetail;
+
 import jakarta.transaction.Transactional;
 
 @SpringBootTest
@@ -21,6 +24,14 @@ public class ProductRepositoryTest {
 		 * Product에 ProductDetail set
 		 * ProductDetail에 Product set
 		 */
+		Product product=
+			Product.builder().name("JPA").price(20000).build();
+		/*
+		ProductDetail productDetail=
+			ProductDetail.builder().description("JAP상세").build();
+		*/
+		
+
 
 	}
 
