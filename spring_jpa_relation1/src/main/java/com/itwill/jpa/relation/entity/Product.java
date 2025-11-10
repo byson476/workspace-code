@@ -4,8 +4,11 @@ import java.util.Date;
 
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,7 +25,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-
+@DynamicInsert
+@DynamicUpdate
 @Entity
 public class Product {
 	@Id
@@ -63,6 +67,6 @@ public class Product {
 	 * 1(PRODUCT):1(PRODUCT_DETAIL)
 	 * OWNER TABLE(X)
 	 */
-	@OneToOne(mappedBy = "product")
+	@OneToOne(mappedBy = "product",cascade = CascadeType.PERSIST)
 	private ProductDetail productDetail;
 }
