@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"	>
+<head>
+	<title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">방명록</title>
+	
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel=stylesheet href="css/styles.css" type="text/css">
+	<link rel=stylesheet href="css/guest.css" type="text/css">
+	<link rel="icon" href="image/favicon-32x32.png">
+	<style type="text/css" media="screen">
+	</style>
+</head>
+
+<body bgcolor=#FFFFFF text=#000000 leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+	<!-- container start-->
+	<div id="container">
+		<!-- header start -->
+		<div id="header" th:insert="~{include_common_top::top}">
+			<!-- include_common_top.html start-->
+			<!-- include_common_top.html end-->
+		</div>
+		<!-- header end -->
+		<!-- navigation start-->
+		<div id="navigation" th:insert="~{include_common_left::left}">
+			<!-- include_common_left.html start-->
+			<!-- include_common_left.html end-->
+		</div>
+		<!-- navigation end-->
+		<!-- wrapper start -->
+		<div id="wrapper">
+			<!-- content start -->
+			<div id="content"  layout:fragment="content">
+			</div>
+			<!-- content end -->
+		</div>
+		<!--wrapper end-->
+		<div id="footer" th:insert="~{include_common_bottom::bottom}">
+			<!-- include_common_bottom.html start-->
+			<!-- include_common_bottom.html end-->
+		</div>
+	</div>
+	<!--container end-->
+</body>
+
+</html>
