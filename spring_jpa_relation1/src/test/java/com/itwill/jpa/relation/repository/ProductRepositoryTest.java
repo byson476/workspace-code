@@ -17,7 +17,8 @@ import jakarta.transaction.Transactional;
 public class ProductRepositoryTest {
 	@Autowired
 	private ProductRepository productRepository;
-
+	@Autowired
+	private CategoryRepository categoryRepository;
 	@DisplayName("1.제품+제품상세 저장")
 	@Test
 	@Transactional
@@ -51,7 +52,7 @@ public class ProductRepositoryTest {
 		Product product = productRepository.findById(1L).get();
 	}
 
-	//@Disabled
+	
 	@DisplayName("3-1.제품+카테고리 저장1")
 	@Test
 	@Transactional
@@ -89,13 +90,16 @@ public class ProductRepositoryTest {
 	}
 
 	/*******************************************************/
-	@Disabled
+	
 	@DisplayName("3-2.제품+카테고리 저장2")
 	@Test
 	@Transactional
 	@Rollback(false)
 	void productWithCategorySave2() {
-
+		Product product1=Product.builder().name("JAVA1").price(30000).stock(100).build();
+		Product product2=Product.builder().name("SPRING").price(40000).stock(200).build();
+		Product product3=Product.builder().name("HTML").price(27000).stock(120).build();
+		//Category category4 = 
 	}
 
 	/*******************************************************/
