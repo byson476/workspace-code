@@ -3,6 +3,7 @@ package com.itwill.jpa.relation.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -32,7 +33,7 @@ public class Category {
 	 * 1(CATEGORY):N(PRODUCT)
 	 * OWNER TABLE(x)
 	 */
-	@OneToMany(mappedBy = "category")
+	@OneToMany(mappedBy = "category",cascade = CascadeType.PERSIST)
 	@Builder.Default
 	private List<Product> products = new ArrayList<Product>();
 
