@@ -129,5 +129,16 @@ public class ProductRepositoryTest {
 		Category category=product1.getCategory();
 		System.out.println(">>>> Category ==>"+category.getId()+","+category.getName());
 	}
+	@DisplayName("6.제품+제품상세  삭제")
+	@Test
+	@Transactional
+	@Rollback(false)
+	void productWithProductDetail() {
+		System.out.println("----부모엔티티삭제시자식엔티티도같이삭제[CascadeType.REMOVE]------");
+		Product product1 = productRepository.findById(1L).get();
+		productRepository.delete(product1);
+		//productRepository.deleteById(1L);
+	
 
+	}
 }
