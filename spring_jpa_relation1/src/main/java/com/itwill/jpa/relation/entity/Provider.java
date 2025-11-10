@@ -8,6 +8,7 @@ import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -38,7 +39,7 @@ public class Provider {
 	private Date updatedAt;
 
 
-	@OneToMany(mappedBy = "provider")
+	@OneToMany(mappedBy = "provider",cascade = CascadeType.PERSIST)
 	@Builder.Default
 	private List<Product> products=new ArrayList<Product>();
 

@@ -4,6 +4,7 @@ package com.itwill.jpa.relation.repository;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
 
@@ -15,6 +16,8 @@ import jakarta.transaction.Transactional;
 
 @SpringBootTest
 public class ProviderRepositoryTest extends SpringJpaRelationApplicationTests {
+	@Autowired
+	private ProviderRepository providerRepository;
 
 	@DisplayName("2-1.공급자+제품들저장")
 	@Test
@@ -41,7 +44,7 @@ public class ProviderRepositoryTest extends SpringJpaRelationApplicationTests {
 		product1.setProvider(provider);
 		product2.setProvider(provider);
 		product3.setProvider(provider);
-		
+		providerRepository.save(provider);
 	}
 
 	@DisplayName("2-2.공급자+제품들저장")
