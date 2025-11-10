@@ -29,14 +29,19 @@ public class ProviderRepositoryTest extends SpringJpaRelationApplicationTests {
 			Product.builder().name("JPA").price(40000).stock(200).build();
 		Product product3 = 
 			Product.builder().name("MYBATIS").price(20000).stock(300).build();
-
 		/*
 		 * 연관설정
 		 * Provider --> Product
 		 * Product --> Provider
 		 * OWNER TABLE(X)
 		 */
-
+		provider.getProducts().add(product1);
+		provider.getProducts().add(product2);
+		provider.getProducts().add(product2);
+		product1.setProvider(provider);
+		product2.setProvider(provider);
+		product3.setProvider(provider);
+		
 	}
 
 	@DisplayName("2-2.공급자+제품들저장")

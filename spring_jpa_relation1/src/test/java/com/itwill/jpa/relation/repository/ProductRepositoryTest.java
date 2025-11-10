@@ -18,7 +18,7 @@ public class ProductRepositoryTest {
 	@Autowired
 	private ProductRepository productRepository;
 	@Autowired
-	private CategoryRepository categoryRepository;
+	private ProviderRepository categoryRepository;
 
 	@DisplayName("1.제품+제품상세 저장")
 	@Test
