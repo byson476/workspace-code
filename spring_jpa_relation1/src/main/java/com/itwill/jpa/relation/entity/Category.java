@@ -1,9 +1,14 @@
 package com.itwill.jpa.relation.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 
 @Entity
@@ -12,7 +17,7 @@ public class Category {
 	@SequenceGenerator(name="category_seq", allocationSize=1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "category_seq")
 	private Long id;
-	
+	@Column(unique = true,nullable = false)
 	private String code;
 	private String name;
 	/***
@@ -20,5 +25,7 @@ public class Category {
 	 * 1(CATEGORY):N(PRODUCT)
 	 * OWNER TABLE(x)
 	 */
+	@OneToMany(mappedBy = "category")
+	private List<Product> products = new ArrayList<Product>();
 
 }
