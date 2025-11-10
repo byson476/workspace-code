@@ -14,7 +14,7 @@ import com.itwill.jpa.relation.entity.Category;
 import com.itwill.jpa.relation.entity.Product;
 
 import jakarta.transaction.Transactional;
-import oracle.net.aso.c;
+
 
 @SpringBootTest
 public class CategoryRepositoryTest {
@@ -76,8 +76,15 @@ public class CategoryRepositoryTest {
 	@Transactional
 	@Rollback(false)
 	void categoryDelete() {
-		System.out.println("----부모엔티티삭제시자식엔티티도같이안삭제[CascadeType.REMOVE]------");
-
+		System.out.println("----부모엔티티삭제시자식엔티티도같이안삭제[CascadeType.REMOVE(X)]------");
+		Category category1=categoryRepository.findById(1L).get();
+		Category category2=categoryRepository.findById(2L).get();
+		List<Product> products=category1.getProducts();
+		for(Product p:products){
+			p.setCategory(null);
+		}
+		categoryRepository.delete(category1);
+ 
 	}
 
 }
