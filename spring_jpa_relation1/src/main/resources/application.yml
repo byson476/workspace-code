@@ -2,11 +2,11 @@ spring:
   sql:
     init:
       continue-on-error: 'false'
-      mode: never
+      mode: always
       data-locations: classpath:data-insert.sql
   datasource:
-    username: jpa
     url: jdbc:oracle:thin:@localhost:1521:XE
+    username: jpa
     password: jpa
   jpa:
     properties:
@@ -14,7 +14,7 @@ spring:
         format_sql: 'true'
     defer-datasource-initialization: 'true'
     hibernate:
-      ddl-auto: 'create '
+      ddl-auto: create
     show-sql: 'true'
 logging:
   level:
