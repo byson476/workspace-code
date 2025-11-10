@@ -6,13 +6,12 @@ import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 
 @Entity
@@ -54,6 +53,8 @@ public class Product {
 	/***
 	 * PRODUCT:PRODUCT_DETAIL*****
 	 * 1(PRODUCT):1(PRODUCT_DETAIL)
+	 * OWNER TABLE(X)
 	 */
-
+	@OneToOne(mappedBy = "product")
+	private ProductDetail productDetail;
 }
