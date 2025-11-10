@@ -19,6 +19,7 @@ public class ProductRepositoryTest {
 	private ProductRepository productRepository;
 	@Autowired
 	private CategoryRepository categoryRepository;
+
 	@DisplayName("1.제품+제품상세 저장")
 	@Test
 	@Transactional
@@ -99,7 +100,16 @@ public class ProductRepositoryTest {
 		Product product1=Product.builder().name("JAVA1").price(30000).stock(100).build();
 		Product product2=Product.builder().name("SPRING").price(40000).stock(200).build();
 		Product product3=Product.builder().name("HTML").price(27000).stock(120).build();
-		//Category category4 = 
+		Category category4 =categoryRepository.findById(4L).get();
+		
+		//Category category4 =Category.builder().id(4L).build();
+		product1.setCategory(category4); 
+		product2.setCategory(category4); 
+		product3.setCategory(category4); 
+
+		productRepository.save(product1);
+		productRepository.save(product2);
+		productRepository.save(product3);
 	}
 
 	/*******************************************************/
@@ -111,7 +121,10 @@ public class ProductRepositoryTest {
 	@Rollback(false)
 	void productWithCategoryRead() {
 		System.out.println("-------------5.제품+카테고리읽기[FetchType=LAZY]----------------");
-
+		Product product1=productRepository.findById(1L).get();
+		System.out.println(">>>> Product ==> "+product1.getId()+","+product1.getName());
+		Category category=product1.getCategory();
+		System.out.println(">>>> Category ==>"+category.getId()+","+category.getName());
 	}
 
 }
