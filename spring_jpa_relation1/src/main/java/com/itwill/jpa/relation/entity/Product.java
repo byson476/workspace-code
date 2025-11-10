@@ -49,7 +49,7 @@ public class Product {
 	 * N(PRODUCT):1(CATEGORY)
 	 * OWNER TABLE(o)
 	 */
-	@ManyToOne(cascade = CascadeType.PERSIST)
+	@ManyToOne
 	private Category category;
 	/***
 	 * PRODUCT:PROVIDER*****
