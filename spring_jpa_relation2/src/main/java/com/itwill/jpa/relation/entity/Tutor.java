@@ -18,6 +18,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /*
 이름       널?       유형           
@@ -43,14 +44,14 @@ public class Tutor {
 	private String email;
 	private String phone;
 	private LocalDateTime dob;
-
-	@ManyToOne(cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+	@ToString.Exclude
+	@ManyToOne(cascade = CascadeType.PERSIST,fetch = FetchType.EAGER)
 	@JoinColumn(name="addr_id")
 	private Address address;
 	
-	
+	@ToString.Exclude
 	@Builder.Default
-	@OneToMany(mappedBy = "tutor")
+	@OneToMany(mappedBy = "tutor",cascade = CascadeType.PERSIST,fetch = FetchType.EAGER)
 	private List<Course> courses=new ArrayList<Course>();
 
 }

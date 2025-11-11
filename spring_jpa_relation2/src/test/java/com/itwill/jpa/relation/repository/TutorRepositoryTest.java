@@ -71,13 +71,29 @@ class TutorRepositoryTest extends SpringJpaApplicationTests{
 		tutor1.setAddress(address);
 		tutor2.setAddress(address);
 		/*****OWNER 테이블 아님*********/
+		tutor1.getCourses().add(course1);
+		tutor1.getCourses().add(course2);
+		course1.setTutor(tutor1);
+		course2.setTutor(tutor1);
+
+		tutor2.getCourses().add(course3);
+		course3.setTutor(tutor2);
+
+		tutorRepository.save(tutor1);
+		tutorRepository.save(tutor2);
 
 		
 
 	}
 	@Test
-	@Disabled
-	void selectTutorWithAddress() {
-	
+	@Transactional
+	@Rollback(true)
+	void selectTutorWithCousesAndAddress() {
+
+		Tutor tutor1=tutorRepository.findById(1L).get();
+		System.out.println(">>>"+tutor1);
+		System.out.println(">>>"+tutor1.getAddress());
+		System.out.println(">>>"+tutor1.getCourses());
+
 	}
 }

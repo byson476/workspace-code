@@ -22,6 +22,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /*
 이름          널?       유형            
@@ -59,10 +60,12 @@ public class Course {
 	 * @ManyToMany(mappedBy = "courses")
 	 * private List<Student> students = new ArrayList<Student>();
 	 */
+	@ToString.Exclude
 	@Builder.Default
 	@OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
 	private List<CourseEnrollment> courseEnrollments = new ArrayList<CourseEnrollment>();
 
+	@ToString.Exclude
 	@ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE,CascadeType.REMOVE},fetch = FetchType.LAZY)
 	@JoinColumn(name="tutor_id")
 	private Tutor tutor;

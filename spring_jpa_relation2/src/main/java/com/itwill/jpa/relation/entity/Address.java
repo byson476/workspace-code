@@ -14,6 +14,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /*
 이름      널?       유형            
@@ -40,11 +41,12 @@ public class Address {
 	private String state;
 	private String zip;
 	private String country;
-
+	@ToString.Exclude
 	@Builder.Default
 	@OneToMany(mappedBy = "address")
 	private List<Student> students=new ArrayList<Student>();
 	
+	@ToString.Exclude
 	@Builder.Default
 	@OneToMany(mappedBy = "address")
 	private List<Tutor> tutors=new ArrayList<Tutor>();
