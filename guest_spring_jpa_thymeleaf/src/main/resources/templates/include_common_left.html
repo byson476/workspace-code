@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div th:fragment="left" th:remove="tag">
+		<p>
+			<strong>메 뉴</strong>
+		</p>
+		<ul>
+			<li><a href="guest_main">방명록홈</a></li>
+			<li><a href="guest_list">방명록리스트</a></li>
+			<li><a href="guest_write_form">방명록쓰기</a></li>
+		</ul>
+	</div>
+</body>
+</html>
