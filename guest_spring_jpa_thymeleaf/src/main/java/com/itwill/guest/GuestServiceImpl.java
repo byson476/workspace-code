@@ -3,10 +3,12 @@ package com.itwill.guest;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.itwill.guest.dto.GuestDto;
 import com.itwill.guest.entity.Guest;
+import com.itwill.guest.repository.GuestRepository;
 /*
  * - 방명록(guest) 관리 비즈니스로직(업무)를 수행하는 클래스
  * - GUI객체(스윙,서블릿,JSP)에서 직접접근(메쏘드호출)하는클래스
@@ -14,10 +16,8 @@ import com.itwill.guest.entity.Guest;
  */
 @Service
 public class GuestServiceImpl implements GuestService{
-		
-		public GuestServiceImpl() throws Exception{
-		}
-		
+		@Autowired
+		private GuestRepository guestRepository;
 		/*
 		 * 방명록쓰기
 		 */
@@ -47,7 +47,12 @@ public class GuestServiceImpl implements GuestService{
 		 */
 		@Override
 		public List<GuestDto> guestList()throws Exception {
-			return null;
+			List<GuestDto> guestDtoList=new ArrayList<GuestDto>();
+		 	List<Guest> guestEntityList = guestRepository.findAll();
+			for (Guest guestEntity : guestEntityList) {
+					guestDtoList.add(null);
+			}
+			return guestDtoList;
 		}
 		/*
 		 * 방명록 이름으로검색해서 리스트보기
