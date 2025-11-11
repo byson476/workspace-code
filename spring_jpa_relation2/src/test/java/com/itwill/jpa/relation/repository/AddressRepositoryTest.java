@@ -48,7 +48,7 @@ class AddressRepositoryTest extends SpringJpaApplicationTests{
 		
 	}
 	@Test
-	@Disabled
+	
 	void savAddressWithTutors() {
 		
 		Address address=Address.builder()
@@ -75,7 +75,7 @@ class AddressRepositoryTest extends SpringJpaApplicationTests{
 		
 	}
 	@Test
-	@Disabled
+	
 	@Transactional
 	void selectAddressWithStudents() {
 		

@@ -58,9 +58,16 @@ class CourseEnrollmentRepositoryTest extends SpringJpaApplicationTests{
 	}
 	@Test
 	@Transactional
+	@Rollback(false)
 	void selectCourseEnrollmentWithStudentAndCourse() {
+		System.out.println("1.---------------------------");
 		CourseEnrollment courseEnrollment1=courseEnrollmentRepository.findById(1L).get();
-
+		System.out.println(">>> "+ courseEnrollment1);
+		System.out.println("2.---------------------------");
+		Student student1=courseEnrollment1.getStudent();
+		System.out.println(">>> " +student1);
+		Course course1=courseEnrollment1.getCourse();
+		System.out.println(">>> " +course1);
 	}
 	
 }
