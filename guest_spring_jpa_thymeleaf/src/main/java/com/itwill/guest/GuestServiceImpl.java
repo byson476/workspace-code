@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+
+import com.itwill.guest.entity.Guest;
 /*
  * - 방명록(guest) 관리 비즈니스로직(업무)를 수행하는 클래스
  * - GUI객체(스윙,서블릿,JSP)에서 직접접근(메쏘드호출)하는클래스

@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.itwill.guest.Guest;
 import com.itwill.guest.GuestService;
+import com.itwill.guest.entity.Guest;
 
 import lombok.extern.log4j.Log4j2;
 @Log4j2

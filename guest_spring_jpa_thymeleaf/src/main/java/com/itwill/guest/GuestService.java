@@ -2,6 +2,8 @@ package com.itwill.guest;
 
 import java.util.List;
 
+import com.itwill.guest.entity.Guest;
+
 public interface GuestService {
 
 	int GUEST_SEARCH_BY_ALL = 0;

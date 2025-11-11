@@ -1,4 +1,4 @@
-package com.itwill.guest;
+package com.itwill.guest.entity;
 /*
 VO(Value Object),DTO(Data Transfer Object)
 	- guest 테이블 1개 row의 데이타의 값을 가지는객체
@@ -19,6 +19,13 @@ GUEST_CONTENT           VARCHAR2(4000)
 
 import java.util.Date;
 
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -29,11 +36,17 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Entity
 public class Guest {
-	
-	private int guestNo;
+	@Id
+	@SequenceGenerator(name="guest_seq",allocationSize = 1)
+	private Integer guestNo;
 	private String guestName;
+	@CreationTimestamp
+	@Column(updatable = false)
+	@ColumnDefault(value = "sysdate")
 	private Date guestDate;
+	
 	private String guestEmail;
 	private String guestHomepage;
 	private String guestTitle;
