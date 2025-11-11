@@ -43,22 +43,24 @@ class CourseEnrollmentRepositoryTest extends SpringJpaApplicationTests{
 		courseEnrollmentRepository.save(courseEnrollment1);
 		
 	}
+	
 	@Transactional
 	@Rollback(false)
 	@Test
-	
 	void saveCourseEnrollmentWithStudentAndCourse2() {
 		/********************* CascadeType.PERSIST***************** */
 		CourseEnrollment courseEnrollment1=CourseEnrollment.builder().build();
 		Student student1=studentRepository.findById(1L).get();
-		Course course1=courseRepository.findById(3L).get();
-		
+		Course course3=courseRepository.findById(3L).get();
+		courseEnrollment1.setStudent(student1);
+		courseEnrollment1.setCourse(course3);
+		courseEnrollmentRepository.save(courseEnrollment1);
 	}
 	@Test
-	@Disabled
 	@Transactional
 	void selectCourseEnrollmentWithStudentAndCourse() {
-		
+		CourseEnrollment courseEnrollment1=courseEnrollmentRepository.findById(1L).get();
+
 	}
 	
 }
