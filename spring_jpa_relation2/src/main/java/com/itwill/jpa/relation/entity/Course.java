@@ -7,12 +7,14 @@ import java.util.List;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
@@ -52,15 +54,15 @@ public class Course {
 	@Builder.Default
 	private LocalDateTime endDate = LocalDateTime.now().minusDays(30);
 
-
 	/*
-	@ManyToMany(mappedBy = "courses")
-	private List<Student> students = new ArrayList<Student>();
-	*/
+	 * @ManyToMany(mappedBy = "courses")
+	 * private List<Student> students = new ArrayList<Student>();
+	 */
 	@Builder.Default
-	@OneToMany(mappedBy = "course",fetch = FetchType.LAZY)
-	private List<CourseEnrollment> courseEnrollments=
-		new ArrayList<CourseEnrollment>();
-	
+	@OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
+	private List<CourseEnrollment> courseEnrollments = new ArrayList<CourseEnrollment>();
+
+	@ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE,CascadeType.REMOVE},fetch = FetchType.LAZY)
+	private Tutor tutor;
 
 }

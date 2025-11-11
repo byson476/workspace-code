@@ -45,5 +45,6 @@ public class Tutor {
 	@JoinColumn(name="addr_id")
 	private Address address;
 
+	
 
 }
