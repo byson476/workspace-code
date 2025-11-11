@@ -50,18 +50,19 @@ public class GuestServiceImpl implements GuestService{
 			List<GuestDto> guestDtoList=new ArrayList<GuestDto>();
 		 	List<Guest> guestEntityList = guestRepository.findAll();
 			for (Guest guestEntity : guestEntityList) {
-					guestDtoList.add(null);
+					guestDtoList.add(GuestDto.toDto(guestEntity));
 			}
 			return guestDtoList;
 		}
-		/*
-		 * 방명록 이름으로검색해서 리스트보기
+	/*
+		 * 방명록수정
 		 */
-		/*
-		public List<Guest> findByGuestName(String guest_name) throws Exception{
-			return guestDao.findByGuestName(guest_name);
+		@Override
+		public int guestUpdate(GuestDto guestDto) throws Exception{
+			return 0;
 		}
-		*/
+		
+		
 		/*
 		 * 방명록 전체,이름,제목,내용 으로검색해서 리스트보기
 		 */
@@ -84,15 +85,7 @@ public class GuestServiceImpl implements GuestService{
 			}
 			return guestList;
 		}
-		/*
-		 * 방명록수정
-		 */
-		@Override
-		public int guestUpdate(GuestDto guestDto) throws Exception{
-			return 0;
-		}
-		
-		
+	
 		
 		
 	}
