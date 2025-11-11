@@ -1,10 +1,8 @@
 package com.itwill.jpa.relation.repository;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.Date;
+import java.util.List;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.annotation.Rollback;
@@ -68,6 +66,7 @@ class StudentRepositoryTest extends SpringJpaApplicationTests {
 	@Transactional
 	@Rollback(false)
 	void saveStudentWithCourseEnrollments(){
+		/********************* CascadeType.MERGE**************** */
 		Student student8=studentRepository.findById(8L).get();
 		Course course3 = courseRepository.findById(3L).get();
 		CourseEnrollment newCourseEnrollment=	
@@ -79,6 +78,17 @@ class StudentRepositoryTest extends SpringJpaApplicationTests {
 		studentRepository.save(student8);
 
 	}
+	@Test
+	@Transactional
+	@Rollback(false)
+	void selectStudentWithCourseEnrollements(){
+		Student student1=studentRepository.findById(1L).get();
+		List<CourseEnrollment> courseEnrollments= student1.getCourseEnrollments();
+		for(CourseEnrollment courseEnrollment:courseEnrollments){
+			Course course = courseEnrollment.getCourse();
+			System.out.println(">>>>>"+course.getCourseId()+","+course.getName());
+		}
 
+	}
 
 }
