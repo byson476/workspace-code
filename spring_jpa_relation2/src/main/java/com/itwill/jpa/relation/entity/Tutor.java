@@ -44,6 +44,7 @@ public class Tutor {
 	private String email;
 	private String phone;
 	private LocalDateTime dob;
+	
 	@ToString.Exclude
 	@ManyToOne(cascade = CascadeType.PERSIST,fetch = FetchType.EAGER)
 	@JoinColumn(name="addr_id")
@@ -53,5 +54,6 @@ public class Tutor {
 	@Builder.Default
 	@OneToMany(mappedBy = "tutor",cascade = CascadeType.PERSIST,fetch = FetchType.EAGER)
 	private List<Course> courses=new ArrayList<Course>();
+
 
 }

@@ -89,11 +89,11 @@ class TutorRepositoryTest extends SpringJpaApplicationTests{
 	@Transactional
 	@Rollback(true)
 	void selectTutorWithCousesAndAddress() {
-
 		Tutor tutor1=tutorRepository.findById(1L).get();
-		System.out.println(">>>"+tutor1);
-		System.out.println(">>>"+tutor1.getAddress());
-		System.out.println(">>>"+tutor1.getCourses());
+		System.out.println(">>> "+tutor1);
+		System.out.println(">>> "+tutor1.getAddress());
+		System.out.println(">>> "+tutor1.getCourses());
+	
 
 	}
 }

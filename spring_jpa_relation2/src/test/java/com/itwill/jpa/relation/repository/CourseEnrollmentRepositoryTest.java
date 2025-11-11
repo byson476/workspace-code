@@ -22,8 +22,10 @@ class CourseEnrollmentRepositoryTest extends SpringJpaApplicationTests{
 	CourseRepository courseRepository;
 	
 	@Test
-	@Disabled
+	@Transactional
+	@Rollback(false)
 	void saveCourseEnrollmentWithStudentAndCourse1() {
+		/********************* CascadeType.PERSIST***************** */
 		CourseEnrollment courseEnrollment1=CourseEnrollment.builder().build();
 		Student student1=Student.builder()
 				.name("학생1")
@@ -34,14 +36,19 @@ class CourseEnrollmentRepositoryTest extends SpringJpaApplicationTests{
 		Course course1=Course.builder()
 				.name("재미있는 스프링부트")
 				.name("개콘보다잼있음").build();
-		
+
+		courseEnrollment1.setStudent(student1);
+		courseEnrollment1.setCourse(course1);
+				
+		courseEnrollmentRepository.save(courseEnrollment1);
 		
 	}
 	@Transactional
 	@Rollback(false)
 	@Test
-	@Disabled
+	
 	void saveCourseEnrollmentWithStudentAndCourse2() {
+		/********************* CascadeType.PERSIST***************** */
 		CourseEnrollment courseEnrollment1=CourseEnrollment.builder().build();
 		Student student1=studentRepository.findById(1L).get();
 		Course course1=courseRepository.findById(3L).get();

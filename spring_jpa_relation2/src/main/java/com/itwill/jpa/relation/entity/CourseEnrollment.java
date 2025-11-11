@@ -41,11 +41,11 @@ public class CourseEnrollment {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "COURSE_ENROLLMENT_ID_SEQ")
 	private Long courseEnrollmentId;
 
-	@ManyToOne( fetch = FetchType.LAZY)
+	@ManyToOne( fetch = FetchType.LAZY,cascade = CascadeType.PERSIST)
 	@JoinColumn(name="stud_id")
 	private Student student;
 
-	@ManyToOne(fetch = FetchType.EAGER)
+	@ManyToOne(fetch = FetchType.EAGER,cascade = CascadeType.PERSIST)
 	@JoinColumn(name="course_id")
 	private Course course;
 
