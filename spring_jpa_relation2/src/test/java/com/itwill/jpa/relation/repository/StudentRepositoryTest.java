@@ -84,6 +84,7 @@ class StudentRepositoryTest extends SpringJpaApplicationTests {
 	void selectStudentWithCourseEnrollements(){
 		Student student1=studentRepository.findById(1L).get();
 		List<CourseEnrollment> courseEnrollments= student1.getCourseEnrollments();
+		System.out.println(courseEnrollments.size());
 		for(CourseEnrollment courseEnrollment:courseEnrollments){
 			Course course = courseEnrollment.getCourse();
 			System.out.println(">>>>>"+course.getCourseId()+","+course.getName());
