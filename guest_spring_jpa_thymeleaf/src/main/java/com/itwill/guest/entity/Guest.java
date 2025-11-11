@@ -26,6 +26,8 @@ import com.itwill.guest.dto.GuestDto;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
@@ -42,6 +44,7 @@ import lombok.Setter;
 public class Guest {
 	@Id
 	@SequenceGenerator(name="guest_seq",allocationSize = 1)
+	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "guest_seq")
 	private Integer guestNo;
 	private String guestName;
 	@CreationTimestamp

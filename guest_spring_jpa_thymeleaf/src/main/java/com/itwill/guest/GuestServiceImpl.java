@@ -32,7 +32,7 @@ public class GuestServiceImpl implements GuestService{
 		 */
 		@Override
 		public GuestDto guestDetail(int guest_no) throws Exception{
-			return null;
+			return GuestDto.toDto(guestRepository.findById(guest_no).get());
 		}
 		/*
 		 * 방명록번호로삭제
