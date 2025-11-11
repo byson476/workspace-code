@@ -9,6 +9,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,11 +22,19 @@ import lombok.NoArgsConstructor;
 COURSE_ID NOT NULL NUMBER(11) 
 STUD_ID   NOT NULL NUMBER(11) 
  */
-@Entity
+
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Entity
+@Table(
+	uniqueConstraints = {
+		@UniqueConstraint(name="COURSE_ENROLLMENT_UQ",
+						  columnNames = {"STUD_ID","COURSE_ID"}
+						 )
+	}
+)
 public class CourseEnrollment {
 	@Id
 	@SequenceGenerator(name = "COURSE_ENROLLMENT_ID_SEQ", sequenceName = "COURSE_ENROLLMENT_ID_SEQ", initialValue = 1, allocationSize = 1)

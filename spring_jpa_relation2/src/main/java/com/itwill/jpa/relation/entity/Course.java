@@ -8,10 +8,12 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -55,5 +57,10 @@ public class Course {
 	@ManyToMany(mappedBy = "courses")
 	private List<Student> students = new ArrayList<Student>();
 	*/
+	@Builder.Default
+	@OneToMany(mappedBy = "course",fetch = FetchType.LAZY)
+	private List<CourseEnrollment> courseEnrollments=
+		new ArrayList<CourseEnrollment>();
+	
 
 }
