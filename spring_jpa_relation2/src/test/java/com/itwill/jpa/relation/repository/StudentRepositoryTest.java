@@ -88,7 +88,6 @@ class StudentRepositoryTest extends SpringJpaApplicationTests {
 			Course course = courseEnrollment.getCourse();
 			System.out.println(">>>>>"+course.getCourseId()+","+course.getName());
 		}
-
 	}
 
 }
