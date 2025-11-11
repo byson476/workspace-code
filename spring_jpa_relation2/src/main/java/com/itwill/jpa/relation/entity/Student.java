@@ -20,6 +20,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import net.bytebuddy.dynamic.TypeResolutionStrategy.Lazy;
 
 /*
@@ -50,7 +51,7 @@ public class Student {
 	private String phone;
 
 	private Date dob;
-
+	@ToString.Exclude
 	@ManyToOne(cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
 	@JoinColumn(name = "addr_id")
 	private Address address;
@@ -62,6 +63,7 @@ public class Student {
 				inverseJoinColumns = @JoinColumn(name="course_id"))
 	private List<Course> courses=new ArrayList<Course>();
 	*/
+	@ToString.Exclude
 	@Builder.Default
 	@OneToMany(mappedBy = "student", cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
 	private List<CourseEnrollment> courseEnrollments=new ArrayList<CourseEnrollment>();
