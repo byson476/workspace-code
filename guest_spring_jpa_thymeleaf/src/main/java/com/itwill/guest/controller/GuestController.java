@@ -28,7 +28,7 @@ public class GuestController {
  */
 	@Autowired
 	private GuestService guestService;
-	@GetMapping("/guest_main")
+	@GetMapping(value = {"/guest_main","/"})
 	public String guest_main() {
 		return "guest_main";
 	}
