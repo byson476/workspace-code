@@ -1,6 +1,8 @@
 package com.itwill.jpa.relation.entity;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -9,6 +11,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -46,5 +49,11 @@ public class Course {
 	@UpdateTimestamp
 	@Builder.Default
 	private LocalDateTime endDate = LocalDateTime.now().minusDays(30);
+
+
+	/*
+	@ManyToMany(mappedBy = "courses")
+	private List<Student> students = new ArrayList<Student>();
+	*/
 
 }

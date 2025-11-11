@@ -17,7 +17,6 @@ COURSE_ID NOT NULL NUMBER(11)
 STUD_ID   NOT NULL NUMBER(11) 
  */
 @Entity
-
 @Data
 @Builder
 @AllArgsConstructor
@@ -27,5 +26,6 @@ public class CourseEnrollment {
 	@SequenceGenerator(name = "COURSE_ENROLLMENT_ID_SEQ", sequenceName = "COURSE_ENROLLMENT_ID_SEQ", initialValue = 1, allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "COURSE_ENROLLMENT_ID_SEQ")
 	private Long courseEnrollmentId;
+
 
 }
