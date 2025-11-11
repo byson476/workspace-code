@@ -11,6 +11,8 @@ import org.springframework.test.annotation.Rollback;
 
 import com.itwill.SpringJpaApplicationTests;
 import com.itwill.jpa.relation.entity.Address;
+import com.itwill.jpa.relation.entity.Course;
+import com.itwill.jpa.relation.entity.CourseEnrollment;
 import com.itwill.jpa.relation.entity.Student;
 
 import jakarta.transaction.Transactional;
@@ -20,6 +22,8 @@ class StudentRepositoryTest extends SpringJpaApplicationTests {
 	StudentRepository studentRepository;
 	@Autowired
 	AddressRepository addressRepository;
+	@Autowired
+	CourseRepository courseRepository;
 	
 	
 	
@@ -60,6 +64,21 @@ class StudentRepositoryTest extends SpringJpaApplicationTests {
 
 	}
 
+	@Test
+	@Transactional
+	@Rollback(false)
+	void saveStudentWithCourseEnrollments(){
+		Student student8=studentRepository.findById(8L).get();
+		Course course3 = courseRepository.findById(3L).get();
+		CourseEnrollment newCourseEnrollment=	
+				CourseEnrollment.builder().
+				student(student8).
+				course(course3).
+				build();
+		student8.getCourseEnrollments().add(newCourseEnrollment);
+		studentRepository.save(student8);
+
+	}
 
 
 }
