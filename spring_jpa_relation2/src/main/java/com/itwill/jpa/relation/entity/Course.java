@@ -13,6 +13,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -63,6 +64,7 @@ public class Course {
 	private List<CourseEnrollment> courseEnrollments = new ArrayList<CourseEnrollment>();
 
 	@ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE,CascadeType.REMOVE},fetch = FetchType.LAZY)
+	@JoinColumn(name="tutor_id")
 	private Tutor tutor;
 
 }
