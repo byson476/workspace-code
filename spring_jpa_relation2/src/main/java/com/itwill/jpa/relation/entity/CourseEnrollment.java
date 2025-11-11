@@ -1,9 +1,13 @@
 package com.itwill.jpa.relation.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -27,5 +31,12 @@ public class CourseEnrollment {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "COURSE_ENROLLMENT_ID_SEQ")
 	private Long courseEnrollmentId;
 
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name="stud_id")
+	private Student student;
+
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name="course_id")
+	private Course course;
 
 }
