@@ -1,9 +1,13 @@
 package com.itwill.jpa.relation.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -37,4 +41,11 @@ public class Address {
 	private String zip;
 	private String country;
 
+	@Builder.Default
+	@OneToMany(mappedBy = "address")
+	private List<Student> students=new ArrayList<Student>();
+	
+	@Builder.Default
+	@OneToMany(mappedBy = "address")
+	private List<Tutor> tutors=new ArrayList<Tutor>();
 }
