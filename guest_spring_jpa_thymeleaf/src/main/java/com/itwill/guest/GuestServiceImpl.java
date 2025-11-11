@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.itwill.guest.dto.GuestDto;
 import com.itwill.guest.entity.Guest;
 /*
  * - 방명록(guest) 관리 비즈니스로직(업무)를 수행하는 클래스
@@ -21,7 +22,7 @@ public class GuestServiceImpl implements GuestService{
 		 * 방명록쓰기
 		 */
 		@Override
-		public int guestWrite(Guest guest) 
+		public int guestWrite(GuestDto guestDto) 
 				throws Exception{
 			
 			return 0;
@@ -30,7 +31,7 @@ public class GuestServiceImpl implements GuestService{
 		 * 방명록번호로 1개보기
 		 */
 		@Override
-		public Guest guestDetail(int guest_no) throws Exception{
+		public GuestDto guestDetail(int guest_no) throws Exception{
 			return null;
 		}
 		/*
@@ -45,7 +46,7 @@ public class GuestServiceImpl implements GuestService{
 		 * 방명록 리스트보기
 		 */
 		@Override
-		public List<Guest> guestList()throws Exception {
+		public List<GuestDto> guestList()throws Exception {
 			return null;
 		}
 		/*
@@ -60,8 +61,8 @@ public class GuestServiceImpl implements GuestService{
 		 * 방명록 전체,이름,제목,내용 으로검색해서 리스트보기
 		 */
 		
-		public List<Guest> findByGuest(int searchType,String searchString)throws Exception{
-			List<Guest> guestList=new ArrayList<Guest>();
+		public List<GuestDto> findByGuest(int searchType,String searchString)throws Exception{
+			List<GuestDto> guestList=new ArrayList<GuestDto>();
 			switch (searchType) {
 			case GuestService.GUEST_SEARCH_BY_ALL:
 				guestList =null;
@@ -82,7 +83,7 @@ public class GuestServiceImpl implements GuestService{
 		 * 방명록수정
 		 */
 		@Override
-		public int guestUpdate(Guest guest) throws Exception{
+		public int guestUpdate(GuestDto guestDto) throws Exception{
 			return 0;
 		}
 		
