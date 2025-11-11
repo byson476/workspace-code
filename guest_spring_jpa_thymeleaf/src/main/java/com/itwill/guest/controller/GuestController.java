@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.itwill.guest.GuestService;
+import com.itwill.guest.dto.GuestDto;
 import com.itwill.guest.entity.Guest;
 
 import lombok.extern.log4j.Log4j2;
@@ -34,7 +35,7 @@ public class GuestController {
 	}
 	@GetMapping("/guest_list")
 	public String guest_list(Model model) throws Exception{
-		List<Guest> guestList=guestService.guestList();
+		List<GuestDto> guestList=guestService.guestList();
 		model.addAttribute("guestList", guestList);
 		return "guest_list";
 	}
@@ -52,8 +53,8 @@ public class GuestController {
 	@GetMapping(value="/guest_view",params = "guest_no")
 	public String guest_view(@RequestParam(value = "guest_no",required = true) int guest_no,Model model)
 			throws Exception {
-		Guest guest= guestService.guestDetail(guest_no);
-		model.addAttribute("guest", guest);
+		GuestDto guestDto= guestService.guestDetail(guest_no);
+		model.addAttribute("guest", guestDto);
 		return "guest_view";
 	}
 	
@@ -82,8 +83,8 @@ public class GuestController {
 									RedirectAttributes redirectAttributes
 									) 
 			throws Exception{
-		Guest guest=new Guest(0, guestName, null, guestEmail, guestHomepage, guestTitle, guestContent);
-		int guest_no=guestService.guestWrite(guest);
+		GuestDto guestDto=new GuestDto(0, guestName, null, guestEmail, guestHomepage, guestTitle, guestContent);
+		int guest_no=guestService.guestWrite(guestDto);
 		redirectAttributes.addAttribute("guest_no", guest_no);
 		
 		return "redirect:guest_view";
@@ -98,8 +99,8 @@ public class GuestController {
 	
 	@PostMapping("/guest_modify_form")
 	public String guest_modify_form(@RequestParam("guest_no") int guest_no,Model model)throws Exception {
-		Guest guest=guestService.guestDetail(guest_no);
-		model.addAttribute("guest", guest);
+		GuestDto guestDto=guestService.guestDetail(guest_no);
+		model.addAttribute("guest", guestDto);
 		return "guest_modify_form";
 	}
 	
@@ -119,7 +120,7 @@ public class GuestController {
 										@RequestParam("guest_content") String guest_content
 										,RedirectAttributes redirectAttributes) throws Exception{
 		
-		Guest guest=Guest.builder()
+		GuestDto guestDto=GuestDto.builder()
 				.guestNo(guest_no)
 				.guestContent(guest_content)
 				.guestEmail(guest_email)
@@ -127,7 +128,7 @@ public class GuestController {
 				.guestName(guest_name)
 				.guestTitle(guest_title)
 				.build();
-		guestService.guestUpdate(guest);
+		guestService.guestUpdate(guestDto);
 		redirectAttributes.addAttribute("guest_no", guest_no);
 		return "redirect:guest_view";
 	}
