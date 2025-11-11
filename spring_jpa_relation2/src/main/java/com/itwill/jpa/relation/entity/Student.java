@@ -65,7 +65,7 @@ public class Student {
 	*/
 	@ToString.Exclude
 	@Builder.Default
-	@OneToMany(mappedBy = "student", cascade = CascadeType.MERGE,fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "student", cascade = CascadeType.MERGE,fetch = FetchType.EAGER)
 	private List<CourseEnrollment> courseEnrollments=new ArrayList<CourseEnrollment>();
 
 }

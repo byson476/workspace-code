@@ -45,7 +45,7 @@ public class CourseEnrollment {
 	@JoinColumn(name="stud_id")
 	private Student student;
 
-	@ManyToOne(fetch = FetchType.LAZY)
+	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name="course_id")
 	private Course course;
 
