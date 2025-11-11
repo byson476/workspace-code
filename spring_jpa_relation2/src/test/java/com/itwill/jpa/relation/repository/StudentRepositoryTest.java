@@ -82,6 +82,7 @@ class StudentRepositoryTest extends SpringJpaApplicationTests {
 	@Transactional
 	@Rollback(false)
 	void selectStudentWithCourseEnrollements(){
+		/************** FetchType.LAZY ****************/
 		Student student1=studentRepository.findById(1L).get();
 		List<CourseEnrollment> courseEnrollments= student1.getCourseEnrollments();
 		System.out.println(courseEnrollments.size());

@@ -1,6 +1,8 @@
 package com.itwill.jpa.relation.entity;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -10,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -44,7 +47,10 @@ public class Tutor {
 	@ManyToOne(cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
 	@JoinColumn(name="addr_id")
 	private Address address;
-
 	
+	
+	@Builder.Default
+	@OneToMany(mappedBy = "tutor")
+	private List<Course> courses=new ArrayList<Course>();
 
 }

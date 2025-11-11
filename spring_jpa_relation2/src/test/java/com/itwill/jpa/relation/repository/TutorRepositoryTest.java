@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.itwill.SpringJpaApplicationTests;
 import com.itwill.jpa.relation.entity.Address;
+import com.itwill.jpa.relation.entity.Course;
 import com.itwill.jpa.relation.entity.Tutor;
 
 class TutorRepositoryTest extends SpringJpaApplicationTests{
@@ -21,10 +22,9 @@ class TutorRepositoryTest extends SpringJpaApplicationTests{
 	
 	
 	@Test
-	@Disabled
 	@Transactional
 	@Rollback(false)
-	void tutorWithAddressSaveAndRead() {
+	void tutorWithCourseAndAddressSave() {
 		
 		
 		Tutor tutor1=Tutor.builder()
@@ -47,11 +47,33 @@ class TutorRepositoryTest extends SpringJpaApplicationTests{
 				.zip("77777")
 				.country("대한민국")
 				.build();
+
+
+		Course course1=Course.builder()
+						.name("BEST PROGRAMMING")
+						.description("베스트프로그래밍 강의입니다.")
+						.startDate(LocalDateTime.now())
+						.endDate(LocalDateTime.now().plusMonths(2))
+						.build();		
+		Course course2=Course.builder()
+						.name("BEST JAVA")
+						.description("베스트자바 강의입니다.")
+						.startDate(LocalDateTime.now())
+						.endDate(LocalDateTime.now().plusMonths(1))
+						.build();		
+		Course course3=Course.builder()
+						.name("BEST SPRING")
+						.description("베스트스프링 강의입니다.")
+						.startDate(LocalDateTime.now())
+						.endDate(LocalDateTime.now().plusMonths(3))
+						.build();		
+		/*****OWNER 테이블 *************/
+		tutor1.setAddress(address);
+		tutor2.setAddress(address);
+		/*****OWNER 테이블 아님*********/
+
 		
-		
-		
-		
-		
+
 	}
 	@Test
 	@Disabled
