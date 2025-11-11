@@ -22,6 +22,8 @@ import java.util.Date;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 
+import com.itwill.guest.dto.GuestDto;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -51,6 +53,19 @@ public class Guest {
 	private String guestHomepage;
 	private String guestTitle;
 	private String guestContent;
+
+	public static Guest toEntity(GuestDto guestDto){
+		return Guest.builder()
+				.guestNo(guestDto.getGuestNo())
+				.guestName(guestDto.getGuestName())
+				.guestDate(guestDto.getGuestDate())
+				.guestEmail(guestDto.getGuestEmail())
+				.guestHomepage(guestDto.getGuestHomepage())
+				.guestTitle(guestDto.getGuestTitle())
+				.guestContent(guestDto.getGuestContent())	
+				.build();
+	}
+
 	@Override
 	public String toString() {
 		return "Guest [guestNo=" + guestNo + ", guestName=" + guestName + ", guestDate=" + guestDate + ", guestEmail="
