@@ -1,5 +1,7 @@
 package com.itwill.user;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -48,12 +50,11 @@ public class UserServiceImpl implements UserService {
 	public int login(String userId,String password) throws Exception{
 		int result=-1;
 		//1.아이디존재여부
-		/*
-		User user = userDao.findUser(userId);
-		if(user==null) {
-			//아이디존재안함
+		Optional<User> optionalUser = userRepository.findById(userId);
+		if(optionalUser.isEmpty()){
 			result=0;
 		}else {
+			User user=optionalUser.get();
 			//아이디존재함
 			if(user.getPassword().equals(password)) {
 				//패쓰워드일치
@@ -63,7 +64,7 @@ public class UserServiceImpl implements UserService {
 				result=1;
 			}
 		}
-			*/
+		
 		return result;
 	}
 	/*
