@@ -4,25 +4,25 @@
 	<meta charset="UTF-8">
 	<title>Insert title here</title>
 	<script>
-		
+		window.alert('1.head');
 	</script>
 </head>
 <body>
 	<h1>javascript position flow..</h1>
 	<hr>
 	<script>
-		
+		window.alert('2.body start');
 	</script>
 	<ol>
 		<li>content</li>
-		<li><a href="">content</a></li>
+		<li><a href="javascript:alert('a href');">content</a></li>
 		<li>content</li>
-		<li onmouseover="">content[mouseover event처리1]</li>
+		<li onmouseover="alert('mouse over event처리1');">content[mouseover event처리1]</li>
 		<li>content</li>
 	</ol>
 
 	<script>
-		
+		window.alert('3.body end');
 	</script>
 
 </body>
