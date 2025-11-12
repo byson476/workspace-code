@@ -3,16 +3,15 @@ package com.itwill.user.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.itwill.user.User;
 import com.itwill.user.UserService;
+import com.itwill.user.dto.UserDto;
+import com.itwill.user.entity.User;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 /*
 /user_main
@@ -46,12 +45,12 @@ public class UserController {
 	
 	
 	@PostMapping("/user_write_action")
-	public String user_write_action(@ModelAttribute User user,RedirectAttributes redirectAttributes) throws Exception{
-		int result=userService.create(user);
+	public String user_write_action(@ModelAttribute UserDto userDto,RedirectAttributes redirectAttributes) throws Exception{
+		int result=userService.create(userDto);
 		if(result == -1) {
-			String msg=user.getUserId()+ " 는 이미존재하는 아이디입니다.";
+			String msg=userDto.getUserId()+ " 는 이미존재하는 아이디입니다.";
 			redirectAttributes.addFlashAttribute("msg", msg);
-			redirectAttributes.addFlashAttribute("fuser", user);
+			redirectAttributes.addFlashAttribute("fuser", userDto);
 			return "redirect:user_write_form";
 		}
 		return "forward:user_login_action";
@@ -63,25 +62,25 @@ public class UserController {
 	}
 	
 	@PostMapping("/user_login_action")
-	public String user_login_action(@ModelAttribute User user,
+	public String user_login_action(@ModelAttribute UserDto userDto,
 									HttpSession session,
 									RedirectAttributes redirectAttributes) throws Exception{
-		int result=userService.login(user.getUserId(), user.getPassword());
+		int result=userService.login(userDto.getUserId(), userDto.getPassword());
 		if(result==0) {
 			//0.아이디존재안함
-			String msg1=user.getUserId()+" 는 존재하지않는 아이디입니다.";
+			String msg1=userDto.getUserId()+" 는 존재하지않는 아이디입니다.";
 			redirectAttributes.addFlashAttribute("msg1", msg1);
-			redirectAttributes.addFlashAttribute("fuser", user);
+			redirectAttributes.addFlashAttribute("fuser", userDto);
 			return "redirect:user_login_form";
 		}else if(result==1) {
 			//1:패쓰워드 불일치
 			String msg2="패쓰워드가 일치하지않습니다.";
 			redirectAttributes.addFlashAttribute("msg2", msg2);
-			redirectAttributes.addFlashAttribute("fuser", user);
+			redirectAttributes.addFlashAttribute("fuser", userDto);
 			return "redirect:user_login_form";
 		}else if(result==2) {
 			//2:로그인성공(세션)
-			session.setAttribute("sUserId", user.getUserId());
+			session.setAttribute("sUserId", userDto.getUserId());
 			return "redirect:user_main";
 			
 		}else {
@@ -109,8 +108,8 @@ public class UserController {
 			return "redirect:user_main";
 		}
 		/**********************/
-		User loginUser=userService.findUser(sUserId);
-		model.addAttribute("loginUser", loginUser);
+		UserDto loginUserDto=userService.findUser(sUserId);
+		model.addAttribute("loginUser", loginUserDto);
 		return "user_view";
 	}
 	@PostMapping("/user_modify_form")
@@ -121,13 +120,13 @@ public class UserController {
 			return "redirect:user_main";
 		}
 		/**********************/
-		User loginUser=userService.findUser(sUserId);
-		model.addAttribute("loginUser", loginUser);
+		UserDto loginUserDto=userService.findUser(sUserId);
+		model.addAttribute("loginUser", loginUserDto);
 		return "user_modify_form";
 	}
 	
 	@PostMapping("/user_modify_action")
-	public String user_modify_action(@ModelAttribute User user,HttpSession session) throws Exception{
+	public String user_modify_action(@ModelAttribute UserDto userDto,HttpSession session) throws Exception{
 		/*****login check******/
 		String sUserId=(String)session.getAttribute("sUserId");
 		if(sUserId==null) {
@@ -135,7 +134,7 @@ public class UserController {
 		}
 		/**********************/
 		//user.setUserId(sUserId);
-		userService.update(user);
+		userService.update(userDto);
 		return "redirect:user_view";
 	}
 	@PostMapping("/user_remove_action")

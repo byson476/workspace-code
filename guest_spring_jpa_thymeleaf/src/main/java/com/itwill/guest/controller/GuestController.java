@@ -83,7 +83,7 @@ public class GuestController {
 									RedirectAttributes redirectAttributes
 									) 
 			throws Exception{
-		GuestDto guestDto=new GuestDto(1, guestName, null, guestEmail, guestHomepage, guestTitle, guestContent);
+		GuestDto guestDto=new GuestDto(null, guestName, null, guestEmail, guestHomepage, guestTitle, guestContent);
 		int guest_no=guestService.guestWrite(guestDto);
 		redirectAttributes.addAttribute("guest_no", guest_no);
 		

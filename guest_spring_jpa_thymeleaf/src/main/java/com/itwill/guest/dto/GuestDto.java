@@ -21,7 +21,6 @@ public class GuestDto {
 	private String guestHomepage;
 	private String guestTitle;
 	private String guestContent;
-
     public static GuestDto toDto(Guest guestEntity){
         return GuestDto.builder()
                 .guestNo(guestEntity.getGuestNo())

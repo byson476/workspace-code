@@ -1,11 +1,13 @@
 package com.itwill.user;
 
+import com.itwill.user.dto.UserDto;
+
 public interface UserService {
 
 	/*
 	 * 회원가입
 	 */
-	int create(User user) throws Exception;
+	int create(UserDto userDto) throws Exception;
 
 	/*
 	 * 회원로그인
@@ -18,12 +20,12 @@ public interface UserService {
 	/*
 	 * 회원상세보기
 	 */
-	User findUser(String userId) throws Exception;
+	UserDto findUser(String userId) throws Exception;
 
 	/*
 	 * 회원수정
 	 */
-	int update(User user) throws Exception;
+	int update(UserDto userDto) throws Exception;
 
 	/*
 	 * 회원탈퇴

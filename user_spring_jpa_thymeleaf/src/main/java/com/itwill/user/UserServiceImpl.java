@@ -3,6 +3,9 @@ package com.itwill.user;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.itwill.user.dto.UserDto;
+import com.itwill.user.entity.User;
+
 /*
  * - 회원관리 업무(비즈니스로직,예외처리,트랜젝션,보안,로깅)을 수행하는 클래스
  * - 웹컴포넌트(서블릿,JSP)에서 직접접근(메쏘드호출)하는 클래스(객체)
@@ -10,29 +13,29 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class UserServiceImpl implements UserService {
-	@Autowired
-	private UserDao userDao;
-	
+
 	
 	/*
 	 * 회원가입
 	 */
 	@Override
-	public int create(User user)throws Exception{
+	public int create(UserDto userDto)throws Exception{
 		/*
 		 * -1:아이디중복
 		 *  1:회원가입성공
 		 */
-		System.out.println(user);
-		if(userDao.countByUserId(user.getUserId())==1) {
+		/*
+		if(userDao.countByUserId(userDto.getUserId())==1) {
 			//아이디중복
 			return -1;
 		}else {
 			//아이디안중복
 			//회원가입
-			userDao.insert(user);
+			userDao.insert(userDto);
 			return 1;
 		}
+		*/
+		return 0;
 	}
 	/*
 	 * 회원로그인
@@ -44,6 +47,7 @@ public class UserServiceImpl implements UserService {
 	public int login(String userId,String password) throws Exception{
 		int result=-1;
 		//1.아이디존재여부
+		/*
 		User user = userDao.findUser(userId);
 		if(user==null) {
 			//아이디존재안함
@@ -58,21 +62,22 @@ public class UserServiceImpl implements UserService {
 				result=1;
 			}
 		}
+			*/
 		return result;
 	}
 	/*
 	 * 회원상세보기
 	 */
 	@Override
-	public User findUser(String userId)throws Exception{
-		return userDao.findUser(userId);
+	public UserDto findUser(String userId)throws Exception{
+		return null;
 	}
 	/*
 	 * 회원수정
 	 */
 	@Override
-	public int update(User user)throws Exception{
-		return userDao.update(user);
+	public int update(UserDto userDto)throws Exception{
+		return 0;
 	}
 	
 	/*
@@ -80,7 +85,7 @@ public class UserServiceImpl implements UserService {
 	 */
 	@Override
 	public int remove(String userId)throws Exception{
-		return userDao.delete(userId);
+		return 0;
 	}
 	
 }
