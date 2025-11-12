@@ -39,7 +39,7 @@
 									로그인</b></td>
 						</tr>
 					</table> <!-- login Form  -->
-					<form name="f" th:object="${(fuser!=null) ? fuser:new com.itwill.user.User()}">
+					<form name="f" th:object="${(fuser!=null) ? fuser:new com.itwill.user.dto.UserDto()}">
 						<table border="0" cellpadding="0" cellspacing="1" bgcolor="BBBBBB">
 							<tr>
 								<td width=100 align=center bgcolor="E6ECDE" height="22">사용자
