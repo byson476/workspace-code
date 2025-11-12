@@ -1,69 +1,102 @@
 <!DOCTYPE html>
 <html>
-
-<head>
-  <meta charset="UTF-8" />
-  <title>Insert title here</title>
-  <script type="text/javascript">
-    /*
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <script type="text/javascript">
+/*
 변수,상수,리터럴
 */
-
-    /*
+  let a1="text";
+  let a2='text2';
+  let b=123;
+  let c=123.45;
+  let d=true;
+  /*
 전역에 선언된 var변수는 윈도우 속성으로 생성
 전역에 선언된 var변수는 중복선언되어도 에러발생안함
-	
+
 전역에 선언된 let변수는 윈도우 속성으로 생성되지않음
 전역에 선언된 let변수는 중복선언되면 에러발생함
 */
-
-    //TypeError: Assignment to constant variable.
-    //e='문자상수1변경';
-    //f=34;
-
-
-
-
-    /*********Object************/
-    /*
-   Object객체생성
-    1. 생성자함수
-    2. JSON(JavasScript Object Notation) {,},[,],:
+  const e='문자상수';
+  const f=789;
+  //TypeError: Assignment to constant variable.
+  //e='문자상수1변경';
+  //f=34;
+  console.log(a1);
+  console.log(a2);
+  console.log(b);
+  console.log(c);
+  console.log(d);
+/*********Object************/
+  /*
+  Object객체생성
+  1. 생성자함수
+  2. JSON(JavasScript Object Notation) {,},[,],:
   */
-   
-    /*********Array************/
-    /*
+  let o1=new Object();    
+  let o2={};
+  console.log(o1.toString()); 
+  console.log(o1.toString()); 
+  /*********Array************/
+  /*
    Array 객체생성
     1. 생성자함수
     2. JSON(JavasScript Object Notation)
-*/
-   
-    /*****JSON을 사용한 객체(Object,Array)생성*******/
-    
-
-   
-
+  */
+  let array1=new Array();
+  let array2=[];
+  console.log(array1);
+  console.log(array2);
+  /*****JSON을 사용한 객체(Object,Array)생성*******/
+  let student={
+    no:1,
+    name:'KIM',
+    kor:89,
+    eng:99,
+    math:67,
+    method1:function (){
+      console.log('method1:'+ this.no);
+    },
     /*
+    method2: function method2(){
+      console.log('method2:'+this.name);
+    }
+      */
+    method2(){
+      console.log('method2:'+this.name);
+    }
+
+  };
+  console.log(student);
+  console.log(student.no);
+  console.log(student.name);
+  console.log(student.kor);
+  console.log(student.eng);
+  student.method1();
+  student.method2();
+  /*
   let :자바스트립트변수범위는 블록에의해서 생성된다.
   */
-    console.log("----------------------undefined------------------");
-    
-    console.log("----------------------typeof------------------");
-    
+      console.log("----------------------undefined------------------");
 
-    console.log("-------------- let 로선언된변수 재선언(error) ------------");
-    /*
+      console.log("----------------------typeof------------------");
+
+      console.log("-------------- let 로선언된변수 재선언(error) ------------");
+      /*
     Cannot redeclare block-scoped variable 'a1'.javascript
     let a1=123231;
     */
-    console.log("-------------- const 로선언된변수 재선언(error) ------------");
-    //const e=false;
-  </script>
-</head>
+      console.log(
+        "-------------- const 로선언된변수 재선언(error) ------------"
+      );
+      //const e=false;
+    </script>
+  </head>
 
-<body>
-  <h1>javascript variable</h1>
-  <hr />
-</body>
-
+  <body>
+    <h1>javascript variable</h1>
+    <hr />
+  </body>
 </html>
