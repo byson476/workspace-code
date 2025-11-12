@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RestController
 public class JavaScriptAjaxRestController {
 
-    @GetMapping(value="/01.ajaxRequestGET")
+    @GetMapping(value="/01.ajaxRequestGET/{id}")
     public Map<String, Object> ajaxRequestGET(@PathVariable("id") String id) {
         System.out.println(">> 01.ajaxRequestGETGET-->" + id);
         int status = 0;
