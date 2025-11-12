@@ -134,6 +134,7 @@ public class UserController {
 		}
 		/**********************/
 		//user.setUserId(sUserId);
+		System.out.println(">>>>>>>>>>>>>>>>>>>"+userDto);
 		userService.update(userDto);
 		return "redirect:user_view";
 	}
