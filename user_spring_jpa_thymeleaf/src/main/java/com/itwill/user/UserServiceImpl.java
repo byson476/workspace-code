@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import com.itwill.user.dto.UserDto;
 import com.itwill.user.entity.User;
+import com.itwill.user.repository.UserRepository;
 
 /*
  * - 회원관리 업무(비즈니스로직,예외처리,트랜젝션,보안,로깅)을 수행하는 클래스
@@ -12,9 +13,12 @@ import com.itwill.user.entity.User;
  * - Dao를 이용해서 데이타베이스를 조작작업(CRUD)하는 클래스
  */
 @Service
+
 public class UserServiceImpl implements UserService {
 
-	
+	@Autowired
+	private UserRepository userRepository;
+
 	/*
 	 * 회원가입
 	 */
@@ -24,18 +28,15 @@ public class UserServiceImpl implements UserService {
 		 * -1:아이디중복
 		 *  1:회원가입성공
 		 */
-		/*
-		if(userDao.countByUserId(userDto.getUserId())==1) {
+		if(userRepository.countByUserId(userDto.getUserId())==1) {
 			//아이디중복
 			return -1;
 		}else {
 			//아이디안중복
 			//회원가입
-			userDao.insert(userDto);
+			userRepository.save(User.toEntity(userDto));
 			return 1;
 		}
-		*/
-		return 0;
 	}
 	/*
 	 * 회원로그인
