@@ -6,24 +6,33 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.stereotype.Controller;
+
 import com.itwill.ajax.domain.Guest;
 import com.itwill.ajax.domain.News;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 
+@RestController
 public class SpringRestReponseController {
 
     /********** response string *********/
-
+    @GetMapping(value="/response_string", produces = "text/plain;charset=UTF-8")
     public String response_string() {
         return "Hello string for javascript ajax request[한글]";
     }
 
     /********** response html *********/
+    @GetMapping(value="/response_html", produces = "text/html;charset=UTF-8")
     public String response_html() {
         return "<h3>Hello string for javascript ajax request[한글]</h3><hr>";
     }
 
     /********** response bean *********/
+    @GetMapping(value = "/response_json1",produces = "application/json;charset=UTF-8")
     public News response_json1() {
         return new News(1, "타이틀1", "중양일보", new Date().toLocaleString());
     }
