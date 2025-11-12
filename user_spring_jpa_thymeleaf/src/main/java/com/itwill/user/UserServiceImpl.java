@@ -72,13 +72,14 @@ public class UserServiceImpl implements UserService {
 	 */
 	@Override
 	public UserDto findUser(String userId)throws Exception{
-		return null;
+		return UserDto.toDto(userRepository.findById(userId).get());
 	}
 	/*
 	 * 회원수정
 	 */
 	@Override
 	public int update(UserDto userDto)throws Exception{
+		userRepository.save(User.toEntity(userDto));
 		return 0;
 	}
 	
@@ -87,6 +88,7 @@ public class UserServiceImpl implements UserService {
 	 */
 	@Override
 	public int remove(String userId)throws Exception{
+		userRepository.deleteById(userId);
 		return 0;
 	}
 	
