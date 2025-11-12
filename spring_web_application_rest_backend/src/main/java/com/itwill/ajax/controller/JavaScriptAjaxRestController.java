@@ -6,20 +6,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.ajax.domain.News;
-
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
+@RestController
 public class JavaScriptAjaxRestController {
 
-    
+    @GetMapping(value="/01.ajaxRequestGET")
     public Map<String, Object> ajaxRequestGET(@PathVariable("id") String id) {
         System.out.println(">> 01.ajaxRequestGETGET-->" + id);
         int status = 0;
