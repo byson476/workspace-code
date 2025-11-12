@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>this</h1><hr>
+<script type="text/javascript">
+	
+	let obj1={
+		no:1,
+		func1:function(){
+			console.log('obj1.func1 -->this:'+this.no);
+		}
+		
+	}
+	let obj2={
+		no:2,
+		func2:function(){
+			console.log('obj1.func2 -->this:'+this.no);
+		}
+		
+	}
+	console.log('--------func----------');
+
+	console.log('--------func.call(obj1)----------');
+
+	console.log('--------func.apply(obj1)----------');
+;
+	
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
