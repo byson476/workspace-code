@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class GuestDto {
-    private Integer guestNo;
+    private int guestNo;
 	private String guestName;
 	private Date guestDate;
 	private String guestEmail;
