@@ -3,6 +3,7 @@ package com.itwill.user.entity;
 import lombok.Data;
 
 @Data
+
 public class User {
 	/*
 	 * =================================== 
