@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class GuestDto {
-    private int guestNo;
+    private Integer guestNo;
 	private String guestName;
 	private Date guestDate;
 	private String guestEmail;
@@ -34,11 +34,13 @@ public class GuestDto {
                 .build();
     }
 
-	@Override
-	public String toString() {
-		return "Guest [guestNo=" + guestNo + ", guestName=" + guestName + ", guestDate=" + guestDate + ", guestEmail="
-				+ guestEmail + ", guestHomepage=" + guestHomepage + ", guestTitle=" + guestTitle + ", guestContent="
-				+ guestContent + "]\n";
-	}
+    @Override
+    public String toString() {
+        return "GuestDto [guestNo=" + guestNo + ", guestName=" + guestName + ", guestDate=" + guestDate
+                + ", guestEmail=" + guestEmail + ", guestHomepage=" + guestHomepage + ", guestTitle=" + guestTitle
+                + ", guestContent=" + guestContent + "]\n";
+    }
+
+	
 	
 }

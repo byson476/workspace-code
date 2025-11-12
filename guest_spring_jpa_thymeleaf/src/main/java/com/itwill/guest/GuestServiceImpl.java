@@ -24,9 +24,11 @@ public class GuestServiceImpl implements GuestService{
 		@Override
 		public int guestWrite(GuestDto guestDto) 
 				throws Exception{
-					System.out.println(guestDto);
-			Guest guestEntity=guestRepository.save(Guest.toEntity(guestDto));
-			return 0;
+					System.out.println("GuestDto-->"+guestDto);
+					Guest guest= Guest.toEntity(guestDto);
+					System.out.println("Guest-->"+guest);
+			Guest guestEntity=guestRepository.save(guest);
+			return guestEntity.getGuestNo();
 		}
 		/*
 		 * 방명록번호로 1개보기

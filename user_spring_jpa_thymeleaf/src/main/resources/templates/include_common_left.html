@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div th:fragment="left">
+		<p>
+			<strong>메 뉴</strong>
+		</p>
+		<ul th:if="${session.sUserId!=null}">
+			<li><a href="" th:text="${session.sUserId}">guard1 님</a></li>
+			<li><a href="user_view">내정보</a></li>
+			<li><a href="user_logout_action">로그아웃</a></li>
+		</ul>
+
+		<ul th:unless="${session.sUserId!=null}">
+			<li><a href="user_login_form">로그인</a></li>
+			<li><a href="user_write_form">회원가입</a></li>
+		</ul>
+	</div>
+</body>
+</html>
