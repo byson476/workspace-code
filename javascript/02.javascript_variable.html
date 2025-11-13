@@ -76,6 +76,43 @@
   console.log(student.eng);
   student.method1();
   student.method2();
+
+  let studentArray=[
+    {
+      no:1,
+      name:"LEE",
+      method(){
+        console.log(">>>> method:"+this.no+","+this.name);
+      }
+    },
+    {
+      no:2,
+      name:"KIM",
+      method(){
+        console.log(">>>> method:"+this.no+","+this.name);
+      }
+    },
+    {
+      no:3,
+      name:"SIM",
+      method(){
+        console.log(">>>> method:"+this.no+","+this.name);
+      }
+    }
+  ];
+  let nameArray=["LEE","KIM","SIM"];
+  let scoreArray=[90,45,98];   
+  
+  for(let i=0;i<studentArray.length;i++){
+     studentArray[i].method();
+  }
+  for (let i = 0; i < nameArray.length; i++) {
+    console.log(nameArray[i]);
+    
+  }
+  for (let i = 0; i < scoreArray.length; i++) {
+    console.log(scoreArray[i]);
+  }
   /*
   let :자바스트립트변수범위는 블록에의해서 생성된다.
   */
