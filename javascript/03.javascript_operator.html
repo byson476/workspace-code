@@ -1,68 +1,67 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-</head>
-<body>
-<h1>javascript operator</h1><hr>
-<script type="text/javascript">
-	console.log('------- === (값과타입이일치) ------');
-	/*
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+  </head>
+  <body>
+    <h1>javascript operator</h1>
+    <hr />
+    <script type="text/javascript">
+      console.log("------- === (값과타입이일치) ------");
+      /*
 		=== (엄격한 동등 연산자)
 		- 타입까지 동일해야 true 반환
 		- 비교 전 형 변환이 일어나지 않음 → 가장 안전한 비교 방식
 		*/
-	let number1= 1;
-	let number2="1";
-	console.log("값이일치:"+(number1==number2));
-	console.log("값과 타입이일치:"+(number1===number2));
-	console.log("1 == '1' : "+(1=='1'));
-	console.log("1 === '1' : "+(1==='1'));
-	console.log("0 == false : "+(0==false));
-	console.log("0 === false : "+(0===false));
+      let number1 = 1;
+      let number2 = "1";
+      console.log("값이일치:" + (number1 == number2));
+      console.log("값과 타입이일치:" + (number1 === number2));
+      console.log("1 == '1' : " + (1 == "1"));
+      console.log("1 === '1' : " + (1 === "1"));
+      console.log("0 == false : " + (0 == false));
+      console.log("0 === false : " + (0 === false));
 
-	console.log('-------논리형타입으로자동변경------------');
-	//falsy한값
-	let zeroValue=0;
-	let nullValue=null;
-	let undefinedVar;
-	let emptyStr='';
-	console.log(!!zeroValue);
-	console.log(!!nullValue);
-	console.log(!!undefinedVar);
-	console.log(!!emptyStr);
-	if(zeroValue){
-
-	}else{
-		console.log(zeroValue,"-->",'false')
-	}
-	//truthy한값(모든데이타)
-	let zeroNumberStr='0';
-	let boolStr='false';
-	let number=121212;
-	let str='김';
-	let object={};
-	let array=[];
-	if(number){
-		console.log(number,'-->','true');
-	}
-
-	console.log('-------3항연산자-------------------------');
-	
-
-	
-	
-	
-	
-</script>
-
-
-</body>
+      console.log("-------논리형타입으로자동변경------------");
+      //falsy한값
+      let zeroValue = 0;
+      let nullValue = null;
+      let undefinedVar;
+      let emptyStr = "";
+      console.log(!!zeroValue);
+      console.log(!!nullValue);
+      console.log(!!undefinedVar);
+      console.log(!!emptyStr);
+      if (zeroValue) {
+      } else {
+        console.log(zeroValue, "-->", "false");
+      }
+      //truthy한값(모든데이타)
+      let zeroNumberStr = "0";
+      let boolStr = "false";
+      let number = 121212;
+      let str = "김";
+      let object = {};
+      let array = [];
+      if (number) {
+        console.log(number, "-->", "true");
+      }
+      console.log(!!zeroNumberStr);
+      console.log(!!boolStr);
+      console.log(!!number);
+      console.log(!!str);
+      console.log(!!object);
+      console.log(!!array);
+      console.log("-----------------3항연산자-------------------------");
+      let a = 12;
+      let b = 20;
+      let result = a > b ? a : b;
+      console.log("result:", result);
+      a > b ? console.log("a가 b보다크다") : console.log("b가a보다 크거나같다");
+	let no=90;
+	let msg=(no>0)?'양수':'음수';
+	console.log(msg);
+    </script>
+  </body>
 </html>
-
-
-
-
-
-
