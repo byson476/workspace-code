@@ -16,9 +16,29 @@
 	*/
 	/********************1.Object[JSON]********************/
 	/***** 멤버(프로퍼티) 동적추가*******/
-	
+	let studentObject1={
+		id:'aaa',
+		name:'김태희',
+		weight:56.59,
+		married:true,
+		setWeight(weight){
+			this.weight=weight;
+		},
+		getWeight(){
+			return this.weight;
+		},
+		toString(){
+			return `[${this.id}] ${this.name},${this.weight},${this.married}`;
+		}
+	};
 
-	
+	studentObject1.age=33;
+	studentObject1.getName=function(){
+		return this.name;
+	};
+	studentObject1.setName=function(name){
+		this.name=name;
+	}
 
 	document.write("-------------studentObject1출력--------------<br>");
 	
