@@ -110,16 +110,31 @@
         },
       ];
       /*******************Array[생성자함수]*******************/
-	  let idArray2=new Array('aaa','bbb','ccc');
-	  let nameArray2=new Array('KIM','LEE','PARK');
-
-
-      document.write("--------------------Array출력----------------------<br>");
-
-      document.write(
-        "--------------------Array출력[Object]----------------------<br>"
+      let idArray2 = new Array("aaa", "bbb", "ccc");
+      let nameArray2 = new Array("KIM", "LEE", "PARK");
+      let studentArray2 = new Array(
+										{
+										no: 1,
+										name: "KIM",
+										},
+										{
+										no: 2,
+										name: "LEE",
+										},
+										{
+										no: 3,
+										name: "PARK",
+										}
       );
-
+      document.write("--------------------Array출력----------------------<br>");
+	  idArray.forEach(function(id,index){
+		document.write(`${id}<br>`);
+	  });
+	  nameArray.forEach((name,index)=>{
+		document.write(`${name}<br>`);
+	  })
+      document.write("--------------------Array출력[Object]--------------<br>");
+	  
       /*
 	https://www.w3schools.com/
 	https://developer.mozilla.org/ko/
