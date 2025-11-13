@@ -54,18 +54,21 @@
 		document.write('#########outer_function1()호출 시작##########################<br>');
 		let returnInnerFunction1 =  outer_function1();
 		document.write('#########outer_function1()호출  끝###########################<br>');
-		returnInnerFunction1();
-		returnInnerFunction1();
-		returnInnerFunction1();
 		document.write('######################반환받은 inner_function1()호출 시작##################<br>');
-	
+		returnInnerFunction1();
+		returnInnerFunction1();
+		returnInnerFunction1();
 		document.write('######################반환받은 inner_function1()호출   끝##################<br>');
 		
+		let returnInnerFunction2 = outer_function2();
 		document.write('######################반환받은 inner_function2()호출 시작##################<br>');
-		
+		returnInnerFunction2();
+		returnInnerFunction2();
+		returnInnerFunction2();
 		document.write('######################반환받은 inner_function2()호출   끝##################<br>');
 		
 		document.write('######################반환받은 inner_function3()호출  시작#################<br>');
+		outer_function3()();
 		
 		document.write('######################반환받은 inner_function3()호출    끝#################<br>');
     </script>
