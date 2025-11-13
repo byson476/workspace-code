@@ -1,31 +1,47 @@
 <!DOCTYPE html>
 <html>
-
-<head>
-	<meta charset="UTF-8">
-	<title>Insert title here</title>
-	<script type="text/javascript">
-		/*
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <script type="text/javascript">
+      /*
 		생성자함수
 		var o = new Object(); 
 
 		*/
-		/*
+      /*
 		학생객체를 생성해서 반환해주는 <<< 함수 >>> 작성
 		*/
-		
-		/****************학생객체****************/
-		
-	</script>
-</head>
+      function createStudent(id, name, kor, eng, math) {
+        let studentOject = {
+          id: id,
+          name: name,
+          kor: kor,
+          eng: eng,
+          math: math,
+          tot: 0,
+          avg: 0.0,
+          calculateTot() {
+            this.tot = this.kor + this.eng + this.math;
+          },
+          calculateAvg() {
+            this.avg = this.tot / 3;
+          },
+          toString() {
+            return `${this.id},${this.name},${this.tot},${this.avg}`;
+          },
+        };
+        return studentOject;
+      }
+      /****************학생객체****************/
+    </script>
+  </head>
 
-<body>
-	<h1>생성자 함수2</h1>
-	<hr>
-	<script type="text/javascript">
-		document.write('--------------student 리스트---------------------<br>');
-		
-	</script>
-</body>
-
+  <body>
+    <h1>생성자 함수2</h1>
+    <hr />
+    <script type="text/javascript">
+      document.write("--------------student 리스트---------------------<br>");
+    </script>
+  </body>
 </html>
