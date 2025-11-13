@@ -67,6 +67,8 @@
           return `${this.id},${this.name},${this.tot},${this.avg}`;
         },
       };
+
+      let studentArray=[studentObject1,studentObject2,studentObject3];
     </script>
   </head>
 
@@ -75,6 +77,11 @@
     <hr />
     <script type="text/javascript">
       document.write("--------------student 리스트---------------------<br>");
+      studentArray.forEach(function(student,i){
+        student.calculateTot();
+        student.calculateAvg();
+        document.write(`${i+1} . ${student.toString()}<br>`);
+      });
     </script>
   </body>
 </html>
