@@ -41,14 +41,40 @@
 	}
 
 	document.write("-------------studentObject1출력--------------<br>");
-	
-	
+	document.write(studentObject1.id+"<br>");
+	document.write(studentObject1.name+"<br>");
+	document.write(studentObject1.weight+"<br>");
+	studentObject1.setWeight(88);
+	document.write(studentObject1.getWeight()+"<br>");
+	document.write(studentObject1.married+"<br>");
+	document.write(studentObject1.age+"<br>");
+	document.write(studentObject1.getName()+"<br>");
+	studentObject1.setName('김태순');
+	document.write(studentObject1.getName()+"<br>");
+	document.write(studentObject1.toString()+"<br>");
 
 	/********************2.Object[생성자함수]********************/
-	
+	let studentObject2=new Object();
+	//let studentObject2={};
 	/*******멤버(프로퍼티)동적추가********/
+	studentObject1.id='bbb';
+	studentObject1.name='비';
+	studentObject1.weight=89.6;
+	studentObject1.married=true;
+	studentObject1.age=45;
 	
-	
+	studentObject2.setWeight=function(weight){
+		this.weight=weight;
+	}
+	studentObject2.getWeight=function(){
+		return this.weight;
+	}
+	studentObject2.setName=function(name){
+		this.name=name;
+	}
+	studentObject2.getName=function(){
+		return this.name;
+	}
 
 
 	document.write("-------------studentObject2출력--------------<br>");
