@@ -33,6 +33,11 @@
 		let msg = `${name} 님 안녕하세요`;
 		funcArg(msg);
 	}
+	function forEach(array,userCallbackFunction){
+		for (let i = 0; i < array.length; i++) {
+			userCallbackFunction(i,array[i]);
+		}
+	}
 	/***********************************/
 </script>
 </head>
@@ -77,11 +82,36 @@
 			document.write('## 인자로 대입한 arrow 익명함수실행<br>');
 			document.write('## hello function 에서 arrow 익명함수실행시 대입한인자('+msg+')<br>');
 		});
-
+		/*
+		function forEach(array,userCallbackFunction){
+			for (let i = 0; i < array.length; i++) {
+				userCallbackFunction(i,array[i]);
+			}
+		}
+		*/
 		let nameArray=['김경미','김경수','김경우','김경양','김경가'];
+		forEach(nameArray,function(index,name){
+			document.write(index+"----> "+ name +"<br>");
+		});
+		
+		forEach(nameArray,(index,name)=>{
+			document.write(index+"----> "+ name +"<br>");
+		});
+		let scoreArray=[45,57,67,89,99];
+		let tot=0;
+		forEach(scoreArray,function(index,score){
+			tot+=score;
+		});
+		document.write('tot:'+tot+'<br>');
+		document.write('avg:'+tot/scoreArray.length +'<br>');
+		/*
+		<<javascript api document>
+		https://developer.mozilla.org/ko/
+		https://www.w3schools.com
+		 */
+		scoreArray.forEach();
 
-		
-		
+
 	</script>
 </body>
 </html>
