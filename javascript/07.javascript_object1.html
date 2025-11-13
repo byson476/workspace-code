@@ -1,124 +1,129 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-</head>
-<body>
-<h1>자바스크립트 core객체 Object,Array</h1><hr>
-<script type="text/javascript">
-	/*
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+  </head>
+  <body>
+    <h1>자바스크립트 core객체 Object,Array</h1>
+    <hr />
+    <script type="text/javascript">
+      /*
 	자바스트립트 객체 생성방법
 		1. JSON[JavaScript Object Notation]
 	      - [ , ] , { , } , : , ,
 		2. 생성자함수
 		  - new Object(),new Array()
 	*/
-	/********************1.Object[JSON]********************/
-	/***** 멤버(프로퍼티) 동적추가*******/
-	let studentObject1={
-		id:'aaa',
-		name:'김태희',
-		weight:56.59,
-		married:true,
-		setWeight(weight){
-			this.weight=weight;
-		},
-		getWeight(){
-			return this.weight;
-		},
-		toString(){
-			return `[${this.id}] ${this.name},${this.weight},${this.married}`;
-		}
-	};
+      /********************1.Object[JSON]********************/
+      /***** 멤버(프로퍼티) 동적추가*******/
+      let studentObject1 = {
+        id: "aaa",
+        name: "김태희",
+        weight: 56.59,
+        married: true,
+        setWeight(weight) {
+          this.weight = weight;
+        },
+        getWeight() {
+          return this.weight;
+        },
+        toString() {
+          return `[${this.id}] ${this.name},${this.weight},${this.married}`;
+        },
+      };
 
-	studentObject1.age=33;
-	studentObject1.getName=function(){
-		return this.name;
-	};
-	studentObject1.setName=function(name){
-		this.name=name;
-	}
+      studentObject1.age = 33;
+      studentObject1.getName = function () {
+        return this.name;
+      };
+      studentObject1.setName = function (name) {
+        this.name = name;
+      };
 
-	document.write("-------------studentObject1출력--------------<br>");
-	document.write(studentObject1.id+"<br>");
-	document.write(studentObject1.name+"<br>");
-	document.write(studentObject1.weight+"<br>");
-	studentObject1.setWeight(88);
-	document.write(studentObject1.getWeight()+"<br>");
-	document.write(studentObject1.married+"<br>");
-	document.write(studentObject1.age+"<br>");
-	document.write(studentObject1.getName()+"<br>");
-	studentObject1.setName('김태순');
-	document.write(studentObject1.getName()+"<br>");
-	document.write(studentObject1.toString()+"<br>");
+      document.write("-------------studentObject1출력--------------<br>");
+      document.write(studentObject1.id + "<br>");
+      document.write(studentObject1.name + "<br>");
+      document.write(studentObject1.weight + "<br>");
+      studentObject1.setWeight(88);
+      document.write(studentObject1.getWeight() + "<br>");
+      document.write(studentObject1.married + "<br>");
+      document.write(studentObject1.age + "<br>");
+      document.write(studentObject1.getName() + "<br>");
+      studentObject1.setName("김태순");
+      document.write(studentObject1.getName() + "<br>");
+      document.write(studentObject1.toString() + "<br>");
 
-	/********************2.Object[생성자함수]********************/
-	let studentObject2=new Object();
-	//let studentObject2={};
-	/*******멤버(프로퍼티)동적추가********/
-	studentObject2.id='bbb';
-	studentObject2.name='비';
-	studentObject2.weight=89.6;
-	studentObject2.married=true;
-	studentObject2.age=45;
-	
-	studentObject2.setWeight=function(weight){
-		this.weight=weight;
-	}
-	studentObject2.getWeight=function(){
-		return this.weight;
-	}
-	studentObject2.setName=function(name){
-		this.name=name;
-	}
-	studentObject2.getName=function(){
-		return this.name;
-	}
-	studentObject2.toString=function(){
-		return `[${this.id}] ${this.name},${this.weight},${this.married}`;
-	}
+      /********************2.Object[생성자함수]********************/
+      let studentObject2 = new Object();
+      //let studentObject2={};
+      /*******멤버(프로퍼티)동적추가********/
+      studentObject2.id = "bbb";
+      studentObject2.name = "비";
+      studentObject2.weight = 89.6;
+      studentObject2.married = true;
+      studentObject2.age = 45;
+
+      studentObject2.setWeight = function (weight) {
+        this.weight = weight;
+      };
+      studentObject2.getWeight = function () {
+        return this.weight;
+      };
+      studentObject2.setName = function (name) {
+        this.name = name;
+      };
+      studentObject2.getName = function () {
+        return this.name;
+      };
+      studentObject2.toString = function () {
+        return `[${this.id}] ${this.name},${this.weight},${this.married}`;
+      };
+
+      document.write("-------------studentObject2출력--------------<br>");
+      document.write(studentObject2.id + "<br>");
+      document.write(studentObject2.name + "<br>");
+      document.write(studentObject2.weight + "<br>");
+      studentObject2.setWeight(100);
+      document.write(studentObject2.getWeight() + "<br>");
+      document.write(studentObject2.married + "<br>");
+      document.write(studentObject2.age + "<br>");
+      document.write(studentObject2.getName() + "<br>");
+      studentObject2.setName("소나기");
+      document.write(studentObject2.getName() + "<br>");
+      document.write(studentObject2.toString() + "<br>");
+      /********************Array[JSON]**************************/
+      let idArray = ["aaa", "bbb", "ccc"];
+      let nameArray = ["KIM", "LEE", "PARK"];
+      let studentArray = [
+        {
+          no: 1,
+          name: "KIM",
+        },
+        {
+          no: 2,
+          name: "LEE",
+        },
+        {
+          no: 3,
+          name: "PARK",
+        },
+      ];
+      /*******************Array[생성자함수]*******************/
+	  let idArray2=new Array('aaa','bbb','ccc');
+	  let nameArray2=new Array('KIM','LEE','PARK');
 
 
-	document.write("-------------studentObject2출력--------------<br>");
-	document.write(studentObject2.id+"<br>");
-	document.write(studentObject2.name+"<br>");
-	document.write(studentObject2.weight+"<br>");
-	studentObject2.setWeight(100);
-	document.write(studentObject2.getWeight()+"<br>");
-	document.write(studentObject2.married+"<br>");
-	document.write(studentObject2.age+"<br>");
-	document.write(studentObject2.getName()+"<br>");
-	studentObject2.setName('소나기');
-	document.write(studentObject2.getName()+"<br>");
-	document.write(studentObject2.toString()+"<br>");
-	/********************Array[JSON]**************************/
-	
-	/*******************Array[생성자함수]*******************/
-	
+      document.write("--------------------Array출력----------------------<br>");
 
-	
-	document.write('--------------------Array출력----------------------<br>');
-	
-	
+      document.write(
+        "--------------------Array출력[Object]----------------------<br>"
+      );
 
-	document.write('--------------------Array출력[Object]----------------------<br>');
-	
-	/*
+      /*
 	https://www.w3schools.com/
 	https://developer.mozilla.org/ko/
 	*/
-</script>
-</body>
+    </script>
+  </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
