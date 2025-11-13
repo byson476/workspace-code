@@ -35,13 +35,14 @@
 	1.이름이존재하는 선언적함수선언
 	*/
 	function func1(){
-		
+		let localVar='func1() local변수값';
+		document.write('func1호출:local변수 localVar-->'+localVar+'<br>');
 	}
 	function func2(msg){
-
+		document.write('func2호출:local 변수 msg -->'+msg+'<br>');
 	}
 	function func3(msg='기본메세지'){
-
+		document.write('func3호출:local 변수 msg -->'+msg+'<br>');
 	}
 	/*
 	2.함수를 변수에 대입
