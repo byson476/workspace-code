@@ -57,11 +57,11 @@
 	let studentObject2=new Object();
 	//let studentObject2={};
 	/*******멤버(프로퍼티)동적추가********/
-	studentObject1.id='bbb';
-	studentObject1.name='비';
-	studentObject1.weight=89.6;
-	studentObject1.married=true;
-	studentObject1.age=45;
+	studentObject2.id='bbb';
+	studentObject2.name='비';
+	studentObject2.weight=89.6;
+	studentObject2.married=true;
+	studentObject2.age=45;
 	
 	studentObject2.setWeight=function(weight){
 		this.weight=weight;
@@ -75,10 +75,23 @@
 	studentObject2.getName=function(){
 		return this.name;
 	}
+	studentObject2.toString=function(){
+		return `[${this.id}] ${this.name},${this.weight},${this.married}`;
+	}
 
 
 	document.write("-------------studentObject2출력--------------<br>");
-
+	document.write(studentObject2.id+"<br>");
+	document.write(studentObject2.name+"<br>");
+	document.write(studentObject2.weight+"<br>");
+	studentObject2.setWeight(100);
+	document.write(studentObject2.getWeight()+"<br>");
+	document.write(studentObject2.married+"<br>");
+	document.write(studentObject2.age+"<br>");
+	document.write(studentObject2.getName()+"<br>");
+	studentObject2.setName('소나기');
+	document.write(studentObject2.getName()+"<br>");
+	document.write(studentObject2.toString()+"<br>");
 	/********************Array[JSON]**************************/
 	
 	/*******************Array[생성자함수]*******************/
