@@ -67,17 +67,22 @@
 	let func7Var=function(arg){
 		document.write('func7Var에 대입된익명함수('+arg+')실행<br>');
 	};
-	
-
 	/*
 	4.표준자바스크립트함수를 변수에대입 
 	*/
-	
+	let alertVar = window.alert;
+	let confirmVar=window.confirm;
 	/*
 	5.익명함수선언호출(즉시실행함수)
 	(IIFE, Immediately Invoked Function Expression)
 	*/
-	
+	(function(){
+		document.write('즉시실행함수실행1()<br>');
+	})();
+	(function(arg1,arg2){
+		document.write('즉시실행함수실행2('+arg1+','+arg2+')<br>');
+	})(100,200);
+
 </script>
 </head>
 <body>
@@ -102,7 +107,8 @@
 	/*
 	4.변수에대입한 표준자바스크립트함수를호출 
 	*/
-	
+	//alertVar("나의알럿트!!!");
+	//confirmVar("진짜로삭제할래요?");
 </script>
 </body>
 </html>
