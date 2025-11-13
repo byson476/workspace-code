@@ -47,12 +47,26 @@
 	/*
 	2.함수를 변수에 대입
 	*/
+	let func4Var = function func4(){
+		document.write("func4()실행<br>");
+	};
+	
+	let func5Var = function func5(arg){
+		document.write("func5("+arg+")실행<br>");
+	};
 	
 
 
 	/*
 	3.익명함수를 변수에 대입
 	*/
+	let func6Var=function(){
+		document.write('func6Var에 대입된익명함수실행<br>');
+	};
+
+	let func7Var=function(arg){
+		document.write('func7Var에 대입된익명함수('+arg+')실행<br>');
+	};
 	
 
 	/*
@@ -72,7 +86,9 @@
 	/*
 	1.선언적함수호출
 	*/
-	
+	window.func1();
+	func2("#함수호출시전달된인자값1");
+	func3();
 	/*
 	2.변수에대입한 함수를 호출
 	*/
