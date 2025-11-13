@@ -28,7 +28,7 @@
 		funcArg1();
 		funcArg2();
 	}
-	/***********kQuery.js************/
+	/***********kQuery.js************
 	function hello(name,funcArg){
 		let msg = `${name} 님 안녕하세요`;
 		funcArg(msg);
@@ -38,7 +38,7 @@
 			userCallbackFunction(i,array[i]);
 		}
 	}
-	/***********************************/
+	***********************************/
 </script>
 </head>
 <body>
@@ -109,7 +109,9 @@
 		https://developer.mozilla.org/ko/
 		https://www.w3schools.com
 		 */
-		scoreArray.forEach();
+		scoreArray.forEach((score,index)=>{
+			document.write(index+'-------> '+score+'<br>');
+		});
 
 
 	</script>
