@@ -67,8 +67,16 @@
 		},()=>{
 			document.write('## func4(funcArg1,funcArg2)에 두번째인자로 대입한 arrow익명함수 실행<br>');
 		});
+		
 		document.write('---------------kQuery에서 제공하는 function사용----------------<br>');
-	
+		hello('김연아',function(msg){
+			document.write('## 인자로 대입한 익명함수실행<br>');
+			document.write('## hello function 에서 익명함수실행시 대입한인자('+msg+')<br>');
+		});
+		hello('이효리',(msg)=>{
+			document.write('## 인자로 대입한 arrow 익명함수실행<br>');
+			document.write('## hello function 에서 arrow 익명함수실행시 대입한인자('+msg+')<br>');
+		});
 
 		let nameArray=['김경미','김경수','김경우','김경양','김경가'];
 
