@@ -17,15 +17,28 @@
      */
 	
 	 function outer_function1(){
-	
+		let count=0;
+		function inner_function1(){
+			count++;
+			document.write("outer_function1의 로칼변수 count --> "+count+"<br>");
+		}
+		return inner_function1;
 	}
 
 	function outer_function2(){
-		
+		let count=0;
+		return function(){
+			count++;
+			document.write("outer_function2의 로칼변수 count --> "+count+"<br>");
+		}
 	}
 
 	function outer_function3(){
-		
+		let count=0;
+		return ()=>{
+			count++;
+			document.write("outer_function3의 로칼변수 count --> "+count+"<br>");
+		}
 
 	}
 
@@ -39,9 +52,11 @@
 	<hr/>
 	<script type="text/javascript">
 		document.write('#########outer_function1()호출 시작##########################<br>');
-		
+		let returnInnerFunction1 =  outer_function1();
 		document.write('#########outer_function1()호출  끝###########################<br>');
-		
+		returnInnerFunction1();
+		returnInnerFunction1();
+		returnInnerFunction1();
 		document.write('######################반환받은 inner_function1()호출 시작##################<br>');
 	
 		document.write('######################반환받은 inner_function1()호출   끝##################<br>');
