@@ -11,6 +11,10 @@
 		let msg=`inlineEventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
 		displayMessage(msg);
 	}
+	function button2EventHandler(event){
+		let msg=`button2EventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
+		displayMessage(msg);
+	}
 	/*
 	이벤트등록함수(실행시점 DOMTree로딩완료시점에실행)
 		1. body맨마지막
@@ -18,9 +22,14 @@
 	*/
 	function event_regist(){
 		//alert(' >>>> 실행시점 DOMTree로딩완료후 랜더링전시점에실행');
+		/********DOM Tree생성후 이벤트등록***********/
 		/*** DOM LEVEL - 0 ***/
+		let button2Element=document.querySelector('#button2');
+		console.log(button2Element);
 		/********case1***********/
+		button2Element.onclick = button2EventHandler;
 		/********case2***********/
+
 		/*
 		https://www.w3schools.com/
 		*/
@@ -72,6 +81,8 @@
 </ol>
 <div id="result">
 </div>
-
+<script>
+	event_regist();
+</script>
 </body>
 </html>
