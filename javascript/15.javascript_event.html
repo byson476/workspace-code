@@ -51,13 +51,34 @@
 			displayMessage(msg);
 		});
 
+		let movieOrderedListElement=document.querySelector('#movie_rank');
+		let movieRankListElementArray = movieOrderedListElement.querySelectorAll('li');
+		for(let i=0;i<movieRankListElementArray.length;i++){
+			movieRankListElementArray[i].addEventListener('click',function(e){
+				let clickElement = e.target;
+				displayMessage('click한영화:'+clickElement.innerHTML);
+				if(clickElement.style.background==='white'){
+					clickElement.style.background='black';
+					clickElement.style.color='purple';
+				}else{
+					clickElement.style.background='white';
+					clickElement.style.color='black';
+				}
+
+			});
+		}
+
 		/*
 		<< element1의 하위노드만검색 >>
 		element1.getElementById();
 		element1.getElementsByTagName();
+		element1.querySelector();
+		element1.querySelectorAll();
 		<< docuemnt 의 하위노드만검색[돔트리전체] >>
 		document.getElementById();
 		document.getElementsByTagName();
+		document.querySelector();
+		document.querySelectorAll();
 		*/
 	};
 	/*
