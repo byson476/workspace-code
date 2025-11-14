@@ -1,74 +1,74 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-<script type="text/javascript">
-	function displayMessage(msg){
-		document.querySelector('#result').innerHTML+=msg+"<br>";
-	} 
-	function inlineEventHandler(event){
-		let msg=`inlineEventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
-		displayMessage(msg);
-	}
-	function button2EventHandler(event){
-		let msg=`button2EventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
-		displayMessage(msg);
-	}
-	function button3EventHandler(event){
-		let msg=`button3EventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
-		displayMessage(msg);
-	}
-	/*
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <script type="text/javascript">
+      function displayMessage(msg) {
+        document.querySelector("#result").innerHTML += msg + "<br>";
+      }
+      function inlineEventHandler(event) {
+        let msg = `inlineEventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
+        displayMessage(msg);
+      }
+      function button2EventHandler(event) {
+        let msg = `button2EventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
+        displayMessage(msg);
+      }
+      function button3EventHandler(event) {
+        let msg = `button3EventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
+        displayMessage(msg);
+      }
+      /*
 	이벤트등록함수(실행시점 DOMTree로딩완료시점에실행)
 		1. body맨마지막
 		2. window.onload 이벤트발생시호출 
 	*/
-	function event_regist(){
-		//alert(' >>>> 실행시점 DOMTree로딩완료후 랜더링전시점에실행');
-		/********DOM Tree생성후 이벤트등록***********/
-		/*** DOM LEVEL - 0 ***/
-		let button2Element=document.querySelector('#button2');
-		/********case1***********/
-		button2Element.onclick = button2EventHandler;
-		/********case2***********/
-		button2Element.onclick = function(event){
-			let msg=`button2EventHandler익명함수-->이벤트타겟[소스]:${event.target},${event.type}`;
-			displayMessage(msg);
-		}
-		/*
+      window.onload = function () {
+        /***실행시점 DOMTree로딩완료후 랜더링전시점에실행***/
+        /********DOM Tree생성후 이벤트등록***********/
+        /*** DOM LEVEL - 0 ***/
+        let button2Element = document.querySelector("#button2");
+        /********case1***********/
+        button2Element.onclick = button2EventHandler;
+        /********case2***********/
+        button2Element.onclick = function (event) {
+          let msg = `button2EventHandler익명함수-->이벤트타겟[소스]:${event.target},${event.type}`;
+          displayMessage(msg);
+        };
+        /*
 		https://www.w3schools.com/
 		*/
-		/*** DOM LEVEL - 2 ***/
-		let button3Element = document.querySelector('#button3');
-		button3Element.addEventListener('click',button3EventHandler);
-		button3Element.addEventListener('click',function(event){
-			let msg=`button3EventHandler익명함수1-->이벤트타겟[소스]:${event.target},${event.type}`;
-			displayMessage(msg);
-		});
-		button3Element.addEventListener('click',function(event){
-			let msg=`button3EventHandler익명함수2-->이벤트타겟[소스]:${event.target},${event.type}`;
-			displayMessage(msg);
-		});
+        /*** DOM LEVEL - 2 ***/
+        let button3Element = document.querySelector("#button3");
+        button3Element.addEventListener("click", button3EventHandler);
+        button3Element.addEventListener("click", function (event) {
+          let msg = `button3EventHandler익명함수1-->이벤트타겟[소스]:${event.target},${event.type}`;
+          displayMessage(msg);
+        });
+        button3Element.addEventListener("click", function (event) {
+          let msg = `button3EventHandler익명함수2-->이벤트타겟[소스]:${event.target},${event.type}`;
+          displayMessage(msg);
+        });
 
-		let movieOrderedListElement=document.querySelector('#movie_rank');
-		let movieRankListElementArray = movieOrderedListElement.querySelectorAll('li');
-		for(let i=0;i<movieRankListElementArray.length;i++){
-			movieRankListElementArray[i].addEventListener('click',function(e){
-				let clickElement = e.target;
-				displayMessage('click한영화:'+clickElement.innerHTML);
-				if(clickElement.style.background==='white'){
-					clickElement.style.background='black';
-					clickElement.style.color='purple';
-				}else{
-					clickElement.style.background='white';
-					clickElement.style.color='black';
-				}
+        let movieOrderedListElement = document.querySelector("#movie_rank");
+        let movieRankListElementArray =
+          movieOrderedListElement.querySelectorAll("li");
+        for (let i = 0; i < movieRankListElementArray.length; i++) {
+          movieRankListElementArray[i].addEventListener("click", function (e) {
+            let clickElement = e.target;
+            displayMessage("click한영화:" + clickElement.innerHTML);
+            if (clickElement.style.background === "white") {
+              clickElement.style.background = "black";
+              clickElement.style.color = "purple";
+            } else {
+              clickElement.style.background = "white";
+              clickElement.style.color = "black";
+            }
+          });
+        }
 
-			});
-		}
-
-		/*
+        /*
 		<< element1의 하위노드만검색 >>
 		element1.getElementById();
 		element1.getElementsByTagName();
@@ -80,47 +80,50 @@
 		document.querySelector();
 		document.querySelectorAll();
 		*/
-	};
-	/*
-	window.onload 이벤트발생시점
-	   - DOM Tree 생성직후 렌더링전에호출  이벤트등록
-	
-	*/
-	
-	
-</script>
-</head>
-<body>
-<h1>javascript event</h1><hr/>
-<form name="f">
-	<input 	name="button1" 
-			type="button" 
-			value="event model[inline]"
-			onclick="inlineEventHandler(event);"/>
-	<input id="button2" name="button2" type="button" value="event model[DOM level0]"/>
-	<input id="button3" name="button3" type="button" value="event model[DOM level2]"/>
-	
-</form>
+      };
 
-<ol id='movie_rank'>
-	<li>더 퍼스트 슬램덩크</li>
-	<li>아바타</li>
-	<li>영웅</li>
-	<li>교섭</li>
-	<li>앤트맨과 와스프</li>
-	<li>장화신은 고양이</li>
-</ol>
-<ol id='drama_rank'>
-	<li>도깨비</li>
-	<li>사랑과전쟁</li>
-	<li>나너</li>
-	<li>우리나라</li>
-	<li>대한민국</li>
-</ol>
-<div id="result">
-</div>
-<script>
-	event_regist();
-</script>
-</body>
+    </script>
+  </head>
+  <body>
+    <h1>javascript event</h1>
+    <hr />
+    <form name="f">
+      <input
+        name="button1"
+        type="button"
+        value="event model[inline]"
+        onclick="inlineEventHandler(event);"
+      />
+      <input
+        id="button2"
+        name="button2"
+        type="button"
+        value="event model[DOM level0]"
+      />
+      <input
+        id="button3"
+        name="button3"
+        type="button"
+        value="event model[DOM level2]"
+      />
+    </form>
+
+    <ol id="movie_rank">
+      <li>더 퍼스트 슬램덩크</li>
+      <li>아바타</li>
+      <li>영웅</li>
+      <li>교섭</li>
+      <li>앤트맨과 와스프</li>
+      <li>장화신은 고양이</li>
+    </ol>
+    <ol id="drama_rank">
+      <li>도깨비</li>
+      <li>사랑과전쟁</li>
+      <li>나너</li>
+      <li>우리나라</li>
+      <li>대한민국</li>
+    </ol>
+    <div id="result"></div>
+	
+  </body>
 </html>
