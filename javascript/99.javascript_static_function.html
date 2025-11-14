@@ -5,8 +5,26 @@
 <title>Insert title here</title>
 <script type="text/javascript">
 /********************************************/
+function Member(id,name){
+    this.id=id;
+    this.name=name;
+}
+Member.prototype={
+    instanceMethod1:function(){
+        document.write(`Member객체.instanceMethod1:${this.id},${this.name}<br>`);
+    },
+    instanceMethod2:function(){
+        document.write(`Member객체.instanceMethod2:${this.id},${this.name}<br>`);
+    }
+};
 
-
+Member.staticMethod1=function(){
+    document.write("Member.staticMethod1()<br>");
+}
+Member.staticMethod2=function(){
+    document.write("Member.staticMethod2()<br>");
+}
+console.log(typeof Member);
 
 /********************************************/
 </script>
@@ -15,9 +33,17 @@
 <h1>javascript static function</h1><hr/>
 <script type="text/javascript">
     /****************instance method호출************/
-	
+	let member1=new Member(1,'엑스맨');
+    member1.instanceMethod1();
+    member1.instanceMethod2();
+	let member2=new Member(2,'와이맨');
+    member2.instanceMethod1();
+    member2.instanceMethod2();
 	/****************static method호출************/
-    
+    console.log(Math.round(34.5555555));
+    console.log(Math.sqrt(2));
+    console.log(Math.pow(2,8));
+
 </script>
 </body>
 </html>
