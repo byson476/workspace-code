@@ -11,13 +11,34 @@
 		   - DOM Tree 생성직후 렌더링전에호출
 		 */
 		/*******이벤트등록*********/
+		document.querySelector('#mainp').addEventListener('click',function(e){
+			alert('main.jsp로 페이지기반요청');
+			/*
+			anchor클릭시 
+			1. click event발생(o)
+			2. href에기술된url로 page요청(o)
+			*/
+		});
+		document.querySelector('#maina').addEventListener('click',function(e){
+			alert('main.jsp로 페이지기반요청취소[e.preventDefault()]-->ajax요청');
+			/*
+			anchor클릭시 
+			1. click event발생(o)
+			2. href에기술된url로 page요청(x)
+			*/
+			e.preventDefault();
+		});
+
+		document.f.addEventListener('submit',function(e){
+			/*
+			submit버튼클릭시
+			1.submit event발생(o)
+			2.action 에기술된 url로 page요청(X)
+			*/
+			alert('submit버튼클릭시 페이지요청취소[e.preventDefault()]-->ajax요청');
+			e.preventDefault();
+		});
 		
-		
-		/*
-		anchor클릭시 
-		1. click event발생(o)
-		2. href에기술된url로 page요청
-		*/
 		
 		
 
