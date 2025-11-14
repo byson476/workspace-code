@@ -27,15 +27,56 @@
 </style>
 <script type="text/javascript">
 	function findById(){
+		let div1E=document.getElementById('div1');
+		let div2E=document.getElementById('div2');
+		let div3E=document.getElementById('div3');
+		let div4E=document.getElementById('div4');
+
+		div1E.innerHTML=`
+			<form>
+					검색어<input type='search' value=''>
+					<input type='submit' value='검색'>
+			</form>	
 		
+		`;
+		div2E.innerText=`<h3>div2변경</h3>`;
+		div3E.style.border='1px solid tomato';
+		div4E.style.visibility='hidden';
 	}
 	function findByClass(){
-		
-
+		let nodeList = document.getElementsByClassName('menu');
+		for(let i=0; i < nodeList.length;i++){
+			nodeList[i].style.color='blue';
+			nodeList[i].style.background='pink';
+			nodeList[i].style.border='2px dotted blue';
+		}
 	}
 	let count=0;
 	function findByTagName(){
-		
+		let nodeList = document.getElementsByTagName("h1");
+		Array.from(nodeList).forEach(e=>{
+			e.innerHTML=`h1변경 ${++count}`;
+		});
+
+	}
+	/*********** css selector ***********/
+	function findByTagSelector(){
+		let nodeList = document.querySelectorAll('h1');
+		Array.from(nodeList).forEach((element,i)=>{
+			if(i%2==0){
+				element.style.color='orange';
+				element.style.background='gray';
+			}
+		});
+	}
+	function findByClassSelector(){
+		Array.from(document.querySelectorAll('.menu'))
+			.forEach((element,i)=>{
+				
+			});
+	}
+	function findByIdSelector(){
+
 	}
 </script>
 </head>
@@ -71,6 +112,10 @@
 		<input type="button" value="id로찾기" onclick="findById();"> 
 		<input type="button" value="class로찾기" onclick="findByClass();"> 
 		<input type="button" value="tagName으로찾기" onclick="findByTagName();">
+		<br>
+		<input type="button" value="css tag selector" onclick="findByTagSelector()">
+		<input type="button" value="css class selector" onclick="findByClassSelector()">
+		<input type="button" value="css id selector" onclick="findByIdSelector()">
 	</div>
 </body>
 </html>
