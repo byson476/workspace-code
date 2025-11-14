@@ -42,13 +42,7 @@
 		
 		
 
-		
-	/*
-		document.getElementById();
-		document.getElementsByClassName();
-		document.getElementsByTagName();
-		document.getElementsByName();
-		 */
+
 	});	
 		
 </script>
@@ -84,11 +78,19 @@
 			type="submit" value="[ajax요청]">
 	</form>
 	<script type="text/javascript">
-		/*******  이벤트등록 *****
+		/*******  이벤트등록 *****/
 		var tweetDivE = document.getElementById('tweet');
-		console.log(tweetDivE);
-		//tweetDivE.addEventListener();
-		***************************/
+		 tweetDivE.addEventListener('click',function(){
+			alert('>> tweet detail');
+		});
+		var imageSpanE = document.getElementById('imageSpan');
+		 imageSpanE.addEventListener('click',function(e){
+			alert('>> tweeter profile');
+			e.stopPropagation();
+		});
+
+
+		/***************************/
 	</script>
 </body>
 </html>
