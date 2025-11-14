@@ -72,11 +72,17 @@
 	function findByClassSelector(){
 		Array.from(document.querySelectorAll('.menu'))
 			.forEach((element,i)=>{
-				
+				if(element.style.color==='white'){
+					element.style.color='black';
+					element.style.background='white';
+				}else{
+					element.style.color='white';
+					element.style.background='black';
+				}
 			});
 	}
 	function findByIdSelector(){
-
+		document.querySelector('#div1').innerHTML='아이디셀렉터 #id'
 	}
 </script>
 </head>
