@@ -4,10 +4,11 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Insert title here</title>
-
-	<script type="text/javascript">
+	<script type="text/javascript" src="./Student_package.js"></script>
+	<script type="text/javascript" >
 		/****************학생객체****************/
-		
+		let studentObject=new com.itwill.Student(1,'김이수',90,88,91);
+		console.log(studentObject);
 	</script>
 </head>
 
@@ -18,6 +19,20 @@
 		document.write('--------------student 리스트---------------------<br>');
 		
 	</script>
+	<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+	<script>
+		function addresInput(){
+			new daum.Postcode({
+				oncomplete: function(data) {
+					// 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분입니다.
+					// 예제를 참고하여 다양한 활용법을 확인해 보세요.
+					console.log(data);
+					console.log(data.address);
+				}
+			}).open();
+	    }
+	</script>
+	<button onclick="addresInput();">주소입력</button>
 </body>
 
 </html>
