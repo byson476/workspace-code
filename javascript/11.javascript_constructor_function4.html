@@ -8,7 +8,12 @@
 	<script type="text/javascript"  src="Student.js"></script>
 	<script type="text/javascript">
 		/****************학생객체****************/
-		
+		let studentArray=[
+			new Student(1,'KIM',89,78,90),
+			new Student(2,'LEE',67,81,34),
+			new Student(3,'SIM',69,89,23)
+		]
+
 
 	</script>
 </head>
@@ -18,7 +23,11 @@
 	<hr>
 	<script type="text/javascript">
 		document.write('--------------student 리스트---------------------<br>');
-		
+		studentArray.forEach((student,i)=>{
+			student.calculateTot();
+			student.calculateAvg();
+			document.write(`${i+1} . ${student.toString()}<br>`);
+		});
 	
 	</script>
 </body>

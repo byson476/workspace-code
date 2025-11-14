@@ -23,7 +23,7 @@ function Student(id, name, kor, eng, math) {
 }
 
 /************prototype[case 1]*****************
-Student.prototype객체안에 instanace 메쏘드추가(모든 Student객체들이 사용하는 instance메쏘드)
+Student.prototype객체안에 instance 메쏘드추가(모든 Student객체들이 사용하는 instance메쏘드)
  - Student객체의메쏘드를 호출하면 Student.prototype객체안에서 메쏘드를 찾아서호출한다
 **********************************************
 Student.prototype.calculateTot =function(){
