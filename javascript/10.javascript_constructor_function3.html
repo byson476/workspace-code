@@ -13,11 +13,36 @@
 	   const numberObject=new Number(34);
 	   const date=new Date();
 	   const arrayObject=new Array();
-
+	   //const student=new Student();	
 		/*
 		학생객체를 생성해서 반환해주는 <<< 생성자함수 >>> 작성
 		*/
+		function Student(id,name,kor,eng,math){
+			/*
+			new Student(1,'KIM',89,87,99);
+			   1. Object객체생성({},new Object())
+			   2. 생성된 Object객체(this)에 속성추가
+			   3. 생성된 Object객체반환
+			*/
+			this.id=id;
+			this.name=name;
+			this.kor=kor;
+			this.eng=eng;
+			this.math=math;
+			this.tot=0;
+			this.avg=0;
+			this.calculateTot=()=>
+				this.tot=this.kor+this.eng+this.math;
+			this.calculateAvg=()=>this.avg=this.tot/3;
+			this.toString=()=>`${this.id},${this.name},${this.avg}`;
+		}
 		/****************학생객체****************/
+		let studentArray=[
+			new Student(1,'KIM',89,78,90),
+			new Student(2,'LEE',67,81,34),
+			new Student(3,'SIM',69,89,23)
+		]
+
 	</script>
 </head>
 
