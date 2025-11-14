@@ -15,6 +15,10 @@
 		let msg=`button2EventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
 		displayMessage(msg);
 	}
+	function button3EventHandler(event){
+		let msg=`button3EventHandler-->이벤트타겟[소스]:${event.target},${event.type}`;
+		displayMessage(msg);
+	}
 	/*
 	이벤트등록함수(실행시점 DOMTree로딩완료시점에실행)
 		1. body맨마지막
@@ -25,15 +29,28 @@
 		/********DOM Tree생성후 이벤트등록***********/
 		/*** DOM LEVEL - 0 ***/
 		let button2Element=document.querySelector('#button2');
-		console.log(button2Element);
 		/********case1***********/
 		button2Element.onclick = button2EventHandler;
 		/********case2***********/
-
+		button2Element.onclick = function(event){
+			let msg=`button2EventHandler익명함수-->이벤트타겟[소스]:${event.target},${event.type}`;
+			displayMessage(msg);
+		}
 		/*
 		https://www.w3schools.com/
 		*/
 		/*** DOM LEVEL - 2 ***/
+		let button3Element = document.querySelector('#button3');
+		button3Element.addEventListener('click',button3EventHandler);
+		button3Element.addEventListener('click',function(event){
+			let msg=`button3EventHandler익명함수1-->이벤트타겟[소스]:${event.target},${event.type}`;
+			displayMessage(msg);
+		});
+		button3Element.addEventListener('click',function(event){
+			let msg=`button3EventHandler익명함수2-->이벤트타겟[소스]:${event.target},${event.type}`;
+			displayMessage(msg);
+		});
+
 		/*
 		<< element1의 하위노드만검색 >>
 		element1.getElementById();
