@@ -5,21 +5,22 @@
 <title>Insert title here</title>
 <script type="text/javascript">
 	
-   
+   let apiServer='http://localhost:8080'
 	function ajaxRequestGetIdCheck(){
-			
+			let idStr=document.f.id.value;
+			if(idStr===null|| idStr==='')return;
 			/*
 			AJAX요청순서
 			*/
 			/*
 			1. XMLHttpRequest객체생성
 			*/
-		
+			let XHR = new XMLHttpRequest();
 			/*
 			2. 요청속성설정 
 			*/
-			
-			/*
+			XHR.open('GET',`${apiServer}/01.ajaxRequestGET`,true);
+						/*
 			XMLHttpRequest객체의 onload 이벤트프로퍼티에 콜백함수등록
 			(응답이 도착했을때 실행되는 사용자정의 콜백함수등록)
 			*/
@@ -27,6 +28,7 @@
 			/*
 			3.요청
 			*/
+			XHR.send(null);
 			
 	}	
 	/*
@@ -49,8 +51,9 @@
 </head>
 <body>
 <h1>ajax요청</h1><hr/>
-<form name="f" id="f" action="">
-	아이디:<input type="text" name="id" id="id"  >
+<form name="f" id="f" action="xxxx">
+	아이디:<input type="text" name="id" id="id"  onkeyup="ajaxRequestGetIdCheck();">
+	
 	<span id="msg"></span>
 </form>
 
