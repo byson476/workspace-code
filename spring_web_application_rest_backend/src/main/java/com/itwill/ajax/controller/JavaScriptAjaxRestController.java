@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.ajax.domain.News;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -87,8 +89,8 @@ public class JavaScriptAjaxRestController {
      * 2025. 05. 30. 오전 11:03:18
      */
     @GetMapping(value="/03.server_clock",produces="text/plain;charset=UTF-8")
-    public String server_clock() {
-        return new Date().toLocaleString();
+    public String server_clock(HttpServletRequest request) {
+        return   "["+request.getLocalAddr()+"]"+new Date().toLocaleString();
     }
 
     
