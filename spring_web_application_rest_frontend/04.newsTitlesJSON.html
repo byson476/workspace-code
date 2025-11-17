@@ -78,9 +78,9 @@
 		let template=`
 			<ul>
 				${ 
-					responseJsonObject.data.map(function(e){
-												return `<li>${e.title}</li>`;
-											}).join()
+					responseJsonObject.data.map(function(news){
+												return `<li>${news.title}[${news.company}-${news.date}]</li>`;
+											  }).join('')
 				}
 			</ul>	
 		`;
