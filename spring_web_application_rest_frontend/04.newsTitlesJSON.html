@@ -51,8 +51,8 @@
 		const response=await fetch('http://127.0.0.1:8080/04.newsTitlesJSON',{
 			method:'GET'
 		});
-		const responseJsonObject=await response.json();
-		cosole.log(responseJsonObject);
+		
+		
 		/*
 		<< 서버로부터받은데이타[JSON] >>
 		{
@@ -73,8 +73,29 @@
 					 ]
 		}
 		*/
-		
-		
+		const responseJsonObject=await response.json();
+
+		let template=`
+			<ul>
+				${ 
+					responseJsonObject.data.map(function(e){
+												return `<li>${e.title}</li>`;
+											}).join()
+				}
+			</ul>	
+		`;
+		console.log(template);
+		document.querySelector('#newsDiv').innerHTML=template;
+		/*
+		const newsArray=['오늘은','라면축제','김천','서산','추워요~~'];
+		const newsHtmlArray=newsArray.map(function(e){
+			return `<li>${e}</li>`;
+		});
+
+		console.log(newsHtmlArray);
+		console.log(newsHtmlArray.join(''));
+		*/	
+
 		/*	
 		<< 보여줘야할데이타[HTML] >>
 		<ul>
