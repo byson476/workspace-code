@@ -86,7 +86,7 @@ public class JavaScriptAjaxRestController {
      * << 서버에서응답하는 데이타[TEXT] >>
      * 2025. 05. 30. 오전 11:03:18
      */
-    @GetMapping(value="/03.servler_clock",produces="text/plain;charset=UTF-8")
+    @GetMapping(value="/03.server_clock",produces="text/plain;charset=UTF-8")
     public String server_clock() {
         return new Date().toLocaleString();
     }

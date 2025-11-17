@@ -3,8 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
-<script type="text/javascript" src="ajaxRequest.js"></script>
 <script type="text/javascript">
+    const apiServer='http://localhost:8080';
+    window.onload=function(){
+        setInterval(async function(){
+            let response=await fetch(`${apiServer}/03.server_clock`);
+            let responseText = await response.text();
+            //console.log(responseText);
+            document.querySelector('#serverTimeSpan').innerHTML=responseText;
+        },1000);
+
+
+    }
+
 	
 	
 </script>
