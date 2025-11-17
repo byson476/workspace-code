@@ -6,35 +6,48 @@
 <script type="text/javascript">
 	
 	function ajaxRequestPostIdCheck(){
-		
-		/*
-		AJAX요청순서
-		*/
-		/*
-		1. XMLHttpRequest객체생성
-		*/
-		
-		/*
-		2. 요청속성설정 
-		*/
-		/*
-		2-1.open
-		*/
-		
-		/*
-		2-2.POST(GET) 방식일경우는 요청헤더설정
-		*/
-		
-		/*
-		2-3.응답이 도착했을때 실행되는 콜백함수등록
-		*/
-	
-		/*
-		3.요청 
-		 - xhr.send(요청바디);
-		 - 요청바디: param_name1=param_value1&param_name2=param_value2
-		*/
-		
+			let idStr=document.f.id.value;
+			if(idStr===null|| idStr==='')return;
+			let params=`id=${idStr}`;
+			/*
+			AJAX요청순서
+			*/
+			/*
+			1. XMLHttpRequest객체생성
+			*/
+			let XHR = new XMLHttpRequest();
+			/*
+			2. 요청속성설정 
+			*/
+			XHR.open('GET',`${apiServer}/01.ajaxRequestGET?${params}`,true);
+			
+			/*
+			XMLHttpRequest객체의 onload 이벤트프로퍼티에 콜백함수등록
+			(응답이 도착했을때 실행되는 사용자정의 콜백함수등록)
+			*/
+			XHR.onload=function(){
+				/*
+				{
+				"msg": "사용가능",
+				"data": [],
+				"status": 1
+				}
+				*/
+				let responseJsonStr = XHR.responseText;
+				let responseJsonObject = JSON.parse(responseJsonStr);
+				
+				document.querySelector('#msg').innerHTML = responseJsonObject.msg;
+
+				if(responseJsonObject.status===1){
+					document.querySelector('#msg').style.color='green';
+				}else{
+					document.querySelector('#msg').style.color='orange';
+				}
+			}
+			/*
+			3.요청
+			*/
+			XHR.send(null);
 		
 	}
 	/**응답이 도착했을때 실행되는 콜백함수***/
