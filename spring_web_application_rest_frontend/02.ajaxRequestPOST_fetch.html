@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script type="text/javascript">
+	let apiServer='http://localhost:8080'
+	async function ajaxRequestPostIdCheck(){
+			let idStr=document.postForm.id.value;
+			if(idStr===null|| idStr==='')return;
+			let params=`id=${idStr}`;
+			let response= await fetch(`${apiServer}/02.ajaxRequestPOST`,{
+				method:'POST',
+				headers:{
+					'Content-type':'application/x-www-form-urlencoded'
+				},
+				body:params
+			});
+			let responseJsonObject=await response.json();
+			const spanE = document.querySelector('#postResultSpan');
+			spanE.innerHTML=responseJsonObject.msg;
+			if(responseJsonObject.status===1){
+				spanE.style.color='blue';
+			}else{
+				spanE.style.color='tomato';
+			}
+
+		
+	}
+	
+	
+	
+</script>
+</head>
+<body>
+<h1>AJAX POST요청[fetch]</h1><hr/>
+<form id="postForm" name="postForm">
+	아이디[POST]:<input  type="text" name="id" id="id"  onkeyup="ajaxRequestPostIdCheck();" >
+	<span id="postResultSpan"></span>
+</form>
+</body>
+</html>
