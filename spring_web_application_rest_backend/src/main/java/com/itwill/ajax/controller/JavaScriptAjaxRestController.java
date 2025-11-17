@@ -93,7 +93,7 @@ public class JavaScriptAjaxRestController {
         return   "["+request.getLocalAddr()+"]"+new Date().toLocaleString();
     }
 
-    
+    @GetMapping("/04.newsTitlesJSON")
     public Map<String, Object> newsTitlesJSON() {
         int status = 0;
         String msg = "";

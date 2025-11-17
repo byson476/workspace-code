@@ -7,6 +7,9 @@
 	/*
 	1.tag selector
 	*/
+	body{
+		margin: 0px;
+	}
 	h1{
 		color: blue;
 		text-align: center;
@@ -19,31 +22,37 @@
 	2. class selector
 	*/
 	.titleBackClass{
-		background-color: yellow;
+		background-color: yellowgreen;
 	}
 	/*
 	3.id selector
 	*/
 	#content{
-		border: 1px solid black; 
+		border: 1px solid black;
 		width: 80%;
-		margin-top:50px; 
-		margin-right:auto; 
-		margin-left:auto; 
-		margin-bottom:50px; 
+		margin-top: 50px;
+		margin-left: auto;
+		margin-right: auto;
 		padding: 20px;
+
 	}
 	#newsDiv{
 		padding-left: 10%;
 		border: 1px solid blue;
-		font-size: 13pt;
-		background: orange;
+		font-size: 20px;
+		background-color: orange;
 	}
 	
+	
 </style>
-<script type="text/javascript" src="ajaxRequest.js"></script>
+
 <script type="text/javascript">
-	function responseNews() {
+	const responseNews=async ()=>{
+		const response=await fetch('http://127.0.0.1:8080/04.newsTitlesJSON',{
+			method:'GET'
+		});
+		const responseJsonObject=await response.json();
+		cosole.log(responseJsonObject);
 		/*
 		<< 서버로부터받은데이타[JSON] >>
 		{
@@ -80,12 +89,12 @@
 			<li>한국인들 실직·이직 공포에 시달린다[ITWILL뉴스-2021. 4. 14 오후 12:33:32]</li>
 		</ul>
 		 */
-		
-		
-		
-		
 	}
 	
+	window.addEventListener('load',function(){
+		setInterval(responseNews,5000);
+
+	})
 	
 </script>
 </head>
