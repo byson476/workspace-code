@@ -9,6 +9,7 @@
 	function ajaxRequestGetIdCheck(){
 			let idStr=document.f.id.value;
 			if(idStr===null|| idStr==='')return;
+			let params=`id=${idStr}`;
 			/*
 			AJAX요청순서
 			*/
@@ -19,7 +20,7 @@
 			/*
 			2. 요청속성설정 
 			*/
-			XHR.open('GET',`${apiServer}/01.ajaxRequestGET`,true);
+			XHR.open('GET',`${apiServer}/01.ajaxRequestGET?${params}`,true);
 			
 			/*
 			XMLHttpRequest객체의 onload 이벤트프로퍼티에 콜백함수등록
