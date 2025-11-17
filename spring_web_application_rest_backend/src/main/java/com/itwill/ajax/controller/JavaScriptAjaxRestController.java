@@ -14,6 +14,9 @@ import com.itwill.ajax.domain.News;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @CrossOrigin(origins = "*")
 @RestController
@@ -49,8 +52,8 @@ public class JavaScriptAjaxRestController {
         return resMap;
     }
     
-    
-    public Map<String, Object> ajaxRequestPOST(@PathVariable("id") String id) {
+    @PostMapping("/02.ajaxRequestPOST")
+    public Map<String, Object> ajaxRequestPOST(@RequestParam("id") String id) {
         System.out.println(">> 02.ajaxRequestPOST-->" + id);
         int status = 0;
         String msg = "";

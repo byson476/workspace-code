@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 <script type="text/javascript">
-	
+	let apiServer='http://localhost:8080'
 	function ajaxRequestPostIdCheck(){
 			let idStr=document.postForm.id.value;
 			if(idStr===null|| idStr==='')return;
@@ -39,12 +39,12 @@
 				let responseJsonStr = XHR.responseText;
 				let responseJsonObject = JSON.parse(responseJsonStr);
 				
-				document.querySelector('#msg').innerHTML = responseJsonObject.msg;
+				document.querySelector('#postResultSpan').innerHTML = responseJsonObject.msg;
 
 				if(responseJsonObject.status===1){
-					document.querySelector('#msg').style.color='green';
+					document.querySelector('#postResultSpan').style.color='green';
 				}else{
-					document.querySelector('#msg').style.color='orange';
+					document.querySelector('#postResultSpan').style.color='orange';
 				}
 			}
 			/*
@@ -63,7 +63,7 @@
 <body>
 <h1>AJAX POST요청[XMLHttpRequest]</h1><hr/>
 <form id="postForm" name="postForm">
-	아이디[POST]:<input  type="text" name="id" id="id"  >
+	아이디[POST]:<input  type="text" name="id" id="id"  onkeyup="ajaxRequestPostIdCheck();" >
 	<span id="postResultSpan"></span>
 </form>
 </body>
