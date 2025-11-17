@@ -11,14 +11,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.ajax.domain.News;
+
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 
-
+@CrossOrigin(origins = "*")
 @RestController
 public class JavaScriptAjaxRestController {
-
-    @GetMapping(value="/01.ajaxRequestGET/{id}")
-    public Map<String, Object> ajaxRequestGET(@PathVariable("id") String id) {
+    
+    @GetMapping(value="/01.ajaxRequestGET")
+    public Map<String, Object> ajaxRequestGET(@RequestParam("id") String id) {
         System.out.println(">> 01.ajaxRequestGETGET-->" + id);
         int status = 0;
         String msg = "";
@@ -38,15 +40,15 @@ public class JavaScriptAjaxRestController {
         resMap.put("data", data);
         /*
          * << 서버에서응답하는 데이타[JSON] >>
-         * {
-         * "status": 1,
-         * "msg": "사용가능",
-         * "data": [ ]
-         * }
+         {
+         "status": 1,
+         "msg": "사용가능",
+         "data": [ ]
+         }
          */
         return resMap;
     }
-
+    
     
     public Map<String, Object> ajaxRequestPOST(@PathVariable("id") String id) {
         System.out.println(">> 02.ajaxRequestPOST-->" + id);
