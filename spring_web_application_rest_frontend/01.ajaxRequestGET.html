@@ -35,8 +35,15 @@
 				}
 				*/
 				let responseJsonStr = XHR.responseText;
-				console.log(responseJsonStr);
+				let responseJsonObject = JSON.parse(responseJsonStr);
+				
+				document.querySelector('#msg').innerHTML = responseJsonObject.msg;
 
+				if(responseJsonObject.status===1){
+					document.querySelector('#msg').style.color='green';
+				}else{
+					document.querySelector('#msg').style.color='orange';
+				}
 			}
 			/*
 			3.요청
