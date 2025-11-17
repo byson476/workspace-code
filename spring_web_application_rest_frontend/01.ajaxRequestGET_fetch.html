@@ -5,12 +5,20 @@
     <title>Insert title here</title>
     <script type="text/javascript">
       let apiServer = "http://localhost:8080";
-      function ajaxRequestGetIdCheck() {
+      async function ajaxRequestGetIdCheck() {
         let idStr = document.f.id.value;
         if (idStr === null || idStr === "") return;
         let params = `id=${idStr}`;
 		let requestURI=`${apiServer}/01.ajaxRequestGET?${params}`;
-		window.fetch(requestURI,{method:'GET'});
+		let response = await window.fetch(requestURI,{method:'GET'});
+		let responseJsonObject= await response.json();
+		let spanE=document.querySelector('#msg');
+		spanE.innerHTML=responseJsonObject.msg;
+		if(responseJsonObject.status===1){
+			spanE.style.color='green';
+		}else{
+			spanE.style.color='orange';
+		}
 		
       }
       /*
