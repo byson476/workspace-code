@@ -5,7 +5,6 @@
 ## 📌 1. 강의 목표
 - REST의 개념과 핵심 원리를 이해한다.
 - RESTful API 설계 규칙을 실제 예제로 이해한다.
-- 실무·면접에서 필요한 REST 활용 능력을 익힌다.
 
 ---
 
@@ -169,8 +168,6 @@ DELETE /posts/1
 - Insomnia
 - Swagger UI
 - curl
-
-
 
 
 ---
