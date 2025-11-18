@@ -35,38 +35,7 @@ public class GuestRestController {
 	@Autowired
 	private GuestService guestService;
 
-	/*
-	 * @GetMapping(value="/guests",produces = "application/json;charset=UTF-8")
-	 * public Map guest_list() throws Exception{
-	 * Map<String,Object> resultMap=new HashMap<>();
-	 * int status=1;
-	 * String msg="성공";
-	 * List<GuestDto> data=new ArrayList<GuestDto>();
-	 * data = guestService.guestList();
-	 * resultMap.put("status", status);
-	 * resultMap.put("msg", msg);
-	 * resultMap.put("data", data);
-	 * return resultMap;
-	 * }
-	 */
-	/*****************************************
-	 * Map<String,Object> resultMap=new HashMap<>();
-	 * int status=1;
-	 * String msg="성공";
-	 * List<GuestDto> data=new ArrayList<GuestDto>();
-	 * 
-	 * 
-	 * resultMap.put("status", status);
-	 * resultMap.put("msg", msg);
-	 * resultMap.put("data", data);
-	 ***************************************** 
-	 ***************************************** 
-	 * return ResponseEntity
-	 * .status(HttpStatus.OK)
-	 * .header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
-	 * .body(resultMap);
-	 * }
-	 */
+	
 	@Operation(summary = "방명록리스트", description = "방명록전체를 조회합니다")
 	@GetMapping(value = "/guests")
 	public ResponseEntity<Map<String, Object>> guest_list() throws Exception {
@@ -110,6 +79,7 @@ public class GuestRestController {
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
+/*--------------------------------------------------------------------------*/
 	@Operation(summary = "방명록쓰기")
 	public ResponseEntity<Map<String, Object>> guest_write_action() {
 		Map<String, Object> resultMap = new HashMap<>();
@@ -172,11 +142,11 @@ public class GuestRestController {
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
 		resultMap.put("data", data);
-		
+
 		return ResponseEntity
 				.status(HttpStatus.INTERNAL_SERVER_ERROR)
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
-
+/*--------------------------------------------------------------------------*/
 }
