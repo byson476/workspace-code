@@ -48,7 +48,7 @@
 				}
 		*/
 		const template=`
-				${responseJsonObject.data.map(keyword=>`<a>${keyword}</a><br>`).join('')}
+				${responseJsonObject.data.map(keyword=>`<a href='#'>${keyword}</a>`).join('')}
 		`;
 		console.log(template);
 		document.querySelector('#suggestList').innerHTML=template;
