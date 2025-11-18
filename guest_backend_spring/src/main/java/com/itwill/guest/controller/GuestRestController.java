@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -111,8 +112,12 @@ public class GuestRestController {
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
+
 	@Operation(summary = "방명록수정", description = "전송되는아이디에해당하는게시물수정")
-	public ResponseEntity<Map<String, Object>> guest_modify_action() {
+	@PutMapping(value = "/guests/{guest_no}")
+	public ResponseEntity<Map<String, Object>> guest_modify_action(@PathVariable("guest_no") int guest_no,@RequestBody GuestDto guestDto) {
+		System.out.println(">>>guest_no:"+guest_no);
+		System.out.println(">>>guestDto:"+guestDto);
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
