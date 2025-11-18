@@ -143,6 +143,7 @@ public class GuestRestController {
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
+	
 	@Operation(summary = "방명록삭제")
 	public ResponseEntity<Map<String, Object>> guest_remove_action() {
 		Map<String, Object> resultMap = new HashMap<>();
