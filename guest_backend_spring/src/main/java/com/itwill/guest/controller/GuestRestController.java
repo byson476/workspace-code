@@ -10,6 +10,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -108,7 +110,7 @@ public class GuestRestController {
 		resultMap.put("msg", msg);
 		resultMap.put("data", data);
 		return ResponseEntity
-				.status(HttpStatus.OK)
+				.status(HttpStatus.CREATED)
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
@@ -143,15 +145,18 @@ public class GuestRestController {
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
-	
+
 	@Operation(summary = "방명록삭제")
-	public ResponseEntity<Map<String, Object>> guest_remove_action() {
+	@DeleteMapping(value = "/guests/{guest_no}")
+	public ResponseEntity<Map<String, Object>> guest_remove_action(@PathVariable("guest_no") int guest_no) throws Exception{
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
 		List<GuestDto> data = new ArrayList<GuestDto>();
 		/******************************************/
-
+		guestService.guestDelete(guest_no);
+		status=1;
+		msg="";
 		/******************************************/
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
@@ -161,7 +166,7 @@ public class GuestRestController {
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
-	
+	@ExceptionHandler(Exception.class)
 	public ResponseEntity<Map<String, Object>> exceptionHandler(Exception e) {
 		Map<String, Object> resultMap = new HashMap<>();
 		/******************************************/
