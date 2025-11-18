@@ -8,23 +8,16 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.guest.GuestService;
 import com.itwill.guest.dto.GuestDto;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 /*
@@ -55,6 +48,25 @@ public class GuestRestController {
 		return resultMap;
 	}
 	*/
+	/*****************************************
+	  	Map<String,Object> resultMap=new HashMap<>();
+		int status=1;
+		String msg="성공";
+		List<GuestDto> data=new ArrayList<GuestDto>();
+
+		
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+
+
+
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
+				.body(resultMap);
+	}
+	 */
 	@Operation(summary = "방명록리스트",description = "방명록전체를 조회합니다")
 	@GetMapping(value="/guests")
 	public ResponseEntity<Map<String,Object>> guest_list() throws Exception{
@@ -73,9 +85,23 @@ public class GuestRestController {
 				.body(resultMap);
 	}
 	@GetMapping(value = "/guests/{guest_no}")
-	public ResponseEntity<Map<String,Map>>  guest_deatil(@PathVariable(value = "guest_no") int guest_no) throws Exception{
-         System.out.println(">>>>> guest_no ==>"+guest_no);
-		return ResponseEntity.ok().build();
+	public ResponseEntity<Map<String,Object>>  guest_deatil(@PathVariable(value = "guest_no") int guest_no) throws Exception{
+        Map<String,Object> resultMap=new HashMap<>();
+		int status=1;
+		String msg="성공";
+		List<GuestDto> data=new ArrayList<GuestDto>();
+
+		
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+
+
+
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
+				.body(resultMap);
 	}
 }
 
