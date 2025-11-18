@@ -58,9 +58,8 @@ public class GuestRestController {
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
 		resultMap.put("data", data);
-
-
-
+		***************************************** 
+		***************************************** 
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
@@ -84,20 +83,26 @@ public class GuestRestController {
 				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
 				.body(resultMap);
 	}
+
 	@GetMapping(value = "/guests/{guest_no}")
 	public ResponseEntity<Map<String,Object>>  guest_deatil(@PathVariable(value = "guest_no") int guest_no) throws Exception{
         Map<String,Object> resultMap=new HashMap<>();
 		int status=1;
 		String msg="성공";
 		List<GuestDto> data=new ArrayList<GuestDto>();
+		/***************************************** */
+		GuestDto guestDto= guestService.guestDetail(guest_no);
+		if(guestDto!=null){
+			data.add(guestDto);
+		}else{
+			status=2;
+			msg="게시물이 존재하지않습니다.";
+		}
+		/**************************************** */
 
-		
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
 		resultMap.put("data", data);
-
-
-
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")

@@ -2,6 +2,7 @@ package com.itwill.guest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,7 +37,13 @@ public class GuestServiceImpl implements GuestService {
 	 */
 	@Override
 	public GuestDto guestDetail(int guest_no) throws Exception {
-		return GuestDto.toDto(guestRepository.findById(guest_no).get());
+		Optional<Guest> optionalGuest= guestRepository.findById(guest_no);
+		if(optionalGuest.isPresent()){
+			return GuestDto.toDto(optionalGuest.get());
+		}else{
+			return null;
+		}
+		
 	}
 
 	/*
