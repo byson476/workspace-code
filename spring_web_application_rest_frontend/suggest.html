@@ -48,15 +48,13 @@
 				}
 		*/
 		const template=`
-				${responseJsonObject.data.map(keyword=>`<a href='#'>${keyword}</a>`).join('')}
+				${responseJsonObject.data.map(keyword=>`
+						<a href="javascript:select('${keyword}')">${keyword}</a>
+						`).join('')}
 		`;
 		console.log(template);
 		document.querySelector('#suggestList').innerHTML=template;
 		showSuggestDiv(true);
-	}
-	function responseKeyword(xhr){
-		
-		
 	}
 	function select(keyword){
 		
