@@ -12,13 +12,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.guest.GuestService;
 import com.itwill.guest.dto.GuestDto;
 
 import io.swagger.v3.oas.annotations.Operation;
-
 
 /*
 1. GET  	/guests       		: 방명록리스트  (모든데이타요청)
@@ -34,45 +34,46 @@ public class GuestRestController {
 
 	@Autowired
 	private GuestService guestService;
+
 	/*
-	@GetMapping(value="/guests",produces = "application/json;charset=UTF-8")
-	public Map guest_list() throws Exception{
-		Map<String,Object> resultMap=new HashMap<>();
-		int status=1;
-		String msg="성공";
-		List<GuestDto> data=new ArrayList<GuestDto>();
-		data = guestService.guestList();
-		resultMap.put("status", status);
-		resultMap.put("msg", msg);
-		resultMap.put("data", data);
-		return resultMap;
-	}
-	*/
-	/*****************************************
-	  	Map<String,Object> resultMap=new HashMap<>();
-		int status=1;
-		String msg="성공";
-		List<GuestDto> data=new ArrayList<GuestDto>();
-
-		
-		resultMap.put("status", status);
-		resultMap.put("msg", msg);
-		resultMap.put("data", data);
-		***************************************** 
-		***************************************** 
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
-				.body(resultMap);
-	}
+	 * @GetMapping(value="/guests",produces = "application/json;charset=UTF-8")
+	 * public Map guest_list() throws Exception{
+	 * Map<String,Object> resultMap=new HashMap<>();
+	 * int status=1;
+	 * String msg="성공";
+	 * List<GuestDto> data=new ArrayList<GuestDto>();
+	 * data = guestService.guestList();
+	 * resultMap.put("status", status);
+	 * resultMap.put("msg", msg);
+	 * resultMap.put("data", data);
+	 * return resultMap;
+	 * }
 	 */
-	@Operation(summary = "방명록리스트",description = "방명록전체를 조회합니다")
-	@GetMapping(value="/guests")
-	public ResponseEntity<Map<String,Object>> guest_list() throws Exception{
-		Map<String,Object> resultMap=new HashMap<>();
-		int status=1;
-		String msg="성공";
-		List<GuestDto> data=new ArrayList<GuestDto>();
+	/*****************************************
+	 * Map<String,Object> resultMap=new HashMap<>();
+	 * int status=1;
+	 * String msg="성공";
+	 * List<GuestDto> data=new ArrayList<GuestDto>();
+	 * 
+	 * 
+	 * resultMap.put("status", status);
+	 * resultMap.put("msg", msg);
+	 * resultMap.put("data", data);
+	 ***************************************** 
+	 ***************************************** 
+	 * return ResponseEntity
+	 * .status(HttpStatus.OK)
+	 * .header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
+	 * .body(resultMap);
+	 * }
+	 */
+	@Operation(summary = "방명록리스트", description = "방명록전체를 조회합니다")
+	@GetMapping(value = "/guests")
+	public ResponseEntity<Map<String, Object>> guest_list() throws Exception {
+		Map<String, Object> resultMap = new HashMap<>();
+		int status = 1;
+		String msg = "성공";
+		List<GuestDto> data = new ArrayList<GuestDto>();
 		data = guestService.guestList();
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
@@ -80,23 +81,24 @@ public class GuestRestController {
 
 		return ResponseEntity
 				.status(HttpStatus.OK)
-				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
-
+	@Operation(summary = "방명록상세보기")
 	@GetMapping(value = "/guests/{guest_no}")
-	public ResponseEntity<Map<String,Object>>  guest_deatil(@PathVariable(value = "guest_no") int guest_no) throws Exception{
-        Map<String,Object> resultMap=new HashMap<>();
-		int status=1;
-		String msg="성공";
-		List<GuestDto> data=new ArrayList<GuestDto>();
+	public ResponseEntity<Map<String, Object>> guest_deatil(@PathVariable(value = "guest_no") int guest_no)
+			throws Exception {
+		Map<String, Object> resultMap = new HashMap<>();
+		int status = 1;
+		String msg = "성공";
+		List<GuestDto> data = new ArrayList<GuestDto>();
 		/***************************************** */
-		GuestDto guestDto= guestService.guestDetail(guest_no);
-		if(guestDto!=null){
+		GuestDto guestDto = guestService.guestDetail(guest_no);
+		if (guestDto != null) {
 			data.add(guestDto);
-		}else{
-			status=2;
-			msg="게시물이 존재하지않습니다.";
+		} else {
+			status = 2;
+			msg = "게시물이 존재하지않습니다.";
 		}
 		/**************************************** */
 
@@ -105,8 +107,76 @@ public class GuestRestController {
 		resultMap.put("data", data);
 		return ResponseEntity
 				.status(HttpStatus.OK)
-				.header(HttpHeaders.CONTENT_TYPE,"application/json;charset=UTF-8")
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
-}
+	@Operation(summary = "방명록쓰기")
+	public ResponseEntity<Map<String, Object>> guest_write_action() {
+		Map<String, Object> resultMap = new HashMap<>();
+		int status = 1;
+		String msg = "성공";
+		List<GuestDto> data = new ArrayList<GuestDto>();
+		/******************************************/
 
+		/******************************************/
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
+				.body(resultMap);
+	}
+	@Operation(summary = "방명록수정", description = "전송되는아이디에해당하는게시물수정")
+	public ResponseEntity<Map<String, Object>> guest_modify_action() {
+		Map<String, Object> resultMap = new HashMap<>();
+		int status = 1;
+		String msg = "성공";
+		List<GuestDto> data = new ArrayList<GuestDto>();
+		/******************************************/
+
+		/******************************************/
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
+				.body(resultMap);
+	}
+	@Operation(summary = "방명록삭제")
+	public ResponseEntity<Map<String, Object>> guest_remove_action() {
+		Map<String, Object> resultMap = new HashMap<>();
+		int status = 1;
+		String msg = "성공";
+		List<GuestDto> data = new ArrayList<GuestDto>();
+		/******************************************/
+
+		/******************************************/
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
+				.body(resultMap);
+	}
+	
+	public ResponseEntity<Map<String, Object>> exceptionHandler(Exception e) {
+		Map<String, Object> resultMap = new HashMap<>();
+		/******************************************/
+		int status = 3;
+		String msg = "알수없는예외";
+		List<GuestDto> data = new ArrayList<GuestDto>();
+		/******************************************/
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+		
+		return ResponseEntity
+				.status(HttpStatus.INTERNAL_SERVER_ERROR)
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
+				.body(resultMap);
+	}
+
+}
