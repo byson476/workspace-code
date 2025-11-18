@@ -110,8 +110,8 @@ public class JavaScriptAjaxRestController {
         return resultMap;
     }
 
-    
-    public Map suggest(@RequestParam(value = "keyword") String keyword) {
+    @GetMapping(value = "/suggest",produces = "application/json;charset=UTF-8")
+    public Map suggest(@RequestParam(value = "keyword",defaultValue = "자바") String keyword) {
         int status = 0;
         String msg = "";
         List data = new ArrayList<>();
