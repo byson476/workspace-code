@@ -1,6 +1,6 @@
-const PI = 3.14;
+export const PI = 3.14;
 
-function add(a, b) {
+export function add(a, b) {
   return a + b;
 }
 function minus(a, b) {
@@ -10,4 +10,4 @@ function minus(a, b) {
 function multiply(a, b) {
   return a * b;
 }
-
+export {minus,multiply};
