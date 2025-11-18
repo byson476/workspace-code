@@ -1,0 +1,39 @@
+package com.itwill.guest;
+
+import static org.junit.jupiter.api.Assertions.fail;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import lombok.extern.log4j.Log4j2;
+@SpringBootTest
+@Log4j2
+class GuestDaoImplTest {
+	
+	@Test
+	void testInsert() {
+		fail("Not yet implemented");
+	}
+
+	@Test
+	void testUpdate() {
+		fail("Not yet implemented");
+	}
+
+	@Test
+	void testDelete() {
+		fail("Not yet implemented");
+	}
+
+	@Test
+	void testFindByGuestNo() {
+		fail("Not yet implemented");
+	}
+
+	@Test
+	void testFindByAll() throws Exception{
+		
+		
+	}
+
+}
