@@ -20,10 +20,39 @@
 		display: block;
 	}
 </style>
-<script type="text/javascript" src="ajaxRequest.js"></script>
+
 <script type="text/javascript">
-	function sendKeyword(){
-		
+	const sendKeyword=async()=>{
+		const keyword=document.search.keyword.value;
+		if(keyword==null||keyword.trim()===''){
+			showSuggestDiv(false);
+			return;
+		}	
+
+		const param=`keyword=${keyword}`;
+		const requestURI=`http://192.168.25.31:8080/suggest?${param}`;	
+		const response = await fetch(requestURI);
+		const responseJsonObject = await response.json();
+		console.log(responseJsonObject);
+		if(responseJsonObject.data.length==0)return;
+		/*
+			{
+				"msg": "성공",
+				"data": [
+					"AJAX",
+					"AJAX 실전 프로그래밍",
+					"AJA",
+					"AZERA"
+				],
+				"status": 1
+				}
+		*/
+		const template=`
+				${responseJsonObject.data.map(keyword=>`<a>${keyword}</a><br>`).join('')}
+		`;
+		console.log(template);
+		document.querySelector('#suggestList').innerHTML=template;
+
 	}
 	function responseKeyword(xhr){
 		
@@ -33,7 +62,11 @@
 		
 	}
 	function showSuggestDiv(show){
-		
+		if(show){
+			document.querySelector('#suggest').style.display='block';
+		}else{
+			document.querySelector('#suggest').style.display='none';
+		}
 	}
 	
 	window.onload=function(){
