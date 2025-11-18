@@ -115,15 +115,25 @@ public class GuestRestController {
 
 	@Operation(summary = "방명록수정", description = "전송되는아이디에해당하는게시물수정")
 	@PutMapping(value = "/guests/{guest_no}")
-	public ResponseEntity<Map<String, Object>> guest_modify_action(@PathVariable("guest_no") int guest_no,@RequestBody GuestDto guestDto) {
-		System.out.println(">>>guest_no:"+guest_no);
-		System.out.println(">>>guestDto:"+guestDto);
+	public ResponseEntity<Map<String, Object>> guest_modify_action(	@PathVariable("guest_no") int guest_no,
+																	@RequestBody GuestDto guestDto) 
+	{
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
 		List<GuestDto> data = new ArrayList<GuestDto>();
 		/******************************************/
-
+		try {
+			guestDto.setGuestNo(guest_no);
+			guestService.guestUpdate(guestDto);
+			status=1;
+			msg="수정성공";
+			data.add(guestDto);
+		} catch (Exception e) {
+			e.printStackTrace();
+			status=2;
+			msg="수정실패";
+		}
 		/******************************************/
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
