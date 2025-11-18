@@ -5,6 +5,10 @@
 ## 📌 1. 강의 목표
 - REST의 개념과 핵심 원리를 이해한다.
 - RESTful API 설계 규칙을 실제 예제로 이해한다.
+<<<<<<< HEAD:guest_backend_spring/REST방식.md
+=======
+
+>>>>>>> a28cb826f52ca2dc0a11e84d011ecb2b2f11eff8:guest_backend_spring/src/main/resources/REST방식.md
 
 ---
 
