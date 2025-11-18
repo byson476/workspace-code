@@ -86,13 +86,22 @@ public class GuestRestController {
 	@Operation(summary = "방명록쓰기")
 	@PostMapping(value="/guests")
 	public ResponseEntity<Map<String, Object>> guest_write_action(@RequestBody GuestDto guestDto) {
-		System.out.println("guestDto-->"+guestDto);
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
 		List<GuestDto> data = new ArrayList<GuestDto>();
 		/******************************************/
-
+		try {
+			int insertGeustNo = guestService.guestWrite(guestDto);
+			GuestDto newGuest=guestService.guestDetail(insertGeustNo);
+			status=1;
+			msg="성공";
+			data.add(newGuest);
+		} catch (Exception e) {
+			e.printStackTrace();
+			status=2;
+			msg="방명록쓰기실패";
+		}
 		/******************************************/
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
