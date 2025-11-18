@@ -13,12 +13,14 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.guest.GuestService;
 import com.itwill.guest.dto.GuestDto;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 
 /*
 1. GET  	/guests       		: 방명록리스트  (모든데이타요청)
@@ -54,6 +56,7 @@ public class GuestRestController {
 				.body(resultMap);
 	}
 	@Operation(summary = "방명록상세보기")
+	@Parameter(name="guest_no",description = "방명록의번호")
 	@GetMapping(value = "/guests/{guest_no}")
 	public ResponseEntity<Map<String, Object>> guest_deatil(@PathVariable(value = "guest_no") int guest_no)
 			throws Exception {
@@ -81,7 +84,9 @@ public class GuestRestController {
 	}
 /*--------------------------------------------------------------------------*/
 	@Operation(summary = "방명록쓰기")
-	public ResponseEntity<Map<String, Object>> guest_write_action() {
+	@PostMapping(value="/guests")
+	public ResponseEntity<Map<String, Object>> guest_write_action(@RequestBody GuestDto guestDto) {
+		System.out.println("guestDto-->"+guestDto);
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
