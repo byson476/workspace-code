@@ -57,7 +57,9 @@
 		showSuggestDiv(true);
 	}
 	function select(keyword){
-		
+		document.search.keyword.value=keyword;
+		showSuggestDiv(false);
+		//document.search.submit();
 	}
 	function showSuggestDiv(show){
 		if(show){
