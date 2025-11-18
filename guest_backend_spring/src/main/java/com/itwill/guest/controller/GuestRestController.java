@@ -39,5 +39,11 @@ public class GuestRestController {
 	@Autowired
 	private GuestService guestService;
 
+
+	public Map guest_list() throws Exception{
+		return null;
+	}
+
+
 		
 }
