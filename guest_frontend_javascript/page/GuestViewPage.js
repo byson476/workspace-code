@@ -8,8 +8,7 @@ export const GuestViewPage = async function (guestNo) {
             return;
         }
         const responseJsonObject=await guestApi.guestRemoveAction(guestNo);
-
-
+        window.location.hash='#guest_list';
     }
     /******************************************************************* */
     const template = `
