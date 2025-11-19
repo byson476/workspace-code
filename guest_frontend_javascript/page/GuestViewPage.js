@@ -73,7 +73,7 @@ export const GuestViewPage = async function (guestNo) {
                             <tbody>
                                 <tr>
                                     <td align="center">
-                                        <input type="button" value="수정" id="btn_guest_modify_form">&nbsp;
+                                        <input type="button" value="수정" data-navigate="#guest_modify_form/${guest.guestNo}">&nbsp;
                                         <input type="button" value="삭제" id="btn_guest_remove_action">&nbsp;
                                         <input type="button" value="목록" data-navigate="#guest_list">
                                     </td>
