@@ -1,4 +1,6 @@
 export const GuestWriteFormPage = function () {
+
+
   const template = `
     <table width="0" border="0" cellpadding="0" cellspacing="0">
 	<tbody>
@@ -56,8 +58,8 @@ export const GuestWriteFormPage = function () {
 					<tbody>
 						<tr>
 							<td align="center"><input type="button" value="방명록쓰기"
-								id="btn_guest_write_action"> &nbsp; <input type="button"
-								id="btn_guest_list_btn" value="방명록목록"></td>
+								id="btn_guest_write_action"> &nbsp; 
+                                <input type="button" value="방명록목록" data-navigate="#guest_list"></td>
 						</tr>
 					</tbody>
 				</table>
@@ -67,4 +69,5 @@ export const GuestWriteFormPage = function () {
     </table>
     `;
   document.querySelector("#content").innerHTML = template;
+  
 };
