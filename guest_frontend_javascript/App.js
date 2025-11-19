@@ -35,7 +35,7 @@ export const App = function () {
             #guest_view/12
             */
            let guestNo = hash.substring(hash.lastIndexOf('/')+1);
-           GuestViewPage();
+           GuestViewPage(guestNo);
         }
     }
 

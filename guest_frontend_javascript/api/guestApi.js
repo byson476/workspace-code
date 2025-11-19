@@ -12,3 +12,12 @@ export const guestList=async()=>{
     const responseJsonObject = await response.json();
     return responseJsonObject;
 };
+
+export const guestView=async(guestNo)=>{
+    const response =await fetch(`${BACKEND_SERVER}/guests/${guestNo}`,{
+        method:'GET'
+    });
+    const responseJsonObject = await response.json();
+    return responseJsonObject;
+};
+

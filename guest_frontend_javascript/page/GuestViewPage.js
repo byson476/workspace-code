@@ -1,4 +1,8 @@
-export const GuestViewPage = function () {
+import * as guestApi from '../api/guestApi.js';
+export const GuestViewPage = async function (guestNo) {
+    const responseJsonObject=await guestApi.guestView(guestNo);
+    const guest=await responseJsonObject.data[0];
+
   const template = `
         <table border="0" cellpadding="0" cellspacing="0">
             <tbody>
