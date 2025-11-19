@@ -1,7 +1,9 @@
-export const GuestListPage = () => {
+import * as guestApi from '../api/guestApi.js';
+export const GuestListPage = async() => {
+    const responseJsonObject= await guestApi.guestList();
+    const guests = responseJsonObject.data;
 
 
-    
   const template = `<table border="0" cellpadding="0" cellspacing="0">
 	<tbody>
 		<tr>
@@ -26,17 +28,21 @@ export const GuestListPage = () => {
 								<td width="120" align="center" bgcolor="E6ECDE">이름</td>
 								<td width="120" align="center" bgcolor="E6ECDE">날짜</td>
 							</tr>
-							<!-- guest start -->
-							<tr class="guest_item">
-								<td width="50" align="center" bgcolor="ffffff" height="20">124</td>
-								<td width="300" bgcolor="ffffff" style="padding-left: 10">
-									<a href="#/guest_view/124" class="user" class="guest_item_a" guest_no="124">오늘밤 주인공은
-								</a>
-								</td>
-								<td width="120" align="center" bgcolor="ffffff">나야나</td>
-								<td width="120" align="center" bgcolor="ffffff">2022-08-10</td>
-							</tr>
-							<!-- guest end -->
+							
+                            ${guests.map(guest=>{
+                                return `<!-- guest start -->
+                                        <tr class="guest_item">
+                                            <td width="50" align="center" bgcolor="ffffff" height="20">124</td>
+                                            <td width="300" bgcolor="ffffff" style="padding-left: 10">
+                                                <a href="#/guest_view/${guest.guestNo}" class="user" class="guest_item_a">${guest.guestTitle}
+                                            </a>
+                                            </td>
+                                            <td width="120" align="center" bgcolor="ffffff">${guest.guestName}</td>
+                                            <td width="120" align="center" bgcolor="ffffff">${guest.guestDate.substring(0,10)}</td>
+                                        </tr>
+							            <!-- guest end -->`;
+                            }).join('')}
+                            
 						
 						</tbody>
 					</table>
