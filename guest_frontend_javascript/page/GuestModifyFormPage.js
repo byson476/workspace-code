@@ -1,6 +1,12 @@
 import * as guestApi from "../api/guestApi.js";
 
 export const GuestModifyFormPage = async guestNo => {
+  /********************방명록수정함수시작******************** */
+  const guestModifyAction=async()=>{
+
+  }   
+  /********************방명록수정함수끝********************** */
+
   const responseJsonObject=await guestApi.guestView(guestNo);
   const guest = responseJsonObject.data[0];  
 
@@ -86,5 +92,5 @@ export const GuestModifyFormPage = async guestNo => {
 
   document.querySelector("#content").innerHTML = template;
   document.querySelector('#btn_guest_modify_action').onclick=guestModifyAction;
-  
+
 };
