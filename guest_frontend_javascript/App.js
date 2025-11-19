@@ -1,4 +1,8 @@
 export const App = function () {
+
+
+
+
   const template = `
         <!-- header start -->
         <div id="header">
@@ -24,14 +28,11 @@ export const App = function () {
         <!-- wrapper start -->
         <div id="wrapper">
             <!-- content start -->
-            <!-- include_content.jsp start-->
-
+            <!-- include_content start-->
             <div id="content">
-                <object width="540px" height="350px">
-                    <embed src="image/enter.png" style="margin: 10px;" width="540px" height="350px"></embed>
-                </object>
+             
             </div>
-            <!-- include_content.jsp end-->
+            <!-- include_content end-->
             <!-- content end -->
         </div>
         <!--wrapper end-->
