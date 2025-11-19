@@ -1,5 +1,6 @@
 import { GuestListPage } from "./page/GuestListPage.js";
 import { GuestMainPage } from "./page/GuestMainPage.js";
+import { GuestModifyFormPage } from "./page/GuestModifyFormPage.js";
 import { GuestViewPage } from "./page/GuestViewPage.js";
 import { GuestWriteFormPage } from "./page/GuestWriteFormPage.js";
 
@@ -48,8 +49,13 @@ export const App = function () {
            GuestViewPage(guestNo);
         }else if(hash==="#guest_write_form"){
             GuestWriteFormPage();
-        }else if(hash==="#guest_modify_form"){
-            GuestModifyFormPage();
+        }else if(hash.startsWith("#guest_modify_form")){
+            /*
+            #guest_modify_form/1
+            #guest_modify_form/12
+            */
+            let guestNo = hash.substring(hash.lastIndexOf('/')+1);
+            GuestModifyFormPage(guestNo);
         }
     }
 
