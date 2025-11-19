@@ -32,7 +32,7 @@ export const GuestListPage = async() => {
                             ${guests.map(guest=>{
                                 return `<!-- guest start -->
                                         <tr class="guest_item">
-                                            <td width="50" align="center" bgcolor="ffffff" height="20">124</td>
+                                            <td width="50" align="center" bgcolor="ffffff" height="20">${guest.guestNo}</td>
                                             <td width="300" bgcolor="ffffff" style="padding-left: 10">
                                                 <a href="#guest_view/${guest.guestNo}" class="user" class="guest_item_a">${guest.guestTitle}
                                             </a>
