@@ -1,6 +1,35 @@
+import { GuestListPage } from "./page/GuestListPage.js";
+import { GuestMainPage } from "./page/GuestMainPage.js";
+
 export const App = function () {
+    /*
+    #guest_main
+    #guest_list
+    #guest_view/1
+    #guest_write_form
+    #guest_modify_form/1
+    
+    */
 
+    window.addEventListener('load',function(){
+        let hash=window.location.hash;
+        hash = (hash==null||hash===''||hash==='#')? '#guest_main':hash;
+        navigate(hash);
+    });
+    
+    window.addEventListener('hashchange',function(){
+        let hash=window.location.hash;
+        hash = (hash==null||hash===''||hash==='#')? '#guest_main':hash;
+        navigate(hash);
+    });
 
+    const navigate=function(hash){
+        if(hash==='#guest_main'){
+            GuestMainPage();
+        }else if (hash==='#guest_list'){
+            GuestListPage();
+        }
+    }
 
 
   const template = `
@@ -18,9 +47,9 @@ export const App = function () {
                     <strong>메 뉴</strong>
                 </p>
                 <ul>
-                    <li><a href="guest_main">방명록홈</a></li>
-                    <li><a href="guest_list">방명록리스트</a></li>
-                    <li><a href="guest_write_form">방명록쓰기</a></li>
+                    <li><a href="#guest_main">방명록홈</a></li>
+                    <li><a href="#guest_list">방명록리스트</a></li>
+                    <li><a href="#guest_write_form">방명록쓰기</a></li>
                 </ul>
             </div>
         </div>
