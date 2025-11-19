@@ -48,6 +48,8 @@ export const App = function () {
            GuestViewPage(guestNo);
         }else if(hash==="#guest_write_form"){
             GuestWriteFormPage();
+        }else if(hash==="#guest_modify_form"){
+            GuestModifyFormPage();
         }
     }
 
