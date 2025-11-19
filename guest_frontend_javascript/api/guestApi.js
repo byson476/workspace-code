@@ -20,4 +20,15 @@ export const guestView=async(guestNo)=>{
     const responseJsonObject = await response.json();
     return responseJsonObject;
 };
+export const guestWriteAction=async(sendJsonObject)=>{
+    const response =await fetch(`${BACKEND_SERVER}/guests`,{
+        method:'POST',
+        headers:{
+            'Content-type':'application/json;charset=UTF-8'
+        },
+        body:JSON.stringify(sendJsonObject)
+    });
+    const responseJsonObject = await response.json();
+    return responseJsonObject;
+};
 
