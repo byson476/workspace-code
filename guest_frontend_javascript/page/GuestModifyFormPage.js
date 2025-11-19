@@ -85,4 +85,6 @@ export const GuestModifyFormPage = async guestNo => {
     `;
 
   document.querySelector("#content").innerHTML = template;
+  document.querySelector('#btn_guest_modify_action').onclick=guestModifyAction;
+  
 };
