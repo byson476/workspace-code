@@ -32,3 +32,11 @@ export const guestWriteAction=async(sendJsonObject)=>{
     return responseJsonObject;
 };
 
+export const guestRemoveAction=async(guestNo)=>{
+    const response =await fetch(`${BACKEND_SERVER}/guests/${guestNo}`,{
+        method:'DELETE'
+    });
+    const responseJsonObject = await response.json();
+    return responseJsonObject;
+};
+

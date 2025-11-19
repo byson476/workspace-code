@@ -2,8 +2,17 @@ import * as guestApi from '../api/guestApi.js';
 export const GuestViewPage = async function (guestNo) {
     const responseJsonObject=await guestApi.guestView(guestNo);
     const guest=await responseJsonObject.data[0];
+    /*******************Guest삭제함수시작******************************** */
+    const guestRemoveAction=async ()=>{
+        if(!confirm('삭제하시겠습니까?')){
+            return;
+        }
+        const responseJsonObject=await guestApi.guestRemoveAction(guestNo);
 
-  const template = `
+
+    }
+    /******************************************************************* */
+    const template = `
         <table border="0" cellpadding="0" cellspacing="0">
             <tbody>
                 <tr>
@@ -64,11 +73,10 @@ export const GuestViewPage = async function (guestNo) {
                         <table width="590" border="0" cellpadding="0" cellspacing="0">
                             <tbody>
                                 <tr>
-                                    <td align="center"><input type="button" value="수정"
-                                        id="btn_guest_modify_form" guest_no="1">
-                                        &nbsp; <input type="button" value="삭제"
-                                        id="btn_guest_remove_action" guest_no="1">
-                                        &nbsp; <input type="button" value="목록" id="btn_guest_list">
+                                    <td align="center">
+                                        <input type="button" value="수정" id="btn_guest_modify_form">&nbsp;
+                                        <input type="button" value="삭제" id="btn_guest_remove_action">&nbsp;
+                                        <input type="button" value="목록" data-navigate="#guest_list">
                                     </td>
                                 </tr>
                             </tbody>
@@ -78,5 +86,7 @@ export const GuestViewPage = async function (guestNo) {
             </tbody>
         </table>
     `;
-  document.querySelector("#content").innerHTML = template;
+
+    document.querySelector("#content").innerHTML = template;
+    document.querySelector('#btn_guest_remove_action').onclick=guestRemoveAction;
 };
