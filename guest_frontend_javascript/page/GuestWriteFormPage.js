@@ -1,3 +1,4 @@
+import * as guestApi from '../api/guestApi.js';
 export const GuestWriteFormPage = function () {
   /********방명록 쓰기함수시작 ********/
   const guestWriteAction = async () => {
