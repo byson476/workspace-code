@@ -1,17 +1,12 @@
 package com.itwill.user;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.itwill.user.dto.UserDto;
-import com.itwill.user.entity.User;
 import com.itwill.user.exception.ExistedUserException;
-import com.itwill.user.exception.PasswordMismatchException;
-import com.itwill.user.exception.UserNotFoundException;
 import com.itwill.user.repository.UserRepository;
 
 @Service

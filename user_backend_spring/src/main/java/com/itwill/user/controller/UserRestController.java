@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.itwill.user.UserService;
 import com.itwill.user.dto.UserDto;
 import com.itwill.user.exception.ExistedUserException;
-import com.itwill.user.exception.PasswordMismatchException;
 import com.itwill.user.exception.UnauthorizedUserException;
 import com.itwill.user.exception.UserNotFoundException;
 
@@ -39,7 +37,7 @@ DELETE 	/user/{userId} 			- Delete the user with {userId}
 public class UserRestController {
 	@Autowired
 	private UserService userService;
-
+	
 	@Operation(summary = "회원가입")
 	@PostMapping
 	public ResponseEntity<Response> user_write_action(@RequestBody UserDto userDto)
