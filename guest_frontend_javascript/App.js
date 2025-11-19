@@ -25,6 +25,15 @@ export const App = function () {
         navigate(hash);
     });
 
+    window.addEventListener('click',function(e){
+        /*
+        <input type="button" value="방명록목록" data-navigate="#guest_list">
+        */
+        e.target.dataset.navigate ? (this.window.location.hash= e.target.dataset.navigate):'' ;
+      
+    })
+
+
     const navigate=function(hash){
         if(hash==='#guest_main'){
             GuestMainPage();
