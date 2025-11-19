@@ -1,5 +1,6 @@
 import { GuestListPage } from "./page/GuestListPage.js";
 import { GuestMainPage } from "./page/GuestMainPage.js";
+import { GuestViewPage } from "./page/GuestViewPage.js";
 
 export const App = function () {
     /*
@@ -16,7 +17,7 @@ export const App = function () {
         hash = (hash==null||hash===''||hash==='#')? '#guest_main':hash;
         navigate(hash);
     });
-    
+
     window.addEventListener('hashchange',function(){
         let hash=window.location.hash;
         hash = (hash==null||hash===''||hash==='#')? '#guest_main':hash;
@@ -28,6 +29,13 @@ export const App = function () {
             GuestMainPage();
         }else if (hash==='#guest_list'){
             GuestListPage();
+        }else if(hash.startsWith('#guest_view')){
+            /*
+            #guest_view/1
+            #guest_view/12
+            */
+           let guestNo = hash.substring(hash.lastIndexOf('/')+1);
+           GuestViewPage();
         }
     }
 
