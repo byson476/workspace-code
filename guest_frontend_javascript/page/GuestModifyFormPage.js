@@ -72,9 +72,10 @@ export const GuestModifyFormPage = async guestNo => {
                     <table width="590" border="0" cellpadding="0" cellspacing="0">
                         <tbody>
                             <tr>
-                                <td align="center"><input type="button" value="수정"
-                                    id="btn_guest_modify_action"> &nbsp; <input
-                                    id="btn_guest_list" type="button" value="목록"></td>
+                                <td align="center">
+                                    <input type="button" value="수정" id="btn_guest_modify_action">&nbsp;
+                                    <input type="button" value="목록" data-navigate="#guest_list">
+                                </td>
                             </tr>
                         </tbody>
                     </table></td>
