@@ -40,3 +40,14 @@ export const guestRemoveAction=async(guestNo)=>{
     return responseJsonObject;
 };
 
+export const guestModifyAction=async(sendJsonObject)=>{
+    const response =await fetch(`${BACKEND_SERVER}/guests/${sendJsonObject.guestNo}`,{
+        method:'PUT',
+        headers:{
+            'Content-type':'application/json;charset=UTF-8'
+        },
+        body:JSON.stringify(sendJsonObject)
+    });
+    const responseJsonObject = await response.json();
+    return responseJsonObject;
+};

@@ -39,8 +39,7 @@ export const GuestModifyFormPage = async (guestNo) => {
         guestContent:document.f.guest_content.value
     }
     const responseJsonObject=await guestApi.guestModifyAction(sendJsonObject);
-    
-
+    window.location.hash=`#guest_view/${sendJsonObject.guestNo}`;
   };
   /********************방명록수정함수끝********************** */
 
