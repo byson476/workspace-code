@@ -50,7 +50,7 @@ export const GuestListPage = async() => {
 				<table border="0" cellpadding="0" cellspacing="1" width="590">
 					<tbody>
 						<tr>
-							<td align="right"><input type="button" id="btn_guest_write_form" value="방명록 쓰기"></td>
+							<td align="right"><input type="button" value="방명록 쓰기" data-navigate="#guest_write_form"></td>
 						</tr>
 					</tbody>
 				</table></td>
