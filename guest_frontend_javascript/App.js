@@ -1,6 +1,6 @@
 export const App = function () {
   const template = `
-            <!-- header start -->
+        <!-- header start -->
         <div id="header">
             <h1>
                 <a href="">방명록 JAVASCRIPT</a>
