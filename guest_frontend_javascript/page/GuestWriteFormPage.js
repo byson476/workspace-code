@@ -1,10 +1,50 @@
 export const GuestWriteFormPage = function () {
-    /********방명록 쓰기함수시작 ********/
-    const guestWriteAction = async ()=>{
+  /********방명록 쓰기함수시작 ********/
+  const guestWriteAction = async () => {
 
+    if (document.f.guest_name.value == "") {
+      alert("이름을 입력하십시요.");
+      document.f.guest_name.focus();
+      return false;
+    }
+    if (document.f.guest_email.value == "") {
+      alert("이메일을 입력하십시요.");
+      document.f.guest_email.focus();
+      return false;
+    }
+    if (document.f.guest_homepage.value == "") {
+      alert("홈페이지를 입력하십시요.");
+      document.f.guest_homepage.focus();
+      return false;
+    }
+
+    if (document.f.guest_title.value == "") {
+      alert("제목을 입력하십시요.");
+      document.f.guest_title.focus();
+      return false;
+    }
+    if (document.f.guest_content.value == "") {
+      alert("내용을 입력하십시요.");
+      document.f.guest_content.focus();
+      return false;
+    }
+
+    const sendJsonObject={
+        guestNo:null,
+        guestDate:null,
+        guestName:document.f.guest_name.value,
+        guestEmail:document.f.guest_email.value,
+        guestHomepage:document.f.guest_homepage.value,
+        guestTitle:document.f.guest_title.value,
+        guestContent:document.f.guest_content.value
     };
-    /********방명록 쓰기함수시작 ********/
-    const template = `
+    /** 방명록쓰기 **/
+    const responseJsonObject=await guestApi.guestWriteAction(sendJsonObject);
+    /** 방명록상세보기**/
+    window.location.hash=`#guest_view/${responseJsonObject.data[0].guestNo}`;
+  };
+  /********방명록 쓰기함수끝 ********/
+  const template = `
         <table width="0" border="0" cellpadding="0" cellspacing="0">
         <tbody>
             <tr>
@@ -76,5 +116,5 @@ export const GuestWriteFormPage = function () {
 
   document.querySelector("#content").innerHTML = template;
   /******event처리********/
-  document.querySelector('#btn_guest_write_action').onclick = guestWriteAction;
+  document.querySelector("#btn_guest_write_action").onclick = guestWriteAction;
 };
