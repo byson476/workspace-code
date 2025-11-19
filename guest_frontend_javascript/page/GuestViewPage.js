@@ -56,7 +56,7 @@ export const GuestViewPage = async function (guestNo) {
                                     <tr>
                                         <td width="100" align="center" bgcolor="E6ECDE" height="110">내용</td>
                                         <td width="490" bgcolor="ffffff" align="left"
-                                            style="padding-left: 10px">방명록처럼 사용하시면 됩니다람쥐~~~</td>
+                                            style="padding-left: 10px">${guest.guestContent}</td>
                                     </tr>
                                 </tbody>
                             </table>
