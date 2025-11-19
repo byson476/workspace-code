@@ -5,3 +5,10 @@
 4. PUT  	/guests/{guestNo} 	: 방명록수정    (guestNo 데이타를수정)
 5. DELETE 	/guests/{guestNo}	: 방명록삭제	(guestNo 데이타를삭제)
  */
+const BACKEND_SERVER='http://192.168.25.31:8080';
+
+export const guestList=async()=>{
+    const response =await fetch(`${BACKEND_SERVER}/guests`);
+    const responseJsonObject = await response.json();
+    return responseJsonObject;
+};
