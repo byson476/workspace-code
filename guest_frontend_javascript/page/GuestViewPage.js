@@ -26,27 +26,32 @@ export const GuestViewPage = async function (guestNo) {
                                     <tr>
                                         <td width="100" align="center" bgcolor="E6ECDE" height="22">번호</td>
                                         <td width="490" bgcolor="ffffff" align="left"
-                                            style="padding-left: 10px">3</td>
+                                            style="padding-left: 10px">${guest.guestNo}</td>
                                     </tr>
                                     <tr>
                                         <td width="100" align="center" bgcolor="E6ECDE" height="22">이름</td>
                                         <td width="490" bgcolor="ffffff" align="left"
-                                            style="padding-left: 10px">김경호3333</td>
+                                            style="padding-left: 10px">${guest.guestName}</td>
                                     </tr>
                                     <tr>
                                         <td width="100" align="center" bgcolor="E6ECDE" height="22">날짜</td>
                                         <td width="490" bgcolor="ffffff" align="left"
-                                            style="padding-left: 10px">2022-07-22</td>
+                                            style="padding-left: 10px">${guest.guestDate.substring(0,10)}</td>
                                     </tr>
                                     <tr>
                                         <td width="100" align="center" bgcolor="E6ECDE" height="22">홈페이지</td>
                                         <td width="490" bgcolor="ffffff" align="left"
-                                            style="padding-left: 10px">http://</td>
+                                            style="padding-left: 10px">${guest.guestHomepage}</td>
+                                    </tr>
+                                    <tr>
+                                        <td width="100" align="center" bgcolor="E6ECDE" height="22">이메일</td>
+                                        <td width="490" bgcolor="ffffff" align="left"
+                                            style="padding-left: 10px">${guest.guestEmail}</td>
                                     </tr>
                                     <tr>
                                         <td width="100" align="center" bgcolor="E6ECDE" height="22">제목</td>
                                         <td width="490" bgcolor="ffffff" align="left"
-                                            style="padding-left: 10px">방명록 사용법 [수정]gfhf</td>
+                                            style="padding-left: 10px">${guest.guestTitle}</td>
                                     </tr>
                                     <tr>
                                         <td width="100" align="center" bgcolor="E6ECDE" height="110">내용</td>
