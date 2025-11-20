@@ -10,7 +10,7 @@ import com.itwill.user.exception.PasswordMismatchException;
 import com.itwill.user.exception.UnauthorizedUserException;
 import com.itwill.user.exception.UserNotFoundException;
 
-@RestControllerAdvice
+//@RestControllerAdvice
 public class UserRestControllerAdvice {
 	
 	@ExceptionHandler(ExistedUserException.class)
