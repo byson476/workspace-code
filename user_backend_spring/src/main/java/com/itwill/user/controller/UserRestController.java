@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.itwill.user.UserService;
 import com.itwill.user.dto.UserDto;
 import com.itwill.user.exception.ExistedUserException;
+import com.itwill.user.exception.PasswordMismatchException;
 import com.itwill.user.exception.UnauthorizedUserException;
 import com.itwill.user.exception.UserNotFoundException;
 
@@ -23,12 +24,12 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpSession;
 
 /*
-POST 	/user/login 			- login  user 
+POST 	/user/login 			- 로그인
 GET 	/user/login 			- check  user 
-GET   	/user/logout			- logout user 
-POST 	/user 					- create user 
+GET   	/user/logout			- 로그아웃
+POST 	/user 					- 회원가입
 PUT 	/user/{userId} 			- modify user by {userId}
-GET 	/user/{userId} 			- GETs the details of the user with {userId}
+GET 	/user/{userId} 			- 회원정보보기
 DELETE 	/user/{userId} 			- Delete the user with {userId} 
 */
 
@@ -52,41 +53,57 @@ public class UserRestController {
 		response.setStatus(ResponseStatusCode.CREATED_USER);
 		response.setMessage(ResponseMessage.CREATED_USER);	
 		response.setData(userDto);
-			
+
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
 	@Operation(summary = "회원로그인")
 	@PostMapping("/login")
 	public ResponseEntity<Response> user_login_action(
-			@RequestParam(name = "userId") String userId, @RequestParam(name = "password") String password,
+			@RequestParam(name = "userId") String userId, 
+			@RequestParam(name = "password") String password,
 			HttpSession session)
-			throws Exception {
+			throws UserNotFoundException,PasswordMismatchException,Exception {
+		
+		userService.login(userId, password);
+		session.setAttribute("sUserId", userId);
 
 		Response response = new Response();
-
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
-		return responseEntity;
+		response.setStatus(ResponseStatusCode.LOGIN_SUCCESS);
+		response.setMessage(ResponseMessage.LOGIN_SUCCESS);
+		response.setData(new UserDto(userId, password, "",""));
+		return ResponseEntity.status(HttpStatus.OK).body(response);
 	}
 
 	@Operation(summary = "회원로그아웃")
 
 	@GetMapping("/logout")
 	public ResponseEntity<Response> user_logout_action(HttpSession session) throws Exception {
+		
+		session.invalidate();
 
 		Response response = new Response();
+		response.setStatus(ResponseStatusCode.LOGOUT_USER);
+		response.setMessage(ResponseMessage.LOGOUT_USER);
 
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
-		return responseEntity;
+		
+		return ResponseEntity.ok().body(response);
 	}
 
 	@Operation(summary = "회원정보보기")
 	@GetMapping("/{userId}")
 	public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
 			throws Exception, UnauthorizedUserException {
-
+		String sUserId = (String)session.getAttribute("sUserId");
+		if(sUserId==null|| !sUserId.equals(userId)){
+			throw new UnauthorizedUserException("인증받지않은유저입니다");
+		}		
+		UserDto loginUser=userService.findUser(sUserId);
+		
 		Response response = new Response();
-
+		response.setStatus(ResponseStatusCode.READ_USER);
+		response.setMessage(ResponseMessage.READ_USER);
+		
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
