@@ -5,6 +5,7 @@ import * as ResponseMessage from "./ResponseMessage.js";
 export const UserLeftMenuPage = async () => {
  
   /******로그아웃함수***********/
+
   /****************************/
   const responseJsonObject=await userApi.userLoginCheck();
   console.log(responseJsonObject);
@@ -30,4 +31,6 @@ export const UserLeftMenuPage = async () => {
 
   `;
   document.querySelector("#navigation").innerHTML = template;
+  (!!document.querySelector('#a_user_logout'))?
+  	document.querySelector('#a_user_logout').onclick=userLogoutAction:'';
 };
