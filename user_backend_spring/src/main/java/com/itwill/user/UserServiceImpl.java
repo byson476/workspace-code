@@ -45,7 +45,6 @@ public class UserServiceImpl implements UserService {
 		if(!userEntity.isMatchPassword(password)){
 			throw new PasswordMismatchException("패쓰워드가 일치하지않습니다.");
 		}
-		
 		return 0;
 	}
 
@@ -54,8 +53,11 @@ public class UserServiceImpl implements UserService {
 	 */
 	@Override
 	public UserDto findUser(String userId) throws Exception {
-		
-		return null;
+		Optional<User> optionalUser=userRepository.findById(userId);
+		if(optionalUser.isEmpty()){
+			throw new UserNotFoundException(userId+" 는 존재하지않는 아이디 입니다.");
+		}
+		return UserDto.toDto(optionalUser.get());
 	}
 
 	/*
