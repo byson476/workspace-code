@@ -46,7 +46,7 @@ export const UserWriteFormPage = () => {
 		console.log(responseJsonObject);
 		if(responseJsonObject.status==ResponseStatusCode.CREATED_USER){
 			//성공할경우 로그인폼으로 이동
-			location.hash='#/user_login_form';
+			location.hash='#user_login_form';
 		}else if(responseJsonObject.status==ResponseStatusCode.CREATE_FAIL_EXISTED_USER){
 			//실패할경우 메세지출력
 			document.querySelector('#idMessage').innerHTML=ResponseMessage.CREATE_FAIL_EXISTED_USER

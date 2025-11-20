@@ -15,6 +15,7 @@ export const UserLoginFormPage = () => {
 			f.password.focus();
 			return;
 		}
+		userApi.userLoginAction();
 
 	}
 	/**************************/
@@ -52,7 +53,7 @@ export const UserLoginFormPage = () => {
 				<tr>
 					<td align=center>
             <input type="button" value="로그인"    id="btn_user_login_action"> &nbsp; 
-            <input type="button" value="회원가입폼" id="btn_user_write_form" data-navigate='#/user_write_form'>
+            <input type="button" value="회원가입폼" data-navigate='#user_write_form'>
           </td>
 				</tr>
 			</table></td>
@@ -61,5 +62,6 @@ export const UserLoginFormPage = () => {
   `;
 	document.querySelector('#content').innerHTML = template;
 	//이벤트
+	document.querySelector('#btn_user_login_action').onclick=userLoginAction;
 
 };
