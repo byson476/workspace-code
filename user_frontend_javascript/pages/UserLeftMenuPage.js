@@ -3,7 +3,7 @@ import * as ResponseStatusCode from "./ResponseStatusCode.js";
 import * as ResponseMessage from "./ResponseMessage.js";
 
 export const UserLeftMenuPage = async () => {
-
+  fetch('/user/1');
   /******로그아웃함수***********/
   /****************************/
   const template = `
