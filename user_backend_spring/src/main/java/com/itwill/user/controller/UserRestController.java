@@ -181,6 +181,7 @@ public class UserRestController {
 	public ResponseEntity<Response> user_login_check(HttpSession session)
 			throws Exception, UserNotFoundException {
 		String sUserId=(String)session.getAttribute("sUserId");
+		System.out.println(">>> 세션:"+sUserId);
 		Response response = new Response();
 		if(sUserId==null){
 			response.setStatus(ResponseStatusCode.LOGIN_CHECK_FAIL_USER);
