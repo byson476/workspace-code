@@ -5,7 +5,11 @@ import * as ResponseMessage from "./ResponseMessage.js";
 export const UserLeftMenuPage = async () => {
  
   /******로그아웃함수***********/
-
+ const userLogoutAction=async()=>{
+	console.log('>>>>>>>>>>>>>');
+	const responseJsonObject=await userApi.userLogoutAction();
+	window.location.hash='#user_main';
+ }
   /****************************/
   const responseJsonObject=await userApi.userLoginCheck();
   console.log(responseJsonObject);
