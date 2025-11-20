@@ -14,7 +14,7 @@ export const UserLeftMenuPage = async () => {
 	<strong>메뉴</strong>
 </p>
 <ul>
-	${(responseJsonObject.status===ResponseStatusCode.LOGIN_SUCCESS)?`
+	${(responseJsonObject.status===ResponseStatusCode.LOGIN_CHECK_SUCCESS_USER)?`
 			<!-- 로그인후 -->
 			<il><a href="#">${responseJsonObject.data.userId} 님</a></li>
 			<li><a href="#user_view/${responseJsonObject.data.userId}">내정보</a></li>
