@@ -1,6 +1,7 @@
 package com.itwill.user;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -8,6 +9,8 @@ import org.springframework.stereotype.Service;
 import com.itwill.user.dto.UserDto;
 import com.itwill.user.entity.User;
 import com.itwill.user.exception.ExistedUserException;
+import com.itwill.user.exception.PasswordMismatchException;
+import com.itwill.user.exception.UserNotFoundException;
 import com.itwill.user.repository.UserRepository;
 
 @Service
@@ -33,7 +36,16 @@ public class UserServiceImpl implements UserService {
 	 * 로그인성공(세션)
 	 */
 	@Override
-	public int login(String userId, String password){
+	public int login(String userId, String password)throws UserNotFoundException,PasswordMismatchException{
+		Optional<User> optionalUser =  userRepository.findById(userId);
+		if(optionalUser.isEmpty()){
+			throw new UserNotFoundException(userId+" 는 존재하지않는 아이디 입니다.");
+		}
+		User userEntity = optionalUser.get();
+		if(!userEntity.isMatchPassword(password)){
+			throw new PasswordMismatchException("패쓰워드가 일치하지않습니다.");
+		}
+		
 		return 0;
 	}
 
