@@ -94,16 +94,19 @@ public class UserRestController {
 	@GetMapping("/{userId}")
 	public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
 			throws Exception, UnauthorizedUserException {
+		/*********************로그인체크******************/		
 		String sUserId = (String)session.getAttribute("sUserId");
 		if(sUserId==null|| !sUserId.equals(userId)){
 			throw new UnauthorizedUserException("인증받지않은유저입니다");
-		}		
+		}
+		/*************************************************/			
 		UserDto loginUser=userService.findUser(sUserId);
 		
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.READ_USER);
 		response.setMessage(ResponseMessage.READ_USER);
-		
+		response.setData(loginUser);
+
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
