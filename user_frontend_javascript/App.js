@@ -19,7 +19,7 @@ function App() {
     let hash = window.location.hash;
     hash = (hash == null || hash == "") ? "#user_main" : hash;
     navigate(hash);
-    UserLeftMenuPage();
+    
   });
 
   /*********route path *********
@@ -41,6 +41,7 @@ function App() {
     } else if (hash.startsWith("#user_modify_form")) {
       UserModifyFormPage(hash.substring(hash.lastIndexOf('/') + 1));
     }
+    UserLeftMenuPage();
   };
 
   const template = ` 

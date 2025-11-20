@@ -3,31 +3,42 @@ import * as ResponseStatusCode from "./ResponseStatusCode.js";
 import * as ResponseMessage from "./ResponseMessage.js";
 
 export const UserLoginFormPage = () => {
-	/********로그인함수*********/
-	const userLoginAction = async () => {
-		if (document.f.userId.value == "") {
-			alert("사용자 아이디를 입력하십시요.");
-			document.f.userId.focus();
-			return;
-		}
-		if (document.f.password.value == "") {
-			alert("비밀번호를 입력하십시요.");
-			f.password.focus();
-			return;
-		}
-		const sendJsonObject={
-			userId:document.f.userId,
-			password:document.f.password,
-			name:"",
-			email:""
-		};
-		const responseJsonObject = await userApi.userLoginAction(sendJsonObject);
-		console.log(responseJsonObject);
+  /********로그인함수*********/
+  const userLoginAction = async () => {
+    if (document.f.userId.value == "") {
+      alert("사용자 아이디를 입력하십시요.");
+      document.f.userId.focus();
+      return;
+    }
+    if (document.f.password.value == "") {
+      alert("비밀번호를 입력하십시요.");
+      f.password.focus();
+      return;
+    }
+    const sendJsonObject = {
+      userId: document.f.userId.value,
+      password: document.f.password.value,
+      name: "",
+      email: "",
+    };
+    const responseJsonObject = await userApi.userLoginAction(sendJsonObject);
+    document.querySelector('#idMessage').innerHTML='';
+    document.querySelector('#passwordMessage').innerHTML='';
 
-
-	}
-	/**************************/
-	const template = `
+	switch (responseJsonObject.status) {
+      case ResponseStatusCode.LOGIN_SUCCESS:
+        window.location.hash = "#user_main";
+        break;
+      case ResponseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:
+		document.querySelector('#idMessage').innerHTML=responseJsonObject.message;
+        break;
+      case ResponseStatusCode.LOGIN_FAIL_PASSWORD_MISMATCH_USER:
+		document.querySelector('#passwordMessage').innerHTML=responseJsonObject.message;
+        break;
+    }
+  };
+  /**************************/
+  const template = `
   <table border=0 cellpadding=0 cellspacing=0>
 	<tr>
 		<td><br />
@@ -68,8 +79,7 @@ export const UserLoginFormPage = () => {
 	</tr>
   </table>
   `;
-	document.querySelector('#content').innerHTML = template;
-	//이벤트
-	document.querySelector('#btn_user_login_action').onclick=userLoginAction;
-
+  document.querySelector("#content").innerHTML = template;
+  //이벤트
+  document.querySelector("#btn_user_login_action").onclick = userLoginAction;
 };
