@@ -166,10 +166,14 @@ public class UserRestController {
 			throw new UnauthorizedUserException("인증받지않은유저입니다");
 		}
 		/*************************************************/						
+		userService.remove(sUserId);
+		session.invalidate();
 		
 		Response response = new Response();
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
-		return responseEntity;
+		response.setStatus(ResponseStatusCode.DELETE_USER);
+		response.setMessage(ResponseMessage.DELETE_USER);
+		response.setData(userId);
+		return ResponseEntity.ok().body(response);
 	}
 
 	@Operation(summary = "회원로그인여부체크")
