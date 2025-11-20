@@ -1,8 +1,11 @@
 package com.itwill.user.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,26 +22,26 @@ import com.itwill.user.exception.ExistedUserException;
 import com.itwill.user.exception.PasswordMismatchException;
 import com.itwill.user.exception.UnauthorizedUserException;
 import com.itwill.user.exception.UserNotFoundException;
-
+import com.itwill.user.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpSession;
 
 /*
 POST 	/user/login 			- 로그인
-GET 	/user/login 			- check  user 
+GET 	/user 			        - 회원리스트 
+GET 	/user/login 			- 로그인체크 
 GET   	/user/logout			- 로그아웃
 POST 	/user 					- 회원가입
-PUT 	/user/{userId} 			- modify user by {userId}
+PUT 	/user/{userId} 			- 회원수정
 GET 	/user/{userId} 			- 회원정보보기
 DELETE 	/user/{userId} 			- Delete the user with {userId} 
 */
-
+@CrossOrigin(origins = "*") 
 @RestController
 @RequestMapping("/user")
 public class UserRestController {
-	
 	private final UserService userService;
-
+	
 	public UserRestController(UserService userService){
 		this.userService=userService;
 	}
@@ -110,6 +113,25 @@ public class UserRestController {
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
+	@Operation(summary = "회원리스트")
+	@GetMapping
+	public ResponseEntity<Response> user_list( HttpSession session)
+			throws Exception, UnauthorizedUserException {
+		/*********************로그인체크******************/		
+		String sUserId = (String)session.getAttribute("sUserId");
+		if(sUserId==null){
+			throw new UnauthorizedUserException("인증받지않은유저입니다");
+		}
+		/*************************************************/			
+		List<UserDto> userDtoList=userService.findUserList();
+		
+		Response response = new Response();
+		response.setStatus(ResponseStatusCode.READ_USER);
+		response.setMessage(ResponseMessage.READ_USER);
+		response.setData(userDtoList);
+		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
+		return responseEntity;
+	}
 
 	@Operation(summary = "회원수정")
 	@PutMapping("/{userId}")
@@ -117,11 +139,20 @@ public class UserRestController {
 			@RequestBody UserDto userDto,
 			HttpSession session)
 			throws Exception {
-
+		/*********************로그인체크******************/		
+		String sUserId = (String)session.getAttribute("sUserId");
+		if(sUserId==null|| !sUserId.equals(userId)){
+			throw new UnauthorizedUserException("인증받지않은유저입니다");
+		}
+		/*************************************************/					
+		userDto.setUserId(userId);
+		userService.update(userDto);
+		
 		Response response = new Response();
-
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
-		return responseEntity;
+		response.setStatus(ResponseStatusCode.UPDATE_USER);
+		response.setMessage(ResponseMessage.UPDATE_USER);
+		response.setData(userDto);
+		return ResponseEntity.ok().body(response);
 	}
 
 	@Operation(summary = "회원탈퇴")

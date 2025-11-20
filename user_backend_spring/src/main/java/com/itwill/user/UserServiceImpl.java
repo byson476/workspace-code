@@ -1,5 +1,6 @@
 package com.itwill.user;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -65,31 +66,32 @@ public class UserServiceImpl implements UserService {
 	 */
 	@Override
 	public int update(UserDto userDto) throws Exception {
-		
+		userRepository.save(User.toEntity(userDto));
 		return 0;
 	}
-
 	/*
 	 * 회원탈퇴
 	 */
 	@Override
 	public int remove(String userId) throws Exception {
-
-
-		return 0;
+		 userRepository.deleteById(userId);
+		 return 0;
 	}
-
 	/*
 	 * 아이디중복체크
 	 */
 	@Override
 	public boolean isDuplicateId(String userId) throws Exception {
-		return true;
+		return userRepository.existsById(userId);
 	}
 
 	@Override
 	public List<UserDto> findUserList() throws Exception {
-		
-		return null;
+		List<UserDto> userDtoList=new ArrayList<UserDto>();
+		List<User> userEntityList= userRepository.findAll();
+		for (User userEntity : userEntityList) {
+			userDtoList.add(UserDto.toDto(userEntity));
+		}
+		return userDtoList;
 	}
 }
