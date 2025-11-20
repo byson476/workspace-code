@@ -17,28 +17,28 @@ function App() {
   });
   window.addEventListener("load", function () {
     let hash = window.location.hash;
-    hash = (hash == null || hash == "") ? "#/user_main" : hash;
+    hash = (hash == null || hash == "") ? "#user_main" : hash;
     navigate(hash);
     UserLeftMenuPage();
   });
 
   /*********route path *********
-    #/user_main
-    #/user_write_form
-    #/user_login_form
-    #/user_view/guard1
-    #/user_modify_form/guard1
-    **************************/
+    #user_main
+    #user_write_form
+    #user_login_form
+    #user_view/guard1
+    #user_modify_form/guard1
+  **************************/
   const navigate = function (hash) {
-    if (hash == "#/user_main") {
+    if (hash == "#user_main") {
       UserMainPage();
-    } else if (hash == "#/user_write_form") {
+    } else if (hash == "#user_write_form") {
       UserWriteFormPage();
-    } else if (hash == "#/user_login_form") {
+    } else if (hash == "#user_login_form") {
       UserLoginFormPage();
-    } else if (hash.startsWith("#/user_view")) {
+    } else if (hash.startsWith("#user_view")) {
       UserViewPage(hash.substring(hash.lastIndexOf('/') + 1));
-    } else if (hash.startsWith("#/user_modify_form")) {
+    } else if (hash.startsWith("#user_modify_form")) {
       UserModifyFormPage(hash.substring(hash.lastIndexOf('/') + 1));
     }
   };
@@ -48,7 +48,7 @@ function App() {
     <div id="header">
         <!-- include_common_top.html start-->
         <h1>
-            <a href="#/user_main">회원관리 FRONTEND</a>
+            <a href="#user_main">회원관리 FRONTEND</a>
         </h1>
         <!-- include_common_top.html end-->
     </div>
