@@ -37,15 +37,14 @@ DELETE 	/user/{userId} 			- Delete the user with {userId}
 public class UserRestController {
 	@Autowired
 	private UserService userService;
-	
+
 	@Operation(summary = "회원가입")
 	@PostMapping
 	public ResponseEntity<Response> user_write_action(@RequestBody UserDto userDto)
 			throws ExistedUserException, Exception {
-		
+
 		Response response = new Response();
-		
-		
+				
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
@@ -55,10 +54,10 @@ public class UserRestController {
 			@RequestParam(name = "userId") String userId, @RequestParam(name = "password") String password,
 			HttpSession session)
 			throws Exception {
-		
+
 		Response response = new Response();
-		ResponseEntity<Response> responseEntity = 
-			new ResponseEntity<Response>(response, HttpStatus.OK);
+
+		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
 
@@ -67,9 +66,8 @@ public class UserRestController {
 	@GetMapping("/logout")
 	public ResponseEntity<Response> user_logout_action(HttpSession session) throws Exception {
 
-		
 		Response response = new Response();
-		
+
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
@@ -79,11 +77,8 @@ public class UserRestController {
 	public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
 			throws Exception, UnauthorizedUserException {
 
-		
-
-		
 		Response response = new Response();
-		
+
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
@@ -105,7 +100,7 @@ public class UserRestController {
 	@DeleteMapping("/{userId}")
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, HttpSession session)
 			throws Exception {
-		
+
 		Response response = new Response();
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
@@ -116,11 +111,9 @@ public class UserRestController {
 	public ResponseEntity<Response> user_login_check(HttpSession session)
 			throws Exception, UserNotFoundException {
 		Response response = new Response();
-		
+
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
-
-	
 
 }
