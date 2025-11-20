@@ -157,9 +157,16 @@ public class UserRestController {
 
 	@Operation(summary = "회원탈퇴")
 	@DeleteMapping("/{userId}")
-	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, HttpSession session)
+	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, 
+	        											HttpSession session)
 			throws Exception {
-
+		/*********************로그인체크******************/		
+		String sUserId = (String)session.getAttribute("sUserId");
+		if(sUserId==null|| !sUserId.equals(userId)){
+			throw new UnauthorizedUserException("인증받지않은유저입니다");
+		}
+		/*************************************************/						
+		
 		Response response = new Response();
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
