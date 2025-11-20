@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.itwill.user.dto.UserDto;
+import com.itwill.user.entity.User;
 import com.itwill.user.exception.ExistedUserException;
 import com.itwill.user.repository.UserRepository;
 
@@ -13,16 +14,16 @@ import com.itwill.user.repository.UserRepository;
 public class UserServiceImpl implements UserService {
 	@Autowired
 	private UserRepository userRepository;
-
 	/*
 	 * 회원가입
 	 */
 	@Override
 	public int create(UserDto userDto) throws ExistedUserException {
-	
-
+		if(userRepository.existsById(userDto.getUserId())){
+			throw new ExistedUserException(userDto.getUserId()+" 는 이미존재하는 아이디입니다.");
+		}
+		User savedUserEntity = userRepository.save(User.toEntity(userDto));
 		return 0;
-
 	}
 
 	/*

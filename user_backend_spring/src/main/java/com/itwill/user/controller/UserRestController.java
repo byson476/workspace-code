@@ -35,16 +35,24 @@ DELETE 	/user/{userId} 			- Delete the user with {userId}
 @RestController
 @RequestMapping("/user")
 public class UserRestController {
-	@Autowired
-	private UserService userService;
+	
+	private final UserService userService;
+
+	public UserRestController(UserService userService){
+		this.userService=userService;
+	}
+
 
 	@Operation(summary = "회원가입")
 	@PostMapping
 	public ResponseEntity<Response> user_write_action(@RequestBody UserDto userDto)
 			throws ExistedUserException, Exception {
-
+		userService.create(userDto);
 		Response response = new Response();
-				
+		response.setStatus(ResponseStatusCode.CREATED_USER);
+		response.setMessage(ResponseMessage.CREATED_USER);	
+		response.setData(userDto);
+			
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
