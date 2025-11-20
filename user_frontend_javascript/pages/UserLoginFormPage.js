@@ -15,7 +15,15 @@ export const UserLoginFormPage = () => {
 			f.password.focus();
 			return;
 		}
-		userApi.userLoginAction();
+		const sendJsonObject={
+			userId:document.f.userId,
+			password:document.f.password,
+			name:"",
+			email:""
+		};
+		const responseJsonObject = await userApi.userLoginAction(sendJsonObject);
+		console.log(responseJsonObject);
+
 
 	}
 	/**************************/
