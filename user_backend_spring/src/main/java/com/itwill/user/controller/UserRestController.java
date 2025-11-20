@@ -138,9 +138,20 @@ public class UserRestController {
 	@GetMapping("/login")
 	public ResponseEntity<Response> user_login_check(HttpSession session)
 			throws Exception, UserNotFoundException {
+		String sUserId=(String)session.getAttribute("sUserId");
 		Response response = new Response();
+		if(sUserId==null){
+			response.setStatus(ResponseStatusCode.LOGIN_CHECK_FAIL_USER);
+			response.setMessage(ResponseMessage.LOGIN_CHECK_FAIL_USER);
+		}else{
+			UserDto loginUserDto=userService.findUser(sUserId);
+			response.setStatus(ResponseStatusCode.LOGIN_CHECK_SUCCESS_USER);
+			response.setMessage(ResponseMessage.LOGIN_CHECK_SUCCESS_USER);
+			response.setData(loginUserDto);
+		}		
 
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
+		ResponseEntity<Response> responseEntity = 
+			new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
 
