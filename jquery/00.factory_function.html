@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-<script type="text/javascript" src="jquery-my-0.1.js" >
-</script>
-<script type="text/javascript">
-	/*
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <script type="text/javascript" src="jquery-my-0.1.js"></script>
+    <script type="text/javascript">
+      /*
 	<<< jQuery factory function에 들어갈수있는인자>>>
 		1 . $('#id') , $('h1') ... 						:css selector문자열
 		2 . $(document),$(document.joinForm),$(Element)	:표준객체(Element)
@@ -14,12 +13,42 @@
 		4 . $('<div></div>')							:태그문자열
 		    div element jQuery wrapper객체생성
 	*/
-	
+      $(function () {
+        console.log("------DOM tree로딩직후 호출되는코드[window.onload]------");
+        console.log("1." + window.jQuery);
+        console.log("2." + window.$);
+        console.log("3." + $);
+        let jQueryWrapperObject1 = $("h1");
+        let jQueryWrapperObject2 = $("h2");
+        console.log("4. factory function return:" + jQueryWrapperObject1);
+        console.log("4. factory function return:" + jQueryWrapperObject2);
+        jQueryWrapperObject1.css("color", "blue");
+        jQueryWrapperObject1.text("오늘은 jQuery를 공부합니다.");
 
-	
-	window.onload=function(){
-		
-		console.log('------DOM tree로딩직후 호출되는코드[window.onlaod]------');
+        jQueryWrapperObject2.css("background", "pink");
+        jQueryWrapperObject2.css("border", "1px dotted red");
+        jQueryWrapperObject2.text("h2 factory function은 중요합니다.");
+
+        $("h3")
+          .css("background", "skyblue")
+          .css("color", "white")
+          .text("h3 jquery chaining coding....");
+        console.log($("h1").text());
+        console.log($("h2").text());
+        console.log($("h3").text());
+        let nameArray = ["kim", "fim", "sim", "jim", "aim"];
+        $.each(nameArray, function (name, i) {
+          console.log(name, "----->", i);
+        });
+
+		let h6Element = document.querySelector('h6');
+		$(h6Element).css('color','purple').text('$(표준객체)--> Jquery객체');
+
+      });
+
+      window.onload = function () {
+        console.log("------DOM tree로딩직후 호출되는코드[window.onlaod]------");
+        /*
 		console.log("1."+window.jQuery);
 		console.log("2."+window.$);
 		console.log("3."+$);
@@ -34,25 +63,32 @@
 		jQueryWrapperObject2.css('border','1px dotted red');
 		jQueryWrapperObject2.text('h2 factory function은 중요합니다.');
 		
-	};
-	
-	
-	
-</script>
-</head>
-<body>
-<h1>jQuery,$[factory function]</h1>
-<h1>jQuery,$[factory function]</h1>
-<h1>jQuery,$[factory function]</h1>
-<hr/>
-<h2>jQuery,$[factory function]</h2>
-<h2>jQuery,$[factory function]</h2>
-<h3>jQuery,$[factory function]</h3>
-<h3>jQuery,$[factory function]</h3>
-<h3>jQuery,$[factory function]</h3>
-<h4>jQuery,$[factory function]</h4>
-<h5>jQuery,$[factory function]</h5>
-<h6>jQuery,$[factory function]</h6>
-
-</body>
+		$('h3').css('background','skyblue')
+			   .css('color','white')
+			   .text('h3 jquery chaining coding....');
+		console.log($('h1').text());
+		console.log($('h2').text());
+		console.log($('h3').text());
+		let nameArray=['kim','fim','sim','jim','aim'];
+		$.each(nameArray,function(name,i){
+			console.log(name,'----->',i);
+		});
+		*/
+      };
+    </script>
+  </head>
+  <body>
+    <h1>jQuery,$[factory function]</h1>
+    <h1>jQuery,$[factory function]</h1>
+    <h1>jQuery,$[factory function]</h1>
+    <hr />
+    <h2>jQuery,$[factory function]</h2>
+    <h2>jQuery,$[factory function]</h2>
+    <h3>jQuery,$[factory function]</h3>
+    <h3>jQuery,$[factory function]</h3>
+    <h3>jQuery,$[factory function]</h3>
+    <h4>jQuery,$[factory function]</h4>
+    <h5>jQuery,$[factory function]</h5>
+    <h6>jQuery,$[factory function]</h6>
+  </body>
 </html>
