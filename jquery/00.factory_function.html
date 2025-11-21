@@ -20,6 +20,14 @@
 	window.onload=function(){
 		
 		console.log('------DOM tree로딩직후 호출되는코드[window.onlaod]------');
+		console.log("1."+window.jQuery);
+		console.log("2."+window.$);
+		console.log("3."+$);
+		let jQueryWrapperObject1=$('h1');
+		let jQueryWrapperObject2=$('h2');
+		console.log("4. factory function return:"+jQueryWrapperObject1);
+		console.log("4. factory function return:"+jQueryWrapperObject2);
+		jQueryWrapperObject1.css('color','blue');
 		
 		
 	};
