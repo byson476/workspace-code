@@ -5,7 +5,10 @@ import * as ResponseMessage from '../pages/ResponseMessage.js';
 export const UserViewPage = async (userId) => {
 	/****************회원탈퇴함수*************/
 	const userDeleteAction=async()=>{
-		await userApi.userDeleteAction(userId);
+		const responseJsonObject= await userApi.userDeleteAction(userId);
+		console.log(responseJsonObject);
+		location.hash='#user_main';
+		//location.href='index.html';
 	}
 	/****************************************/
 	const responseJsonObject =await userApi.userView(userId);
