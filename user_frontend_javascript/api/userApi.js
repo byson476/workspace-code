@@ -14,7 +14,7 @@ export const userView=async(userId)=>{
 	return responseJsonObject;
 }
 export const userWriteAction = async (sendJsonObject)=>{
-    const response= await fetch(`${BACKEND_SERVER}/user`,{
+    const response= await fetch(`${BACKEND_SERVER}/user/`,{
         method:'POST',
         headers:{
             'Content-type':'application/json'

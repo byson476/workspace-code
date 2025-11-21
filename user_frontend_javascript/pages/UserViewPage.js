@@ -12,6 +12,7 @@ export const UserViewPage = async (userId) => {
 		window.location.hash='#user_main';
 		return;
 	}
+	const user=responseJsonObject.data;
 	const template = `<table border="0" cellpadding="0" cellspacing="0">
 	<tbody>
 		<tr>
@@ -27,7 +28,7 @@ export const UserViewPage = async (userId) => {
 					</tbody>
 				</table> <!-- view Form  -->
 				<form name="f" method="post">
-					<input type="hidden" name="userId" value="guard">
+					<input type="hidden" name="userId" value="${}">
 					<table border="0" cellpadding="0" cellspacing="1" width="590"
 						bgcolor="BBBBBB">
 						<tbody>
