@@ -10,7 +10,7 @@ export const userDeleteAction=async(userId)=>{
 export const userView=async(userId)=>{
 	const response= await fetch(`${BACKEND_SERVER}/user/${userId}`);
 	const responseJsonObject= await response.json();
-    console.log(">>>>>>>>>>>>");
+    console.log("userView >>>>>>>>>>>> "+responseJsonObject);
 	return responseJsonObject;
 }
 export const userWriteAction = async (sendJsonObject)=>{
