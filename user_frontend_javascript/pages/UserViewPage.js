@@ -7,6 +7,13 @@ export const UserViewPage = async (userId) => {
 	const userDeleteAction=async()=>{
 		const responseJsonObject= await userApi.userDeleteAction(userId);
 		console.log(responseJsonObject);
+		
+		if(responseJsonObject.status==ResponseStatusCode.UNAUTHORIZED_USER){
+			alert(responseJsonObject.message);
+			window.location.hash='#user_main';
+			return;
+		}
+
 		location.hash='#user_main';
 		//location.href='index.html';
 	}

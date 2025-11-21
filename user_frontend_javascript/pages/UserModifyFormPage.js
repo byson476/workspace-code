@@ -38,7 +38,13 @@ export const UserModifyFormPage = async (userId) => {
 
 	}
 	/***********************************************/
-	
+	const responseJsonObject =await userApi.userView(userId);
+		if(responseJsonObject.status==ResponseStatusCode.UNAUTHORIZED_USER){
+			alert(responseJsonObject.message);
+			window.location.hash='#user_main';
+			return;
+		}
+		const user = responseJsonObject.data;
 
 
 	const template = `<table border="0" cellpadding="0" cellspacing="0">

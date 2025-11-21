@@ -4,6 +4,7 @@ export const userDeleteAction=async(userId)=>{
     {
         method:"DELETE"
     });
+    
     const responseJsonObject= await response.json();
 	return responseJsonObject;
 }
