@@ -1,11 +1,17 @@
 import * as userApi from '../api/userApi.js';
+import * as ResponseStatusCode from '../pages/ResponseStatusCode.js';
+import * as ResponseMessage from '../pages/ResponseMessage.js';
 
 export const UserViewPage = async (userId) => {
 	/****************회원탈퇴함수*************/
 
 	/****************************************/
-
-
+	const responseJsonObject =await userApi.userView(userId);
+	if(responseJsonObject.status==ResponseStatusCode.UNAUTHORIZED_USER){
+		alert(responseJsonObject.message);
+		window.location.hash='#user_main';
+		return;
+	}
 	const template = `<table border="0" cellpadding="0" cellspacing="0">
 	<tbody>
 		<tr>
