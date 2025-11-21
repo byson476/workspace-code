@@ -1,21 +1,20 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8" />
-<title>Insert title here</title>
-<!-- 
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <!-- 
 	#1. << js파일 다운로드후(local)사용 >>
  -->
-<!--  
+    <!--  
 <script type="text/javascript" src="jquery-3.6.0.js"></script>
  -->
-<!-- 
+    <!-- 
 	#2. << CDN 호스트사용 >>
  -->
-<script
-	src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-<script type="text/javascript">
-	/*
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript">
+      /*
 	 jQuery()[$()] 
 	 jQuery의 가장기본적인동작은 도큐먼트의 일부를 선택하는것이다.
 	 jQuery() 팩토리함수를 사용해서 선택을 수행한다.
@@ -33,13 +32,18 @@
 	 jQueryWrapper 객체는 여러개의 DOM요소를 캡슐화 할수있으며 
 	 이것을 다양한방식으로다룰수 있게해준다.
 	 */
-	
-
-	
-</script>
-</head>
-<body>
-	<pre> 
+      $(function () {
+        /*
+		DOM tree loading후 실행
+		*/
+        $("h1").css("color", "blue").text('진짜로 JQuery를 사용합니다.');
+		$('h2').css('color','gold')
+      });
+    </script>
+  </head>
+  <body>
+    <pre>
+ 
 	1.HTML 자체에 스크립트코드를 기술하면 새로운행위를 추가하려면 
       모든HTML 페이지에 걸쳐 코드와 HTML 둘다 변경해야하며 
       이작업은 더많은 오류를 가져올가능성이
@@ -51,30 +55,32 @@
     			$('h3').css('border','3px dashed orange');	
     		}
     	);
-	</pre>
+	</pre
+    >
 
-	<h1>Hello jQuery!!</h1>
-	<h2>Nice to meet you!!!</h2>
-	<h3>See you!!!1</h3>
-	<h3>See you!!!2</h3>
-	<h3>See you!!!3</h3>
-	<h3>See you!!!4</h3>
-	<h3>See you!!!5</h3>
-	<h4>Bye Bye!!! h4</h4>
-	<h4>Bye Bye!!! h4</h4>
-	<h4>Bye Bye!!! h4</h4>
-	<h4>Bye Bye!!! h4</h4>
-	<h4>Bye Bye!!! h4</h4>
-	<h5>Bye Bye!!! h5</h5>
-	<h5>Bye Bye!!! h5</h5>
-	<h5>Bye Bye!!! h5</h5>
-	<h5>Bye Bye!!! h5</h5>
-	<h5>Bye Bye!!! h5</h5>
-	<h5>Bye Bye!!! h5</h5>
-	<h5>Bye Bye!!! h5</h5>
-	<h6>Bye Bye!!! h6</h6>
-	<h6>Bye Bye!!! h6</h6>
-	<h6>Bye Bye!!! h6</h6>
-	<h6>Bye Bye!!! h6</h6>
-</body>
+    <h1>Hello jQuery!!</h1>
+    <h2>Nice to meet you!!!</h2>
+    <h3>See you!!!1</h3>
+    <h3>See you!!!2</h3>
+    <h3>See you!!!3</h3>
+    <h3>See you!!!4</h3>
+    <h3>See you!!!5</h3>
+    <h4>Bye Bye!!! h4</h4>
+    <h4>Bye Bye!!! h4</h4>
+    <h4>Bye Bye!!! h4</h4>
+    <h4>Bye Bye!!! h4</h4>
+    <h4>Bye Bye!!! h4</h4>
+    <h5>Bye Bye!!! h5</h5>
+    <h5>Bye Bye!!! h5</h5>
+    <h5>Bye Bye!!! h5</h5>
+    <h5>Bye Bye!!! h5</h5>
+    <h5>Bye Bye!!! h5</h5>
+    <h5>Bye Bye!!! h5</h5>
+    <h5>Bye Bye!!! h5</h5>
+    <h6>Bye Bye!!! h6</h6>
+    <h6>Bye Bye!!! h6</h6>
+    <h6>Bye Bye!!! h6</h6>
+    <h6>Bye Bye!!! h6</h6>
+
+  </body>
 </html>
