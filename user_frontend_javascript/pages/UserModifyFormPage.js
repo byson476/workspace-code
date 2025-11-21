@@ -3,11 +3,7 @@ import * as ResponseStatusCode from './ResponseStatusCode.js';
 export const UserModifyFormPage = async (userId) => {
 	/***********사용자정보 수정함수********************/
 	const userModifyAction = async () => {
-		if (document.f.userId.value == "") {
-			alert("사용자 아이디를 입력하십시요.");
-			document.f.userId.focus();
-			return;
-		}
+		
 		if (document.f.password.value == "") {
 			alert("비밀번호를 입력하십시요.");
 			document.f.password.focus();
@@ -34,6 +30,25 @@ export const UserModifyFormPage = async (userId) => {
 			f.password.select();
 			return;
 		}
+		const sendJsonObject={
+			userId:document.f.userId.value,
+			password:document.f.password.value,
+			name:document.f.name.value,
+			email:document.f.email.value
+		}
+		const responseJsonObject= await userApi.userModifyAction(sendJsonObject);
+
+		switch(responseJsonObject.status){
+			case ResponseStatusCode.UPDATE_USER:
+				window.location.hash=`#user_view/${userId}`
+				break;
+			case ResponseStatusCode.UNAUTHORIZED_USER:
+				alert(responseJsonObject.message);
+				window.location.hash='#user_main';
+				break;	
+		}
+
+
 
 
 	}
