@@ -4,7 +4,9 @@ import * as ResponseMessage from '../pages/ResponseMessage.js';
 
 export const UserViewPage = async (userId) => {
 	/****************회원탈퇴함수*************/
-
+	const userDeleteAction=async()=>{
+		await userApi.userDeleteAction(userId);
+	}
 	/****************************************/
 	const responseJsonObject =await userApi.userView(userId);
 	if(responseJsonObject.status==ResponseStatusCode.UNAUTHORIZED_USER){
@@ -12,7 +14,7 @@ export const UserViewPage = async (userId) => {
 		window.location.hash='#user_main';
 		return;
 	}
-	const user=responseJsonObject.data;
+	const user = responseJsonObject.data;
 	const template = `<table border="0" cellpadding="0" cellspacing="0">
 	<tbody>
 		<tr>
@@ -28,7 +30,7 @@ export const UserViewPage = async (userId) => {
 					</tbody>
 				</table> <!-- view Form  -->
 				<form name="f" method="post">
-					<input type="hidden" name="userId" value="${}">
+					<input type="hidden" name="userId" value="${user.userId}">
 					<table border="0" cellpadding="0" cellspacing="1" width="590"
 						bgcolor="BBBBBB">
 						<tbody>
@@ -36,18 +38,18 @@ export const UserViewPage = async (userId) => {
 								<td width="100" align="center" bgcolor="E6ECDE" height="22">사용자
 									아이디</td>
 								<td width="490" bgcolor="ffffff" style="padding-left: 10">
-									guard1</td>
+									${user.userId}</td>
 							</tr>
 							<tr>
 								<td width="100" align="center" bgcolor="E6ECDE" height="22">이름</td>
 								<td width="490" bgcolor="ffffff" style="padding-left: 10">
-									김경호1</td>
+									${user.name}</td>
 							</tr>
 							<tr>
 								<td width="100" align="center" bgcolor="E6ECDE" height="22">이메일
 									주소</td>
 								<td width="490" bgcolor="ffffff" style="padding-left: 10">
-									guard1@korea.com</td>
+									${user.email}</td>
 							</tr>
 						</tbody>
 					</table>
@@ -55,9 +57,9 @@ export const UserViewPage = async (userId) => {
 				<table border="0" cellpadding="0" cellspacing="1">
 					<tbody>
 						<tr>
-							<td align="center"><input id="btn_user_modify_form" type="button" value="수정폼" > &nbsp; 
-							<input type="button" id="btn_user_modify_form" 
-								value="탈퇴" id="btn_user_delete_action" > &nbsp;</td>
+							<td align="center">
+							<input type="button" value="수정폼" data-navigate="#user_modify_form/${user.userId}" >&nbsp; 
+							<input type="button" value="탈퇴" id="btn_user_delete_action" > &nbsp;</td>
 						</tr>
 					</tbody>
 				</table>
@@ -66,5 +68,6 @@ export const UserViewPage = async (userId) => {
 	</tbody>
 </table>`;
 	document.querySelector('#content').innerHTML = template;
+	document.querySelector('#btn_user_delete_action').onclick=userDeleteAction;
 
 }
