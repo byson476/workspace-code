@@ -37,59 +37,6 @@ td {
 		      	- .val() 은 DOM트리생성이후에 동적으로변하는 
 		           사용자입력데이타를 읽을수있다
 		     */
-			console.log('----------dom tree loading 후에 form element value get -------');
-			console.log("1.$('#id').attr('value')		  [x]:",$('#id').attr('value'));
-			console.log("1.$('#id').val()        		  [o]:",$('#id').val());
-			console.log("2.$('#name').val()      		  [o]:",$('#name').val());
-			console.log("3.$('#alias').val()     		  [o]:",$('#alias').val());
-			console.log("4.$('#job option:selected').val()[o]:",$('#job option:selected').val());
-			
-			console.log('----------dom tree loading 후에 form element value set -------');
-			$('#p_image').attr('src','icon1.png');
-			$('#p_image').attr('src','icon2.png');
-			$('#p_image').attr('width','50px');
-			$('#p_image').attr('height','50px');
-			document.querySelector('#p_image').setAttribute('src','icon1.png');
-			document.querySelector('#p_image').setAttribute('src','icon2.png');
-			document.querySelector('#p_image').setAttribute('width','50px');
-			document.querySelector('#p_image').setAttribute('height','50px');
-			
-			$('#f').submit(function(e){
-			   	console.log('----------submit 시에 form element value get -------');
-			   	console.log("1.$('#id').attr('value')		  [x]:",$('#id').attr('value'));
-				console.log("1.$('#id').val()        		  [o]:",$('#id').val());
-				console.log("2.$('#name').val()      		  [o]:",$('#name').val());
-				console.log("3.$('#alias').val()     		  [o]:",$('#alias').val());
-				console.log("4.$('#job option:selected').val() [o]:",$('#job option:selected').val());
-
-			   	console.log('----------submit 시에 form element value get -------');
-			   	console.log("1.document.querySelector('#id').value:",document.querySelector('#id').value);
-			   	console.log("2.document.querySelector('#name').value:",document.querySelector('#name').value);
-			   	console.log("3.document.querySelector('#alias').value:",document.querySelector('#alias').value);
-			  	console.log("4.document.querySelector('#job').selectedIndex:",
-							document.querySelector('#job').selectedIndex);
-				let selectedIndex=document.querySelector('#job').selectedIndex;
-			  	console.log("4.document.querySelector('#job').options[selectedIndex].value",
-							document.querySelector('#job').options[selectedIndex].value);
-
-				
-				/*
-				폼을이용한 서버로의 jquery ajax요청
-				1.parameter생성
-				2.유효성체크
-				3.jqury ajax요청
-				4.submit default중지
-				*/
-				
-				console.log(">>>>>>요청파라메타생성:");
-				console.log(">>>>>>요청JSON Data생성:");
-				console.log(">>>>>>ajax요청");
-			    console.log(">>>>>>페이지요청중지");
-			    e.preventDefault();
-			});
-			
-		
-	
 		
 	});
 </script>

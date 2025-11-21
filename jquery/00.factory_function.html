@@ -14,68 +14,14 @@
 		4 . $('<div></div>')							:태그문자열
 		    div element jQuery wrapper객체생성
 	*/
-	$(function(){
-		console.log('------DOM tree로딩직후 호출되는코드[window.onlaod]------');
-		console.log("1."+window.jQuery);
-		console.log("2."+window.$);
-		console.log("3."+$);
-		let jqueryWrapperObject1=$('h1');
-		let jqueryWrapperObject2=$('h2');
-		console.log("4. factory function return:"+jqueryWrapperObject1);
-		console.log("4. factory function return:"+jqueryWrapperObject2);
-		jqueryWrapperObject1.css('color','blue');
-		jqueryWrapperObject1.text('오늘은 JQuery를 공부합니다..');
-		
-		jqueryWrapperObject2.css('background','pink');
-		jqueryWrapperObject2.css('border','1px solid red');
-		jqueryWrapperObject2.text('factory function은 중요합니다.');
-
-		$('h3').css('background','skyblue')
-				.css('color','white')
-				.text('jquery chaining coding...');
-
-		console.log("$('h1').text() -->"+$('h1').text());	
-		console.log("$('h2').text() -->"+$('h2').text());	
-		console.log("$('h3').text() -->"+$('h3').text());
-		/**********jQuery global function*************/
-		let nameArray=['kim','dim','sim','oim','fim'];
-		$.each(nameArray,function(i,name){
-			console.log(i+'-->'+name);
-		});
-	});
-
+	
 
 	
 	window.onload=function(){
-		/*
-		console.log('------DOM tree로딩직후 호출되는코드[window.onlaod]------');
-		console.log("1."+window.jQuery);
-		console.log("2."+window.$);
-		console.log("3."+$);
-		let jqueryWrapperObject1=$('h1');
-		let jqueryWrapperObject2=$('h2');
-		console.log("4. factory function return:"+jqueryWrapperObject1);
-		console.log("4. factory function return:"+jqueryWrapperObject2);
-		jqueryWrapperObject1.css('color','blue');
-		jqueryWrapperObject1.text('오늘은 JQuery를 공부합니다..');
 		
-		jqueryWrapperObject2.css('background','pink');
-		jqueryWrapperObject2.css('border','1px solid red');
-		jqueryWrapperObject2.text('factory function은 중요합니다.');
-
-		$('h3').css('background','skyblue')
-				.css('color','white')
-				.text('jquery chaining coding...');
-
-		console.log("$('h1').text() -->"+$('h1').text());	
-		console.log("$('h2').text() -->"+$('h2').text());	
-		console.log("$('h3').text() -->"+$('h3').text());
-		/**********jQuery global function*************
-		let nameArray=['kim','dim','sim','oim','fim'];
-		$.each(nameArray,function(i,name){
-			console.log(i+'-->'+name);
-		});
-		*/
+		console.log('------DOM tree로딩직후 호출되는코드[window.onlaod]------');
+		
+		
 	};
 	
 	
