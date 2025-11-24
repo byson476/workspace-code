@@ -26,14 +26,13 @@
         });
 
         $.each(
-          $.grep(memberArray, (member, i) => {
-            return member.address.startsWith("경기도");
-          }),
-          (index, fmember) => {
-            $(".selected2").append(`${fmember.id},${fmember.name},${fmember.address}<br>`);
-          }
-        );
-      });
+          $.grep(
+            memberArray,
+            (member, i) => member.address.startsWith("경기도")),
+            (index, fmember) =>
+              $(".selected2")
+			  	.append(`${fmember.id},${fmember.name},${fmember.address}<br>`));
+});
     </script>
   </head>
 
