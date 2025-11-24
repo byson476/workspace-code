@@ -6,8 +6,17 @@
 <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 <script type="text/javascript">
 	$(function(){
-		
-		
+		$('#title').text($('h2').text());
+		$('.contents1').html("<u>jQuery는 오픈소스입니다</u>");
+		$('.contents2').text("<u>jQuery는 오픈소스입니다</u>");
+		$('h2').text(function(i,originalText){
+			if(i%2==0){
+				return `짝수일때 인자로 반환한값 ${i}`;
+			}else{
+				return `홀수일때 인자로 반환한값 ${i}`;
+			}
+			
+		});
 	});
 </script>
 </head>
