@@ -30,11 +30,19 @@ td {
 			2.jquery ajax요청
 			3.submit default중지
 			*/
-			/*
+			
 			$('#f').on('submit',function(e){
-				
+				alert('submit');
+				let parameter1=$('#f').serialize();
+				let parameter2=$(e.target).serialize();
+				let parameter3=$(this).serialize();
+
+				console.log("parameter1:"+parameter1);
+				console.log("parameter2:"+parameter2);
+				console.log("parameter3:"+parameter3);
+				e.preventDefault();
 			});
-			*/
+			
 			
 			
 			
