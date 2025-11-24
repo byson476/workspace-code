@@ -20,6 +20,7 @@
 			width: 40px;
 			height: 40px;
 		}
+		
 
 		/*
 가상(pseudo) 클래스(의사 클래스)
@@ -43,58 +44,35 @@
 		※ LVHA-순서(:link — :visited — :hover — :active)
 
 */
-		a {
-			text-decoration: none;
-			cursor: pointer;
-		}
-
-		/* 링크 뒤에 화살표 추가 */
-		a::after {
+		a::after{
 			content: "→";
 		}
+		a{
+			text-decoration:none;
+			cursor: progress;
+		}
 
-		a:link {
+		a:link{
 			color: brown;
 		}
-
-		a:visited {
+		a:visited{
 			color: green;
 		}
-
-		a:hover {
-			color: crimson;
-			background: yellow;
-			cursor: crosshair;
+		a:hover{
+			color:crimson;
+			background-color: yellow;
+			cursor:crosshair;
 		}
-
-		a:active {
-			background: white;
-			color: aqua;
+		a:active{
+			background-color:white;
+			color:aqua;
 			font-size: 30pt;
 		}
 
-		h2::first-letter {
+		h2::first-letter{
 			font-size: 50pt;
-			color: red;
+			color:red
 		}
-		/*
-		tr:first-child {
-			background: green;
-		}
-
-		td:first-child {
-			border: 3px solid red;
-		}
-
-		tr:last-child {
-			color: white;
-			background: black;
-		}
-
-		td:last-child {
-			color: blueviolet;
-		}
-		*/
 	</style>
 
 	<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
