@@ -18,7 +18,9 @@
 		$.each(memberNameArray,function(index,name){
 			$('#memberNameList').append(`<li>${name}</li>`)
 		});
-
+		$.each(memberArray,function(index,member){
+			$('#memberList').append(`<li>[${member.id}] ${member.name},${member.address}</li>`);
+		});
 	});
 </script>
 </head>
