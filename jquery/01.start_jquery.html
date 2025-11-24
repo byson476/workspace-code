@@ -33,12 +33,23 @@
 	 이것을 다양한방식으로다룰수 있게해준다.
 	 */
       $(function () {
-        /*
-		DOM tree loading후 실행
-		*/
-        $("h1").css("color", "blue").text('진짜로 JQuery를 사용합니다.');
-		$('h2').css('color','gold')
+       /*
+		  DOM tree loading후 실행
+		  */
+      $("h1").css("color", "blue").text('진짜로 JQuery를 사용합니다.');
+      /*  
+      Array.from(document.querySelectorAll('h3')).forEach(function(e,i){
+        console.log(e);
       });
+      */
+
+		  $('h2').css('color','gold');
+      $('h3').css('background','pink').text('factory function은 jQueryObject를 반환합니다.');
+      $('h4').css('color','tomato').css('background','aliceblue');
+      $('h5').css('border','1px dotted red');
+      $('h6').text('이제시작해봅시다.').css('color','green'); 
+    
+    });
     </script>
   </head>
   <body>
