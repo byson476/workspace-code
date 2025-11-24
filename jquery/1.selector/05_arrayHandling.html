@@ -14,7 +14,10 @@
 				{'id':'guard4','name':'kim4','address':'경기파'},
 				{'id':'guard5','name':'kim5','address':'경기솔'}
 		];
-		
+		$('h2').append(`${memberNameArray.length }명 <hr>`);
+		$.each(memberNameArray,function(index,name){
+			$('#memberNameList').append(`<li>${name}</li>`)
+		});
 
 	});
 </script>
