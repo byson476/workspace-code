@@ -62,7 +62,16 @@ td {
 				console.log("2.$('#name').val()      		  [o]:",$('#name').val());
 				console.log("3.$('#alias').val()     		  [o]:",$('#alias').val());
 				console.log("4.$('#job option:selected').val()[o]:",$('#job option:selected').val());
-			
+				
+				console.log('----------submit 시에 form element value get -------');
+			   	console.log("1.document.querySelector('#id').value:",document.querySelector('#id').value);
+			   	console.log("2.document.querySelector('#name').value:",document.querySelector('#name').value);
+			   	console.log("3.document.querySelector('#alias').value:",document.querySelector('#alias').value);
+			  	console.log("4.document.querySelector('#job').selectedIndex:",
+							document.querySelector('#job').selectedIndex);
+				let selectedIndex=document.querySelector('#job').selectedIndex;
+			  	console.log("4.document.querySelector('#job').options[selectedIndex].value",
+							document.querySelector('#job').options[selectedIndex].value);
 				/*
 				폼을이용한 서버로의 jquery ajax요청
 				1.parameter생성
