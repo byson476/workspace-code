@@ -25,9 +25,8 @@
 	a[href='http://www.itwill.com']{
 		background-color: yellow;
 	}
-	/*
-	표준이아님
-	a[href !='http://www.itwill.com']{
+	표준아님
+	a:[href !='http://www.itwill.com']{
 		background-color: blue;
 	} 
 	*/
@@ -48,7 +47,7 @@
 		/*
 		 a tag href 속성의값이 http://www.itwill.com 와 일치하지않는 엘레멘트 
 		*/
-		$("a[href!='http://www.itwill.com']").css('background-color','gold')
+		$("a[href!='http://www.itwill.com']").css('background-color','pink')
 	});
 </script>
 </head>
