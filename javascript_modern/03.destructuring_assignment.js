@@ -15,14 +15,23 @@ console.log('message1:'+message1);
 let {name,age,address } = user;
 let message2=`이름은 ${name} 이고 나이는 ${age} 이며 주소는 ${address} 입니다.`;
 console.log('message2:'+message2);
-/***객체 분할 대입시 변수명변경*****/
 
+function userPrint({name,age,address}){
+  let message3=`이름은 ${name} 이고 나이는 ${age} 이며 주소는 ${address} 입니다.`;
+  console.log('message3:'+message3);
+}
+userPrint(user);
+/***객체 분할 대입시 변수명변경*****/
+let {name:irum,age:nai,address:juso } = user;
+let message4=`이름은 ${irum} 이고 나이는 ${nai} 이며 주소는 ${juso} 입니다.`;
+console.log('message4:'+message4);
 /*
 배열분할대입
 */
 console.log(`/*************배열분할대입****************/`);
 const userArray = ["김경호", 27, "제주도"];
-
+let message5=`이름은 ${userArray[0]} 이고 나이는 ${userArray[1]} 이며 주소는 ${userArray[2]} 입니다.`;
+console.log('message5:'+message5);
 
 
 
