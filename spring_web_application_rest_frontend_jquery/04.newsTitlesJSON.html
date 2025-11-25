@@ -44,7 +44,19 @@
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script type="text/javascript">
 	$(function(){
-	
+		setInterval(()=>{
+			$.ajax({
+				url:'http://192.168.25.31:8080/04.newsTitlesJSON',
+				method:'GET',
+				dataType:'json',
+				success:(responseJsonObject)=>{
+					$("#newsDiv").html('');
+					$.each(responseJsonObject.data,(i,newsJsonObject)=>{
+						$('#newsDiv').append(`<li>${newsJsonObject.title}</li>`);
+					});
+				}	
+			});
+		},5000);
 	});
 
 /*
