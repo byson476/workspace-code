@@ -23,6 +23,17 @@ console.log("person2 >>",person2);
 /*
 2.함수도 단축가능
 */
+const person3={
+    name:'kim',
+    age:34,
+    greet:function(){
+        console.log(">> person3.greet()");
+    },
+    sayHi:function(){
+        console.log(">> person3.sayHi()");
+    }
+}
+
 
 /*
 3.객체리터럴안에서 계산된프로퍼티(Computed Property Name)
