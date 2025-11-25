@@ -32,3 +32,17 @@ let user1={
     name:'김가드1',
     email:'guard1@gmail.com'
 }
+console.log("객체복사(spread) user1 :",user1);
+
+let user2={
+    ...user1,
+    age:12
+}
+console.log("객체복사(spread) user2 :",user2);
+let user3={
+    ...user2,
+    name:'제임스',
+    age:34,
+    address:'seoul'
+}
+console.log("객체복사(spread) user3 :",user3);
