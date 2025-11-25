@@ -34,9 +34,15 @@
 				$('#suggest').css('display','none');
 			}
 	};	
-	
+
 	$(function(){
-		$(document.search.keyword).keyup(function(e){
+		$(document.search.keyword).on('focusout',function(){
+			setTimeout(function(){
+				showSuggestDiv(false);
+			},80);
+		});
+
+		$(document.search.keyword).on('keyup focusin',function(e){
 			let keyword = $(e.target).val();
 			if(keyword==null|| keyword.trim()===''){
 				showSuggestDiv(false);
