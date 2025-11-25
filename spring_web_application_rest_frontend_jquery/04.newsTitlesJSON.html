@@ -50,10 +50,14 @@
 				method:'GET',
 				dataType:'json',
 				success:(responseJsonObject)=>{
-					$("#newsDiv").html('');
-					$.each(responseJsonObject.data,(i,newsJsonObject)=>{
-						$('#newsDiv').append(`<li>${newsJsonObject.title}</li>`);
-					});
+					    $('#newsDiv ul').html('');
+						$.each(responseJsonObject.data,(i,newsJsonObject)=>{
+							$('#newsDiv ul').append(`<li>${newsJsonObject.title}
+														[${newsJsonObject.company}-
+														${newsJsonObject.date}]
+													 </li>`);
+						});
+					
 				}	
 			});
 		},5000);
