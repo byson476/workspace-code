@@ -1,2 +1,2 @@
 
-	http://localhost:8080/swagger-ui/index.html
+	http://192.168.25.31:8080/swagger-ui/index.html
