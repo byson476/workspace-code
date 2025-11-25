@@ -12,7 +12,7 @@ let message1=`이름은 ${user.name} 이고 나이는 ${user.age} 이며 주소�
 console.log('message1:'+message1);
 
 /***객체 분할 대입*****/
-let {name,age,address } =user;
+let {name,age,address } = user;
 let message2=`이름은 ${name} 이고 나이는 ${age} 이며 주소는 ${address}`;
 console.log('message2:'+message2);
 /***객체 분할 대입시 변수명변경*****/
