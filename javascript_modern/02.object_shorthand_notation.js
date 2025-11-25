@@ -48,8 +48,14 @@ const person32={
 }
 person32.greet();
 person32.sayHi();
-
-
 /*
 3.객체리터럴안에서 계산된프로퍼티(Computed Property Name)
 */
+
+const key ="score";
+const value=100;
+
+const result1={
+    [key]:value
+}
+console.log(">>>",result1);
