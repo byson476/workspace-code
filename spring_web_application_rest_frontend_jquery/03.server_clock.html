@@ -7,7 +7,16 @@
 <script type="text/javascript">
 	
     $(function(){
-        
+        setInterval(()=>{
+            $.ajax({
+                url:`http://192.168.25.31:8080/03.server_clock`,
+                dataType:'text',
+                success:(responseText)=>{
+                    $('serverTimeSpan').html(responseText);
+                }
+
+            });
+        },5000);
     });
   
 </script>
