@@ -153,6 +153,7 @@ public class JavaScriptAjaxRestController {
     */
 	@GetMapping(value = "/suggest",produces = "application/json;charset=UTF-8")
 	public Map<String,Object> suggest(@RequestParam(value = "keyword",defaultValue = "") String keyword ) {
+		System.out.println(">>>"+keyword+"<<<");
 		int status=0;
 		String msg="";
 		List data=new ArrayList();

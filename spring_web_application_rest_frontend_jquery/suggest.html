@@ -23,7 +23,42 @@
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script type="text/javascript">
 	$(function(){
-		
+		const showSuggestDiv=(show)=>{
+			if(show){
+				$('#suggest').css('display','block');
+			}else{
+				$('#suggest').css('display','none');
+			}
+		}
+
+		$(document.search.keyword).keyup(function(e){
+			let keyword = $(e.target).val();
+			if(keyword==null|| keyword.trim()===''){
+				showSuggestDiv(false);
+
+				return;
+			}
+			keyword = encodeURI(keyword);
+			$.ajax({
+				url:`http://192.168.25.31:8080/suggest?keyword=${keyword}`,
+				success:function(responseJsonObject){
+					console.log(responseJsonObject);
+					$('#suggestList').html('');
+					if(responseJsonObject.status===0)return;
+					$.each(responseJsonObject.data,(i,keyword)=>{
+						$('#suggestList').append(`
+							<a href="">${keyword}</a>
+						`);
+
+					});
+					showSuggestDiv(true);
+
+				}
+			});
+
+		});
+
+
 	});
 </script>
 </head>
@@ -32,7 +67,7 @@
 <hr/>
 <form action="server_search.jsp" name="search">
 	<img src="http://sstatic.naver.net/search/2015/h_logo.png" height="12px" align="bottom">
-	<input 	type="text" name="keyword" onkeyup="sendKeyword();"> &nbsp;
+	<input 	type="text" name="keyword" > &nbsp;
 	<input type="submit" value="검색">
 	<div id="suggest" class="suggest">
 		<div id="suggestList" style="font-size: smaller;">
