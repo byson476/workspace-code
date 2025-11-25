@@ -22,20 +22,24 @@
 </style>
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script type="text/javascript">
-	$(function(){
-		const showSuggestDiv=(show)=>{
+	const select=(keyword)=>{
+			$(document.search.keyword).val(keyword);
+			showSuggestDiv(false);
+			//document.search.submit();
+	};
+	const showSuggestDiv=(show)=>{
 			if(show){
 				$('#suggest').css('display','block');
 			}else{
 				$('#suggest').css('display','none');
 			}
-		}
-
+	};	
+	
+	$(function(){
 		$(document.search.keyword).keyup(function(e){
 			let keyword = $(e.target).val();
 			if(keyword==null|| keyword.trim()===''){
 				showSuggestDiv(false);
-
 				return;
 			}
 			keyword = encodeURI(keyword);
@@ -47,7 +51,7 @@
 					if(responseJsonObject.status===0)return;
 					$.each(responseJsonObject.data,(i,keyword)=>{
 						$('#suggestList').append(`
-							<a href="">${keyword}</a>
+							<a href="javascript:select('${keyword}');">${keyword}</a>
 						`);
 
 					});
