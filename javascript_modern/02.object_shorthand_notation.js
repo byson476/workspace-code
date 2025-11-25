@@ -23,16 +23,31 @@ console.log("person2 >>",person2);
 /*
 2.함수도 단축가능
 */
-const person3={
+const person31={
     name:'kim',
     age:34,
     greet:function(){
-        console.log(">> person3.greet()");
+        console.log(">> person31.greet()");
     },
     sayHi:function(){
-        console.log(">> person3.sayHi()");
+        console.log(">> person31.sayHi()");
     }
 }
+person31.greet();
+person31.sayHi();
+
+const person32={
+    name:'kim',
+    age:34,
+    greet(){
+        console.log(">> person32.greet()");
+    },
+    sayHi(){
+        console.log(">> person32.sayHi()");
+    }
+}
+person32.greet();
+person32.sayHi();
 
 
 /*
