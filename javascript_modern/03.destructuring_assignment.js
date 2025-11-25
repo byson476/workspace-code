@@ -32,6 +32,12 @@ console.log(`/*************배열분할대입****************/`);
 const userArray = ["김경호", 27, "제주도"];
 let message5=`이름은 ${userArray[0]} 이고 나이는 ${userArray[1]} 이며 주소는 ${userArray[2]} 입니다.`;
 console.log('message5:'+message5);
+let [a1,a2,a3]=userArray;
+console.log(">>> 01.",a1,a2,a3);
+let [b1,b2]=userArray;
+console.log(">>> 02.",b1,b2);
+let [c1,...c2]=userArray;
+console.log(">>> 03.",c1,c2);
 
 
 
