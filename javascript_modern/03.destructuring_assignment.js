@@ -8,6 +8,8 @@ const user = {
   age: 38,
   address: "seoul",
 };
+let message1=`이름은 ${user.name} 이고 나이는 ${user.age} 이며 주소는 ${user.address}`;
+console.log('message1:'+message1);
 
 /***객체 분할 대입*****/
 
