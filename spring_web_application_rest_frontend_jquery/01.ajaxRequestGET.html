@@ -6,7 +6,28 @@
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script type="text/javascript">
 	$(function(){
-      
+      $('#id').keyup(function(e){
+         let idStr = $(e.target).val();
+         if(idStr.trim()==='')return;
+         /*
+         jquey ajax 요청
+         */
+         $.ajax({
+            async:false,
+            url:`http://192.168.25.31:8080/01.ajaxRequestGET/${idStr}`,
+            method:'GET',
+            contentType:'application/x-www-form-urlencoded;charset=UTF-8',
+            dataType:'json',
+            beforeSend:function(){ },
+            success:function(responseJsonObject){
+               console.log(responseJsonObject);
+
+            },
+            error:function(){
+
+            }
+         });
+      });
    });
 	    
 		
