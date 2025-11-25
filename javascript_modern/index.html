@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="01.arrow_function.js">
+    </script>
+    <script type="module" src="02.object_shorthand_notation.js">
+    </script>
+    <script type="module" src="03.destructuring_assignment.js">
+    </script>
+    <script type="module" src="04.spread_operator.js">
+    </script>
+    <script type="module" src="05.ReactUseState.js">
+    </script>
+
+</head>
+
+<body>
+    <h3>01.arrow function</h3>
+    <hr>
+    <pre>
+    <code >
+        /*
+        화살표함수
+        */
+        function func1(value) {
+            return ">>>" + value;
+        }
+        console.log(func1('func1입니다'));
+
+        const func2 = (value) => {
+            return ">>>" + value;
+        }
+        console.log(func2('func2입니다'));
+        /*화살표함수 생략표기법*/
+        /*
+        - 인수가 1개 일때 소괄호생략가능
+        - 1행으로 반환할때 {},return생략
+        */
+        const func3 = value => ">>>" + value;
+        console.log(func3('func3입니다'));
+        /*
+        - 인수가 2개 이상일때 소괄호생략불가능
+        */
+        const func4 = (value1, value2) => value1 + value2;
+        console.log("func4(1, 2): ", func4(1, 2));
+
+        /*
+        return문 생략
+        1행으로 반환할때 {},return생략
+        */
+        const func51 = (no1, no2) =>
+            no1 * no2;
+        console.log("func51(1, 2): ", func51(1, 2));
+
+        const func52 = (no1, no2) => {
+            return no1 * no2
+        };
+        console.log("func52(1, 2): ", func52(1, 2));
+
+        /****객체반환***/
+        const func61 = (v1, v2) => {
+            const obj = {
+                name: v1,
+                age: v2
+            }
+            return obj;
+        }
+        console.log("func61('제임스',33)", func61("제임스", 33));
+        const func62 = (v1, v2) => {
+            return {
+                name: v1,
+                age: v2
+            }
+        }
+        console.log("func62('제임스',33)", func62("제임스", 33));
+
+        //()를 이용해 한행으로 모으기
+
+        const func63 = (v1, v2) => ({
+            name: v1,
+            age: v2
+        });
+        console.log("func63('제임스',33)", func63("제임스", 33));
+
+    </code>
+</pre>
+    <h3>02.자바스트립트의 Object Shorthand Notation(객체단축표기법) </h3>
+    <hr>
+    <pre>
+    <code >
+        /*
+        자바스트립트의 Object Shorthand Notation(객체단축표기법)
+        */
+        console.log('02.*****Object Shorthand Notation******');
+
+        /*
+        1.기본문법
+        */
+        const name = 'kim';
+        const age = 25;
+        //일반객체표현
+        const person1 = {
+            name: name,
+            age: age
+        };
+        console.log("person1 >> ", person1);
+        //단축표기법
+        const person2 = {
+            name,
+            age
+        };
+        console.log("person2 >> ", person2);
+        /*
+        2.함수도 단축가능
+        */
+        const person3 = {
+            name: 'kim',
+            age: 34,
+            greet: function () {
+                console.log(">> person3.greet()")
+            },
+            sayHi() {
+                console.log(">> person3.sayHi()")
+            }
+
+        }
+        person3.greet();
+        person3.sayHi();
+        /*
+        3.객체리터럴안에서 계산된프로퍼티(Computed Property Name)
+        */
+        const key = "score";
+        const value = 100;
+
+        const result1 = {
+            [key]: value
+        }
+
+        console.log(">>>", result1);
+    </code>
+    </pre>
+    <h3>03.객체 분할 대입 또는 비구조화 할당 (Destructuring Assignment) </h3>
+    <hr>
+    <pre>
+    <code >
+        console.log('03.****Destructuring Assignment******');
+        /*
+        객체 분할 대입 또는 비구조화 할당 (Destructuring Assignment) 
+        */
+        console.log(`/*************객체분할대입****************/`);
+        const user = {
+        name: "김경호",
+        age: 38,
+        address: "seoul",
+        };
+
+        let message1 = `이름은${user.name} 이고 나이는 ${user.age} 이며 주소는 ${user.address}입니다.`;
+        console.log("message1:", message1);
+        /***객체 분할 대입*****/
+        const { name, age, address } = user;
+        let message2 = `이름은${name} 이고 나이는 ${age} 이며 주소는 ${address}입니다.`;
+        console.log("message2:", message2);
+
+        function userPrint({ name, age, address }) {
+        const message = `이름은${name} 이고 나이는 ${age} 이며 주소는 ${address}입니다.`;
+        console.log("message:", message);
+        }
+        userPrint(user);
+        /***객체 분할 대입시 변수명변경*****/
+        let { name: irum, age: nai, address: juso } = user;
+        let message3 = `이름은${irum} 이고 나이는 ${nai} 이며 주소는 ${juso}입니다.`;
+        console.log("message3:", message3);
+        /*
+        배열분할대입
+        */
+        console.log(`/*************배열분할대입****************/`);
+        const userArray = ["김경호", 27, "제주도"];
+
+        let message4 = `이름은 ${userArray[0]} 이고 나이는 ${userArray[1]} 이며 주소는 ${userArray[2]}입니다.`
+        console.log("message4:", message4);
+
+        let [a1, a2, a3] = userArray;
+        console.log(">>>01.", a1, a2, a3);
+
+        let [b1, b2] = userArray;
+        console.log(">>>02.", b1, b2);
+
+        let [c1, ...c2] = userArray;
+        console.log(">>>03.", c1, c2);
+    </code>
+    </pre>
+    <h3>04.Spread Expression </h3>
+    <hr>
+    <pre>
+        <code>
+            console.log('04.****Spread Syntex******');
+        /*
+        spread 연산자
+        - 형태 : ...
+        */
+
+        //배열병합
+        var fruitOne = ['apple', 'banana'];
+        var fruitTwo = ['grape', 'peach'];
+        var fruitsAll = fruitOne.concat(fruitTwo);
+        console.log(">>배열병합:", fruitsAll)
+
+        //배열복사
+        var fruitOne = ['cherry', 'tomato'];
+        console.log(">>배열복사 fruitOne :", fruitOne)
+        var fruitTwo = fruitOne.slice();
+        console.log(">>배열복사 fruitTwo:", fruitTwo)
+        fruitTwo.push('orange');
+        console.log(">>배열복사 fruitTwo:", fruitTwo)
+
+        var fruitOne = ['pine apple', 'melon'];
+        console.log(">>배열필터링 ", fruitOne);
+        var fruitTwo = fruitOne.map((element) => {
+            if (element.startsWith('pine')) {
+                return element.toUpperCase();
+            }
+            return element;
+        }
+        );
+        console.log(">>배열필터링 ", fruitTwo);
+
+
+        /******** ES6 spread 연산자[배열복사]************/
+        var fruitOne = ['water melon', 'kiwi'];
+        console.log("배열복사(spread) fruitOne :", fruitOne);
+        var fruitTwo = [...fruitOne, 'peach'];
+        console.log("배열복사(spread) fruitTwo :", fruitTwo);
+
+        /************ES6 spread 연산자[객체복사]**************/
+        let user1 = {
+            userId: 'guard1',
+            name: '김가드1',
+            email: 'guard1@gmail.com'
+        };
+        console.log("객체복사(spread) user1 :", user1)
+        let user2 = {
+            ...user1,
+            age: 12
+        }
+        console.log("객체복사(spread) user2 :", user2);
+        let user3 = {
+            ...user2,
+            name: '제임스',
+            age: 40,
+            address: 'seoul'
+        }
+        console.log("객체복사(spread) user3 :", user3);
+        </code>
+    </pre>
+</body>
+
+</html>
