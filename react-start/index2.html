@@ -10,19 +10,29 @@
 <script type="text/babel">
   let counter = 0;
   const root = document.querySelector("#root");
-   function H3(){
+  function countUp(){
+      counter++;
+      console.log(counter);
+      /***************************/
+      ReactDOM.render(<App/>, root);
+       /*************************/
+    } 
+   const H3=()=>{
       return(<h3 id="title">
-            Total clicks {counter}:
+            Total clicks : {counter}
             </h3>);
       ;
    }
-   function Button(){
-      return (<button>
+   const Button=()=>{
+      return (<button 
+                style={{backgroundColor:"tomato"}}
+                onClick={countUp}  
+              > 
                 Click me
              </button>) ; 
    }
 
-    function App(){
+    const App=()=>{
       return <div>
               <H3/>
               <Button/>
