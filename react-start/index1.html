@@ -1,14 +1,54 @@
 <!DOCTYPE html>
 <html>
-<body>
-  <div id="root"></div>
-</body>
-<script src="https://unpkg.com/react@17.0.2/umd/react.production.min.js"></script>
-<script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
+  <body>
+    <div id="root"></div>
+  </body>
+  <script src="https://unpkg.com/react@17.0.2/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
+  <script>
+    let counter = 0;
+    const root = document.querySelector("#root");
+    function countUp(){
+      counter++;
+      console.log(counter);
+      /*********************render**************************/
+       let h3 = React.createElement(
+        "h3",
+        { id: "title" },
+        `Total clicks:${counter}`
+      );
+      let button = React.createElement(
+        "button",
+        {
+          onClick:countUp,
+          style:{
+            backgroundColor:"tomato"
+          }
+        },
+        "Click me");
+       let app = React.createElement("div", null, [h3, button]);
+       ReactDOM.render(app, root); 
+      /****************************************************/
+    } 
 
-<script>
-  
 
-</script>
+    let h3 = React.createElement(
+      "h3",
+      { id: "title" },
+      `Total clicks:${counter}`
+    );
+    let button = React.createElement(
+      "button",
+       {
+        onClick:countUp,
+        style:{
+          backgroundColor:"tomato"
+        }
+       },
+       "Click me");
 
+    let app = React.createElement("div", null, [h3, button]);
+    ReactDOM.render(app, root);
+
+  </script>
 </html>
