@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root">
+      <h3>Total clicks: 0</h3>
+      <button id="btn" style="background-color: tomato">Click me</button>
+    </div>
+    <script>
+      let counter = 0;
+      const button = document.querySelector("#btn");
+      const h3 = document.querySelector("h3");
+      function countUp() {
+        counter = counter + 1;
+        h3.innerText = `Total clicks: ${counter}`;
+      }
+      button.addEventListener("click", countUp);
+    </script>
+  </body>
+</html>
