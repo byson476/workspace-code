@@ -8,7 +8,18 @@
 <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script type="text/babel">
-  
+  let counter = 0;
+  const root = document.querySelector("#root");
+  function countUp(){
+      counter++;
+      console.log(counter);
+      /*************all elements create --→ rendering*******/
+      ReactDOM.render(<App/>, root);
+      /****************************************************/
+    }
+    
+    
+    
 </script>
 
 </html>
