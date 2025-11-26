@@ -1,4 +1,4 @@
-React 앱 생성 순서
+React 앱 생성 순서(WebPack CRA)
 
 1. Node.js 설치 확인
    React 앱을 만들기 위해서는 Node.js가 설치되어 있어야 합니다.

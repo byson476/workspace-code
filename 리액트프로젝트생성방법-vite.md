@@ -1,9 +1,5 @@
-# Vite + React 프로젝트 생성 방법 (강의용)
+# Vite + React 프로젝트 생성 방법 
 
-> **목표**  
-> - Vite를 사용해서 React 개발 환경을 빠르게 구축할 수 있다.  
-> - `npm create vite@latest` 명령어의 흐름을 이해한다.  
-> - 개발 서버 실행부터 기본 폴더 구조까지 설명할 수 있다.
 
 ---
 
@@ -137,6 +133,7 @@ PS C:\2025-07-JAVA-DEVELOPER\workspace-code\react-start-vite>
 npm run dev
 ```
 
+
 성공하면 대략 이런 메시지가 뜹니다.
 
 ```bash
@@ -152,6 +149,25 @@ npm run dev
 > **Tip**: VS Code에서는 `Ctrl + 클릭`으로 주소를 바로 열 수 있습니다.
 
 ---
+
+### 7-4. 배포파일 생성 (`npm run build`)
+ 
+ 기본적으로 dist 디렉터리에 빌드 결과물이 저장되며, 배포 시 dist 디렉터리를 원하는 플랫폼에 맞춰 그대로 배포하면 됩니다.
+
+
+```bash
+npm run build
+```
+### 7-5. 로컬에서 앱 테스트하기(`npm run preview`)
+
+```bash
+npm run preview
+```
+vite preview 명령을 실행하게 되면 정적 웹 서버가 실행되며, 
+이 서버는 dist 내에 존재하는 파일을 http://localhost:4173 경로를 통해 배포합니다. 
+브라우저를 통해 사이트에 접속하여 실제 배포 시 어떻게 보여질 것인지 쉽게 파악할 수 있습니다.
+
+만약 특정 포트를 지정하고자 한다면 --port 옵션을 이용해주세요.
 
 ## 8. 프로젝트 구조 간단 설명
 
