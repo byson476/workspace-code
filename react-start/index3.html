@@ -17,9 +17,18 @@
       ReactDOM.render(<App/>, root);
       /****************************************************/
     }
-    
-    
-    
+
+    const App=()=>(
+        <div>
+           <h3>Total clicks: {counter}</h3>
+           <button 
+              style={{backgroundColor:"tomato"}}
+              onClick={countUp}
+           >Click me</button>
+        </div>  
+    );
+
+    ReactDOM.render(<App/>, root);
 </script>
 
 </html>
