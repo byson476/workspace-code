@@ -10,25 +10,25 @@
 <script type="text/babel">
   let counter = 0;
   const root = document.querySelector("#root");
-   function h3(){
+   function H3(){
       return(<h3 id="title">
             Total clicks {counter}:
             </h3>);
       ;
    }
-   function button(){
+   function Button(){
       return (<button>
                 Click me
              </button>) ; 
    }
 
-    function app(){
+    function App(){
       return <div>
-              {h3()}
-              {button()}
+              <H3/>
+              <Button/>
             </div>;
     }
-    ReactDOM.render(app(), root);
+    ReactDOM.render(<App/>, root);
 </script>
 
 </html>
