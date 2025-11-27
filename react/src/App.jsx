@@ -2,6 +2,7 @@
 import './App.css'
 import Footer from './layout/Footer'
 import Header from './layout/Header'
+import ContentChild from './page/ContentChild'
 import ContentEvent from './page/ContentEvent'
 import ContentJSX from './page/ContentJSX'
 import ContentParent from './page/ContentParent'
@@ -38,7 +39,11 @@ function App() {
                   name={user.name} 
                   address={user.adderss} 
                   phone={user.phone}/>
-     <ContentParent/>             
+     <ContentParent >
+        <ContentChild name="첫째" age="34"/>
+        <ContentChild name="둘째" age="32"/>
+        {ContentChild({name:'셋째',age:30})}
+    </ContentParent>             
     {/* content end   */}
      <Footer/>
     </div>
