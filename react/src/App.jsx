@@ -4,8 +4,20 @@ import Footer from './layout/Footer'
 import Header from './layout/Header'
 import ContentEvent from './page/ContentEvent'
 import ContentJSX from './page/ContentJSX'
+import ContentProps from './page/ContentProps'
 
 function App() {
+  const id='guard';
+  const name='김가드';
+  const adderss='서울시민';
+  const phone=["001-345-9090","098-908-0923","920-876-0818"];
+
+  let user={
+    id:'guard1',
+    name:'김가드1',
+    address:'서울시민1',
+    phone:['000-111-2222','222-888-9999']
+  }
   
 
   return (
@@ -15,7 +27,8 @@ function App() {
     <ContentJSX/>
     <hr/>
     <ContentEvent/>
-
+    <hr/>
+    <ContentProps id="" name="" address="" phone=""/>
     {/* content end   */}
      <Footer/>
     </div>
