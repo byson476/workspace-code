@@ -2,6 +2,7 @@
 import './App.css'
 import Footer from './layout/Footer'
 import Header from './layout/Header'
+import ContentEvent from './page/ContentEvent'
 import ContentJSX from './page/ContentJSX'
 
 function App() {
@@ -12,6 +13,9 @@ function App() {
      <Header/>
     {/* content start */}
     <ContentJSX/>
+    <hr/>
+    <ContentEvent/>
+
     {/* content end   */}
      <Footer/>
     </div>
