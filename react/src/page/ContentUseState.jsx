@@ -1,15 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 function ContentUseState() {
-  let count=0;  
+  console.log(">>>> component update[function ContentUseState실행]");
+  let [count,setCount]=useState(0);
   
   const onIncrease=()=>{
-    count= count+1;
-    console.log(count);
+    setCount(count+1);
+   
   }
   const onDecrease=()=>{
-    count= count-1;
-    console.log(count);
+    setCount(count-1);
+   
   }
   return (
     <div className='content'>
