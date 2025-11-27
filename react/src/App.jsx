@@ -7,6 +7,7 @@ import ContentJSX from './page/ContentJSX'
 import ContentProps from './page/ContentProps'
 
 function App() {
+
   const id='guard';
   const name='김가드';
   const adderss='서울시민';
@@ -18,7 +19,7 @@ function App() {
     address:'서울시민1',
     phone:['000-111-2222','222-888-9999']
   }
-  
+
 
   return (
     <div>
@@ -28,7 +29,14 @@ function App() {
     <hr/>
     <ContentEvent/>
     <hr/>
-    <ContentProps id="" name="" address="" phone=""/>
+    <ContentProps id={id} 
+                  name={name} 
+                  address={adderss} 
+                  phone={phone}/>
+     <ContentProps id={user.id} 
+                  name={user.name} 
+                  address={user.adderss} 
+                  phone={user.phone}/>
     {/* content end   */}
      <Footer/>
     </div>
