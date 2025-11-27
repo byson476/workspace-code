@@ -4,7 +4,7 @@ function Header() {
     return (
         <>
             <div>
-                <h5>React Header</h5>
+                <h2>React Header</h2>
             </div>
             <hr />
         </>

@@ -1,0 +1,13 @@
+h3{
+    text-decoration: underline;
+    font-weight: 800;
+    color:cadetblue;
+    margin: 0;
+}
+ul{
+    list-style: none;
+}
+.content{
+    background-color: aliceblue;
+    color:blue
+}

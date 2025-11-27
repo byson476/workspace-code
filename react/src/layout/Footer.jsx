@@ -5,7 +5,7 @@ function Footer() {
    <>
             <hr />
             <div>
-                <h6>React Footer</h6>
+                <h4>React Footer</h4>
             </div>
             
         </>
