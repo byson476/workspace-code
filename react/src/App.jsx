@@ -7,6 +7,7 @@ import ContentEvent from './page/ContentEvent'
 import ContentJSX from './page/ContentJSX'
 import ContentParent from './page/ContentParent'
 import ContentProps from './page/ContentProps'
+import ContentUseState from './page/ContentUseState'
 
 function App() {
 
@@ -43,7 +44,8 @@ function App() {
         <ContentChild name="첫째" age="34"/>
         <ContentChild name="둘째" age="32"/>
         {ContentChild({name:'셋째',age:30})}
-    </ContentParent>             
+    </ContentParent>
+    <ContentUseState/>             
     {/* content end   */}
      <Footer/>
     </div>
