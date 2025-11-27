@@ -4,6 +4,7 @@ import Footer from './layout/Footer'
 import Header from './layout/Header'
 import ContentEvent from './page/ContentEvent'
 import ContentJSX from './page/ContentJSX'
+import ContentParent from './page/ContentParent'
 import ContentProps from './page/ContentProps'
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
                   name={user.name} 
                   address={user.adderss} 
                   phone={user.phone}/>
+     <ContentParent/>             
     {/* content end   */}
      <Footer/>
     </div>
