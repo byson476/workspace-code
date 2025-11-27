@@ -8,7 +8,6 @@ export function useState(intialValue){
          console.log('>> 1. function setState --> state 값변경:', state)
         console.log(">> 2. function setState --> component rendering");
     }
-
     return [state,setState];
 
 }
