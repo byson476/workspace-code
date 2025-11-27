@@ -1,6 +1,7 @@
 
 import './App.css'
 import penguin2 from "./assets/images/penguin2.gif";
+import Footer from './Footer';
 import penguin3 from "./penguin3.gif";
 
 function App() {
@@ -21,7 +22,7 @@ function App() {
       <br/>
       <br/>
       <hr/>
-      
+      <Footer/>
     </div>
   )
 }
