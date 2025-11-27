@@ -11,8 +11,17 @@ function App() {
       <h1>{title}</h1>
       <div style={{backgroundColor:'aliceblue',fontWeight:900}}>리액트를 배울려고합니다.</div>
       <br/>
+      <img src='penguin1.gif' width="30px" height="30px"/>
+      <img src={penguin2} width="30px" height="30px"/>
+      <img src={penguin3} width="30px" height="30px"/>
+      <br/>
+      <br/>
+      <br/>
+     
+      <br/>
+      <br/>
+      <hr/>
       
-
     </div>
   )
 }
