@@ -16,8 +16,8 @@ function ContentUseState() {
     <div className='content'>
       <h3>useState[Hook]</h3>
       <h4>{count}</h4>
-      <button onClick={onIncrease}>+</button>
       <button onClick={onDecrease}>-</button>
+      <button onClick={onIncrease}>+</button>
     </div>
   )
 }
