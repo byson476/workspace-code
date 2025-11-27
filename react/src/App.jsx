@@ -10,7 +10,6 @@ import ContentProps from './page/ContentProps'
 import ContentUseState from './page/ContentUseState'
 
 function App() {
-
   const id='guard';
   const name='김가드';
   const adderss='서울시민';
@@ -45,7 +44,8 @@ function App() {
         <ContentChild name="둘째" age="32"/>
         {ContentChild({name:'셋째',age:30})}
     </ContentParent>
-    <ContentUseState/>             
+    <ContentUseState/> 
+               
     {/* content end   */}
      <Footer/>
     </div>
