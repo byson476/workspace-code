@@ -2,30 +2,19 @@ import React, { useState } from 'react'
 
 function ContentUseStateForm2() {
     console.log(">>>> component update[ContentUseStateForm2]");
-    let[userId,setUserId]= useState("");
-    let[password,setPassword]= useState("");
-    let[name,setName]= useState("");
-    let[email,setEmail]= useState("");
-    
-    let user={
-        userId,
-        password,
-        name,
-        email
+    let initUser={
+        userId:'',
+        password:'',
+        name:'',
+        email:''
     }
+    const [user,setUser]=useState(initUser);
     console.log(user);
-    const onChangeUserId=(e)=>{
-        setUserId(e.target.value);
+    
+    const onUserChangeForm=(e)=>{
+
     }
-    const onChangePassword=(e)=>{
-        setPassword(e.target.value);
-    }
-    const onChangeName=(e)=>{
-        setName(e.target.value);
-    }
-    const onChangeEmail=(e)=>{
-        setEmail(e.target.value);
-    }
+
     const joinButtonAction=()=>{
         console.log(">>회원가입(button)",user);
     }
@@ -35,16 +24,16 @@ function ContentUseStateForm2() {
     }
   return (
     <div className='content'>
-      <h3>useState로 폼입력관리하기1</h3>
+      <h3>useState로 폼입력관리하기2</h3>
       <form onSubmit={joinSubmitButtonAction}>
-        아이디:<input type='text' value={userId} 
-                onChange={onChangeUserId}/><br/>
-        패쓰워드:<input type='password' value={password}
-                onChange={onChangePassword}/><br/>
-        이름:<input type='text' value={name}
-                onChange={onChangeName}/><br/>
-        이메일:<input type='text' value={email}
-                onChange={onChangeEmail}/><br/>
+        아이디:<input type='text' value={user.userId} 
+                onChange={onUserChangeForm}/><br/>
+        패쓰워드:<input type='password' value={user.password}
+                onChange={onUserChangeForm}/><br/>
+        이름:<input type='text' value={user.name}
+                onChange={onUserChangeForm}/><br/>
+        이메일:<input type='text' value={user.email}
+                onChange={onUserChangeForm}/><br/>
         <input type='button' value="가입[button]" 
             onClick={joinButtonAction}/>
         <input type='submit' value="가입[submit button]"/>
