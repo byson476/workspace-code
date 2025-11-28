@@ -1,5 +1,5 @@
 import axios from "axios";
-const BACKEND_SERVER = 'http://localhost:8080';
+const BACKEND_SERVER = 'http://192.168.15.31:8080';
 const prefix = `${BACKEND_SERVER}/guests`
 /*
 1. GET  	/guests       		: 방명록리스트  (모든데이타요청)
@@ -9,10 +9,11 @@ const prefix = `${BACKEND_SERVER}/guests`
 5. DELETE 	/guests/{guestNo}	: 방명록삭제	(guestNo 데이타를삭제)
  */
 export const guestList = async () => {
-
+    const response = await axios.get(`${prefix}`,{});
+    return response.data;
 };
 export const guestView = async (guestNo) => {
-
+    
 };
 
 export const guestWriteAction = async (sendJsonOject) => {
