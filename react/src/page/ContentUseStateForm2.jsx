@@ -21,6 +21,9 @@ function ContentUseStateForm2() {
 
     const joinButtonAction=()=>{
         console.log(">>회원가입(button)",user);
+        if(user.email==null || user.email.trim()===''){
+            alert('email입력해요!!!');
+        }
     }
     const joinSubmitButtonAction=(e)=>{
         console.log(">>회원가입(submit button)",user);
