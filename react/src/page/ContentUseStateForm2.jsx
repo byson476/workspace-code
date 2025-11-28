@@ -15,7 +15,7 @@ function ContentUseStateForm2() {
         console.log(e.target.value);
         setUser({
             ...user,
-            ['userId']:e.target.value
+            [e.target.name]:e.target.value
         });
     }
 
