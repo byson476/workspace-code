@@ -7,6 +7,7 @@ import ContentEvent from './page/ContentEvent'
 import ContentJSX from './page/ContentJSX'
 import ContentParent from './page/ContentParent'
 import ContentProps from './page/ContentProps'
+import ContentUseRef from './page/ContentUseRef'
 import ContentUseState from './page/ContentUseState'
 import ContentUseStateForm1 from './page/ContentUseStateForm1'
 import ContentUseStateForm2 from './page/ContentUseStateForm2'
@@ -51,6 +52,8 @@ function App() {
     <ContentUseStateForm1/>           
     <hr/>
     <ContentUseStateForm2/>           
+    <hr/>
+    <ContentUseRef/>           
     {/* content end   */}
      <Footer/>
     </div>
