@@ -6,6 +6,9 @@ import Footer from "./layout/Footer";
 import { Route, Routes } from "react-router-dom";
 import { GuestMain } from "./page/GuestMain";
 import { GuestWriteForm } from "./page/GuestWriteForm";
+import { GuestView } from "./page/GuestView";
+import { GuestList } from "./page/GuestList";
+import { GuestModifyForm } from "./page/GuestModifyForm";
 
 
 function App() {
@@ -34,9 +37,10 @@ function App() {
          <Routes>
             <Route path="/" exact element={<GuestMain/>}/>
             <Route path="guest_main" element={<GuestMain/>}/>
+            <Route path="guest_list" element={<GuestList/>}/>
+            <Route path="guest_view/:guestNo" element={<GuestView/>}/>
             <Route path="guest_write_form" element={<GuestWriteForm/>}/>
-
-
+            <Route path="guest_modify_form/:guestNo" element={<GuestModifyForm/>}/>
          </Routes>
          {/* GuestContent.jsx end  */}
         </div>

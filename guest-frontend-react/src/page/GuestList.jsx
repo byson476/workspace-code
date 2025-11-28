@@ -1,8 +1,6 @@
 
 function GuestList() {
 
-
-
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
