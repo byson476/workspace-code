@@ -18,7 +18,6 @@ function ContentUseStateForm2() {
             [e.target.name]:e.target.value
         });
     }
-
     const joinButtonAction=()=>{
         console.log(">>회원가입(button)",user);
         if(user.email==null || user.email.trim()===''){
