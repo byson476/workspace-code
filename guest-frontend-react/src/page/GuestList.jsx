@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as guestApi from "../api/guestApiAxios";
 
 function GuestList() {
@@ -10,15 +10,19 @@ function GuestList() {
     - 두번째인자 의존성배열의 값에변화시에만 첫번째함수를호출
     - 두번째인자 의존성배열의 값이 빈배열일때[] 는 객체생성시에 첫번째함수를호출
   */
+  useEffect(()=>{
+      console.log(">> useEffect");
+      async function fetchGuests(){
+        const responseJsonObject = await guestApi.guestList();
+        console.log(responseJsonObject.data);
+        setGuest(responseJsonObject.data);
+      }
+    fetchGuests();
+  },[]);
 
-    
-  async function fetchGuests(){
-    const responseJsonObject = await guestApi.guestList();
-    console.log(responseJsonObject.data);
-    setGuest(responseJsonObject.data);
-  }
-  fetchGuests();
+  /*  
 
+  */
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>

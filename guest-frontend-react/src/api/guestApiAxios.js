@@ -1,5 +1,5 @@
 import axios from "axios";
-const BACKEND_SERVER = 'http://192.168.15.31:8080';
+const BACKEND_SERVER = 'http://192.168.25.31:8080';
 const prefix = `${BACKEND_SERVER}/guests`
 /*
 1. GET  	/guests       		: 방명록리스트  (모든데이타요청)
@@ -13,7 +13,7 @@ export const guestList = async () => {
     return response.data;
 };
 export const guestView = async (guestNo) => {
-    
+
 };
 
 export const guestWriteAction = async (sendJsonOject) => {
