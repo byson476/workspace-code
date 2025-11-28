@@ -29,10 +29,14 @@ function ContentUseStateForm1() {
     const joinButtonAction=(e)=>{
         console.log(">>회원가입(button)",user);
     }
+    const joinSubmitButtonAction=(e)=>{
+        console.log(">>회원가입(submit button)",user);
+        e.preventDefault();
+    }
   return (
     <div className='content'>
       <h3>useState로 폼입력관리하기1</h3>
-      <form >
+      <form onSubmit={joinSubmitButtonAction}>
         아이디:<input type='text' value={userId} 
                 onChange={onChangeUserId}/><br/>
         패쓰워드:<input type='password' value={password}
