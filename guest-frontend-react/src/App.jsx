@@ -19,13 +19,23 @@ function App() {
       <div id="wrapper">
         <div id="content">
           {/* GuestContent.jsx start  */}
-          {/*  <img
+          {
+            /*
+            /*********route path *********
+            #guest_main
+            #guest_list
+            #guest_write_form
+            #guest_view/1
+            #guest_modify_form/1
+           **************************/
+            */
+          }
+          <img
             src="./image/enter.png"
             style={{ margin: 10, width: 540, height: 350 }}
             alt=""
-          /> */}
-
-          {/* GuestContent.jsx end  */}
+          />
+         {/* GuestContent.jsx end  */}
         </div>
       </div>
       {/* Footer.jsx start  */}
