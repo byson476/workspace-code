@@ -3,6 +3,9 @@ import "./assets/css/guest.css";
 import Header from "./layout/Header";
 import Navigation from "./layout/Navigation";
 import Footer from "./layout/Footer";
+import { Route, Routes } from "react-router-dom";
+import { GuestMain } from "./page/GuestMain";
+import { GuestWriteForm } from "./page/GuestWriteForm";
 
 
 function App() {
@@ -20,21 +23,21 @@ function App() {
         <div id="content">
           {/* GuestContent.jsx start  */}
           {
-            /*
-            /*********route path *********
+          /*********route path *********
             #guest_main
             #guest_list
             #guest_write_form
             #guest_view/1
             #guest_modify_form/1
            **************************/
-            */
           }
-          <img
-            src="./image/enter.png"
-            style={{ margin: 10, width: 540, height: 350 }}
-            alt=""
-          />
+         <Routes>
+            <Route path="/" exact element={<GuestMain/>}/>
+            <Route path="guest_main" element={<GuestMain/>}/>
+            <Route path="guest_write_form" element={<GuestWriteForm/>}/>
+
+
+         </Routes>
          {/* GuestContent.jsx end  */}
         </div>
       </div>

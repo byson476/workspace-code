@@ -8,7 +8,7 @@ function Navigation() {
             </p>
             <ul className="guest_menus">
                 <li>
-                    <a id="menu_guest_home" href="#guest_home">
+                    <a id="menu_guest_home" href="#guest_main">
                         방명록홈
                     </a>
                 </li>
