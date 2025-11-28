@@ -3,22 +3,22 @@ import * as guestApi from "../api/guestApiAxios";
 
 function GuestList() {
   console.log(">>> GuestList component update");
-  const [guests,setGuest]=useState([]);
-    /* 
-   useEffect Hook 
-    - useEffect(함수1,의존성배열2);  
-    - 두번째인자 의존성배열의 값에변화시에만 첫번째함수를호출
-    - 두번째인자 의존성배열의 값이 빈배열일때[] 는 객체생성시에 첫번째함수를호출
-  */
-  useEffect(()=>{
-      console.log(">> useEffect");
-      async function fetchGuests(){
-        const responseJsonObject = await guestApi.guestList();
-        console.log(responseJsonObject.data);
-        setGuest(responseJsonObject.data);
-      }
-    fetchGuests();
-  },[]);
+  const [guests, setGuest] = useState([]);
+  /* 
+ useEffect Hook 
+  - useEffect(함수1,의존성배열2);  
+  - 두번째인자 의존성배열의 값에변화시에만 첫번째함수를호출
+  - 두번째인자 의존성배열의 값이 빈배열일때[] 는 객체생성시에만 첫번째함수를호출
+*/
+  useEffect(() => {
+    console.log(">> useEffect");
+    (async () => {
+      const responseJsonObject = await guestApi.guestList();
+      console.log(responseJsonObject.data);
+      setGuest(responseJsonObject.data);
+    })();
+
+  }, []);
 
   /*  
 
@@ -66,28 +66,33 @@ function GuestList() {
                       날짜
                     </td>
                   </tr>
-                  {/*  GuestItem.js start */}
-                  <tr className="guest_item">
-                    <td width="50" align="center" bgcolor="ffffff" height="20">
-                      1
-                    </td>
-                    <td width="300" bgcolor="ffffff" style={{ paddingLeft: 10 }}>
-                      <a
-                        href='#guest_view/1'
-                        className="user guest_item_a"
-                        guest_no="124"
-                      >
-                        오늘은 목요일
-                      </a>
-                    </td>
-                    <td width="120" align="center" bgcolor="ffffff">
-                      김경호
-                    </td>
-                    <td width="120" align="center" bgcolor="ffffff">
-                      2024-05-09
-                    </td>
-                  </tr>
-                  {/*  GuestItem.js end   */}
+                  {/*  GuestItem.jsx start */}
+
+                  {guests.map((guest) => {
+                    return (
+                      <tr className="guest_item">
+                        <td width="50" align="center" bgcolor="ffffff" height="20">
+                           {guest.guestNo}
+                        </td>
+                        <td width="300" bgcolor="ffffff" style={{ paddingLeft: 10 }}>
+                          <a
+                            href='#guest_view/1'
+                            className="user guest_item_a"
+                            guest_no="124"
+                          >
+                            {guest.guestTitle}
+                          </a>
+                        </td>
+                        <td width="120" align="center" bgcolor="ffffff">
+                           {guest.guestName}
+                        </td>
+                        <td width="120" align="center" bgcolor="ffffff">
+                           {guest.guestDate.substring(0,10)}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                  {/*  GuestItem.jsx end   */}
                 </tbody>
               </table>
             </form>
