@@ -1,6 +1,41 @@
-
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import * as guestApi from "../api/guestApiAxios";
 
 function GuestView() {
+  const { guestNo } = useParams();
+  const navigate = useNavigate();
+
+  const [guest, setGuest] = useState({
+    guestNo: 0,
+    guestName: "",
+    guestEmail: "",
+    guestHomepage: "",
+    guestTitle: "",
+    guestDate: "",
+    guestContent: ""
+  });
+
+  useEffect(() => {
+    (async () => {
+      const responseJsonObject = await guestApi.guestView(guestNo);
+      console.log(responseJsonObject);
+      if (responseJsonObject.status === 1) {
+        setGuest(responseJsonObject.data[0]);
+        console.log(responseJsonObject.data[0]);
+      } else {
+        alert(responseJsonObject.msg);
+        navigate("/guest_list");
+        return;
+      }
+    })();
+  },[guestNo]);
+
+
+
+
+
+
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -41,7 +76,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      1
+                      {guest.guestNo}
                     </td>
                   </tr>
                   <tr>
@@ -54,7 +89,20 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      김경호
+                      {guest.guestName}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td width="100" align="center" bgcolor="E6ECDE" height="22">
+                      이메일
+                    </td>
+                    <td
+                      width="490"
+                      bgcolor="ffffff"
+                      align="left"
+                      style={{ paddingLeft: 10 }}
+                    >
+                      {guest.guestEmail}
                     </td>
                   </tr>
                   <tr>
@@ -67,7 +115,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      2024-05-08
+                      {guest.guestDate.substring(0, 10)}
                     </td>
                   </tr>
                   <tr>
@@ -80,7 +128,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      www.naver.com
+                      {guest.guestHomepage}
                     </td>
                   </tr>
                   <tr>
@@ -93,7 +141,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      오늘은어버이날
+                      {guest.guestTitle}
                     </td>
                   </tr>
                   <tr>
@@ -111,7 +159,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      감사합니다.
+                      {guest.guestContent}
                     </td>
                   </tr>
                 </tbody>

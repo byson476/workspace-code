@@ -13,7 +13,8 @@ export const guestList = async () => {
     return response.data;
 };
 export const guestView = async (guestNo) => {
-
+    const response = await axios.get(`${prefix}/${guestNo}`);
+    return response.data;
 };
 
 export const guestWriteAction = async (sendJsonOject) => {

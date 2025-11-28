@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import * as guestApi from "../api/guestApiAxios";
+import { useNavigate } from "react-router-dom";
 
 function GuestList() {
   console.log(">>> GuestList component update");
+  const navigate=useNavigate();
   const [guests, setGuest] = useState([]);
   /* 
  useEffect Hook 
@@ -76,7 +78,7 @@ function GuestList() {
                         </td>
                         <td width="300" bgcolor="ffffff" style={{ paddingLeft: 10 }}>
                           <a
-                            href='#guest_view/1'
+                            href={`#guest_view/${guest.guestNo}`}
                             className="user guest_item_a"
                             guest_no="124"
                           >
@@ -105,6 +107,9 @@ function GuestList() {
                       type="button"
                       id="btn_guest_write_form"
                       value="방명록 쓰기"
+                      onClick={()=>{
+                        navigate('/guest_write_form')
+                      }}
                     />
 
                   </td>
