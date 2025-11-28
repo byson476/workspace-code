@@ -8,6 +8,7 @@ import ContentJSX from './page/ContentJSX'
 import ContentParent from './page/ContentParent'
 import ContentProps from './page/ContentProps'
 import ContentUseState from './page/ContentUseState'
+import ContentUseStateForm1 from './page/ContentUseStateForm1'
 
 function App() {
   const id='guard';
@@ -45,7 +46,8 @@ function App() {
         {ContentChild({name:'셋째',age:30})}
     </ContentParent>
     <ContentUseState/> 
-               
+    <hr/>
+    <ContentUseStateForm1/>           
     {/* content end   */}
      <Footer/>
     </div>
