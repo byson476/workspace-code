@@ -26,7 +26,9 @@ function ContentUseStateForm1() {
     const onChangeEmail=(e)=>{
         setEmail(e.target.value);
     }
-
+    const joinButtonAction=(e)=>{
+        console.log(">>회원가입(button)",user);
+    }
   return (
     <div className='content'>
       <h3>useState로 폼입력관리하기1</h3>
@@ -39,7 +41,8 @@ function ContentUseStateForm1() {
                 onChange={onChangeName}/><br/>
         이메일:<input type='text' value={email}
                 onChange={onChangeEmail}/><br/>
-        <input type='button' value="가입[button]"/>
+        <input type='button' value="가입[button]" 
+            onClick={joinButtonAction}/>
         <input type='submit' value="가입[submit button]"/>
     </form>
     </div>
