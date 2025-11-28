@@ -26,7 +26,7 @@ function ContentUseStateForm1() {
     const onChangeEmail=(e)=>{
         setEmail(e.target.value);
     }
-    const joinButtonAction=(e)=>{
+    const joinButtonAction=()=>{
         console.log(">>회원가입(button)",user);
     }
     const joinSubmitButtonAction=(e)=>{

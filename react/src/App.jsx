@@ -9,6 +9,7 @@ import ContentParent from './page/ContentParent'
 import ContentProps from './page/ContentProps'
 import ContentUseState from './page/ContentUseState'
 import ContentUseStateForm1 from './page/ContentUseStateForm1'
+import ContentUseStateForm2 from './page/ContentUseStateForm2'
 
 function App() {
   const id='guard';
@@ -48,6 +49,8 @@ function App() {
     <ContentUseState/> 
     <hr/>
     <ContentUseStateForm1/>           
+    <hr/>
+    <ContentUseStateForm2/>           
     {/* content end   */}
      <Footer/>
     </div>
