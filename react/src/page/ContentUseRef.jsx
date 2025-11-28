@@ -9,7 +9,7 @@ const ContentUseRef = () => {
     //console.log(">>>>",inputElementRef.current);
     const [text,setText]=useState('');
     
-    const handleOnClick = (e) => {
+    const handleOnClick = () => {
         if(text.length===0){
             alert('입력하세요');
             inputElementRef.current.focus();
