@@ -19,6 +19,8 @@ a {
 div#header {
   background-color: #f3f2ed;
   background: #fff url("../image/nav_bg01.png");
+  /* background-color: #fff;
+  background-image: url(${process.env.PUBLIC_URL}/image/nav_bg01.png); */
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;

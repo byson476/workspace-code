@@ -9,43 +9,26 @@ const prefix = `${BACKEND_SERVER}/guests`
 5. DELETE 	/guests/{guestNo}	: 방명록삭제	(guestNo 데이타를삭제)
  */
 export const guestList = async () => {
-    const response = await axios.get(`${prefix}`, {});
-    return response.data;
+
 };
 export const guestView = async (guestNo) => {
-    const response = await axios.get(`${prefix}/${guestNo}`);
-    return response.data;
+
 };
+
 export const guestWriteAction = async (sendJsonOject) => {
-    const response = await axios.post(
-        `${prefix}`,
-        sendJsonOject,
-        {
-            headers: {
-                'Content-type': 'application/json'
-            }
-        }
 
-    );
-    return response.data;
+
 
 };
+
 export const guestModifyAction = async (sendJsonOject) => {
-    const response = await axios.put(
-        `${prefix}/${sendJsonOject.guestNo}`,
-        sendJsonOject,
-        {
-            headers: {
-                'Content-type': 'application/json'
-            }
-        }
-    );
-    return response.data;
+
+
 };
+
 export const guestRemoveAction = async (guestNo) => {
 
-    const response = await axios.delete(
-        `${prefix}/${guestNo}`
-    );
-    return response.data;
+
+
 };
+

@@ -1,59 +1,6 @@
 
-import { useNavigate, useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import * as guestApi from '../api/guestApiAxios'
 
 function GuestView() {
-
-  const { guestNo } = useParams();
-  const navigate = useNavigate();
-
-  const [guest, setGuest] = useState({
-    guestNo: 0,
-    guestName: "",
-    guestEmail: "",
-    guestHomepage: "",
-    guestTitle: "",
-    guestDate: "",
-    guestContent: ""
-  });
-  useEffect(() => {
-    (async () => {
-      const responseJsonObject = await guestApi.guestView(guestNo);
-      console.log(responseJsonObject);
-      if (responseJsonObject.status === 1) {
-        setGuest(responseJsonObject.data[0]);
-      } else {
-        /* {
-            "msg": "게시물이존재하지않습니다.",
-            "data": [],
-            "status": 2
-          }*/
-        alert('게시물이 존재하지않습니다.');
-        navigate('/guest_list');
-        return;
-      }
-    })();
-
-  }, [guestNo]);
-
-  /*******************삭제함수******************/
-  const guestRemoveAction = async () => {
-    if (!window.confirm('삭제하시곘습니까?')) {
-      return;
-    }
-    const responseJsonObject = await guestApi.guestRemoveAction(guestNo);
-    console.log(responseJsonObject);
-    if (responseJsonObject.status === 1) {
-      navigate('/guest_list');
-    } else {
-      alert('삭제실패');
-    }
-  };
-  /********************************************/
-
-
-
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -94,7 +41,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      {guest.guestNo}
+                      1
                     </td>
                   </tr>
                   <tr>
@@ -107,20 +54,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      {guest.guestName}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td width="100" align="center" bgcolor="E6ECDE" height="22">
-                      이메일
-                    </td>
-                    <td
-                      width="490"
-                      bgcolor="ffffff"
-                      align="left"
-                      style={{ paddingLeft: 10 }}
-                    >
-                      {guest.guestEmail}
+                      김경호
                     </td>
                   </tr>
                   <tr>
@@ -133,7 +67,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      {guest.guestDate.substring(0, 10)}
+                      2024-05-08
                     </td>
                   </tr>
                   <tr>
@@ -146,7 +80,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      {guest.guestHomepage}
+                      www.naver.com
                     </td>
                   </tr>
                   <tr>
@@ -159,7 +93,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      {guest.guestTitle}
+                      오늘은어버이날
                     </td>
                   </tr>
                   <tr>
@@ -177,7 +111,7 @@ function GuestView() {
                       align="left"
                       style={{ paddingLeft: 10 }}
                     >
-                      {guest.guestContent}
+                      감사합니다.
                     </td>
                   </tr>
                 </tbody>
@@ -191,15 +125,12 @@ function GuestView() {
                     <input
                       type="button"
                       value="수정"
-                      onClick={() => {
-                        navigate(`/guest_modify_form/${guestNo}`)
-                      }}
+                      id="btn_guest_modify_form"
+                      guest_no="1"
                     />
-                    &nbsp; <input type="button" value="삭제" onClick={guestRemoveAction} />
+                    &nbsp; <input type="button" value="삭제" />
                     &nbsp;{" "}
-                    <input type="button" value="목록" onClick={() => {
-                      navigate('/guest_list');
-                    }} />
+                    <input type="button" value="목록" id="btn_guest_list" />
                   </td>
                 </tr>
               </tbody>

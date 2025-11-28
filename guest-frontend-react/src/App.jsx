@@ -1,55 +1,64 @@
 import "./assets/css/styles.css";
 import "./assets/css/guest.css";
-import Header from "./layout/Header";
-import Navigation from "./layout/Navigation";
-import Footer from "./layout/Footer";
-import { GuestMain } from "./component/GuestMain";
-import { GuestView } from "./component/GuestView";
-import { GuestList } from "./component/GuestList";
-import { GuestWriteForm } from "./component/GuestWriteForm";
-import { Route, Routes } from "react-router-dom";
-import { GuestModifyForm } from "./component/GuestModifyForm";
 
 
 function App() {
   return (
     <>
       {/* Header.js start  */}
-      <Header />
+      <div id="header">
+        <h1>
+          <a href="#/">방명록 REACT</a>
+        </h1>
+      </div>
       {/* Header.js end  */}
 
       {/* Navigation.js start  */}
-      <Navigation />
+      <div id="navigation">
+        <p>
+          <strong>메 뉴</strong>
+        </p>
+        <ul className="guest_menus">
+          <li>
+            <a id="menu_guest_home" href="#guest_home">
+              방명록홈
+            </a>
+          </li>
+          <li>
+            <a id="menu_guest_list" href="#guest_list">
+              방명록리스트
+            </a>
+          </li>
+          <li>
+            <a id="menu_guest_write_form" href="#guest_write_form">
+              방명록쓰기폼
+            </a>
+          </li>
+          <li>
+            <a href="http://localhost/swagger-ui/index.html">Swagger</a>
+          </li>
+        </ul>
+      </div>
       {/* Navigation.js end  */}
 
       <div id="wrapper">
         <div id="content">
           {/* GuestContent.js start  */}
-          {
-            /*********route path *********
-            #guest_main
-            #guest_list
-            #guest_write_form
-            #guest_view/1
-            #guest_modify_form/1
-           **************************/
-          }
-          <Routes>
-            <Route path="/" exact element={<GuestMain />} />
-            <Route path="guest_main" element={<GuestMain />} />
-            <Route path="guest_list" element={<GuestList />} />
-            <Route path="guest_write_form" element={<GuestWriteForm />} />
-            <Route path="guest_view/:guestNo" element={<GuestView />} />
-            <Route path="guest_modify_form/:guestNo" element={<GuestModifyForm />} />
-
-          </Routes>
-
-
+          {/*  <img
+            src="./image/enter.png"
+            style={{ margin: 10, width: 540, height: 350 }}
+            alt=""
+          /> */}
+         
           {/* GuestContent.js end  */}
         </div>
       </div>
       {/* Footer.js start  */}
-      <Footer />
+      <div id="footer">
+        <p align="center">
+          Copyright (©) By Kimkyoungho.[김경호] All rights reserved.
+        </p>
+      </div>
       {/* Footer.js end  */}
     </>
   );

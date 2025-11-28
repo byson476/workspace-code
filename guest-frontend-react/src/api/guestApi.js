@@ -1,5 +1,4 @@
 const BACKEND_SERVER = 'http://192.168.15.31:8080';
-const prefix = `${BACKEND_SERVER}/guests`
 //const BACKEND_SERVER = 'http://127.0.0.1:8080';
 /*
 1. GET  	/guests       		: 방명록리스트  (모든데이타요청)
@@ -9,7 +8,7 @@ const prefix = `${BACKEND_SERVER}/guests`
 5. DELETE 	/guests/{guestNo}	: 방명록삭제	(guestNo 데이타를삭제)
  */
 export const guestList = async () => {
-    const response = await window.fetch(`${prefix}`, {
+    const response = await fetch(`${BACKEND_SERVER}/guests`, {
         method: 'GET'
     });
     const responseJsonObject = await response.json();
@@ -17,7 +16,7 @@ export const guestList = async () => {
 
 };
 export const guestView = async (guestNo) => {
-    const response = await fetch(`${prefix}/${guestNo}`, {
+    const response = await fetch(`${BACKEND_SERVER}/guests/${guestNo}`, {
         method: 'GET'
     });
     const responseJsonObject = await response.json();
@@ -25,7 +24,7 @@ export const guestView = async (guestNo) => {
 };
 
 export const guestWriteAction = async (sendJsonOject) => {
-    const response = await fetch(`${prefix}`, {
+    const response = await fetch(`${BACKEND_SERVER}/guests`, {
         method: 'POST',
         headers: {
             'Content-type': 'application/json'
@@ -38,7 +37,7 @@ export const guestWriteAction = async (sendJsonOject) => {
 };
 
 export const guestModifyAction = async (sendJsonOject) => {
-    const response = await fetch(`${prefix}/${sendJsonOject.guestNo}`,
+    const response = await fetch(`${BACKEND_SERVER}/guests/${sendJsonOject.guestNo}`,
         {
             method: 'PUT',
             headers: {
@@ -52,7 +51,7 @@ export const guestModifyAction = async (sendJsonOject) => {
 };
 export const guestRemoveAction = async (guestNo) => {
     console.log(guestNo);
-    const response = await fetch(`${prefix}/${guestNo}`,
+    const response = await fetch(`${BACKEND_SERVER}/guests/${guestNo}`,
         {
             method: 'DELETE'
         });

@@ -1,84 +1,5 @@
 
-import { useNavigate, useParams } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
-import * as guestApi from "../api/guestApiAxios.js";
-
 function GuestModifyForm() {
-  const { guestNo } = useParams();
-  const navigate = useNavigate();
-  const modifyFormRef = useRef();
-
-  const [guest, setGuest] = useState({
-    guestNo: 0,
-    guestName: "",
-    guestEmail: "",
-    guestHomepage: "",
-    guestTitle: "",
-    guestDate: "",
-    guestContent: ""
-  });
-
-  useEffect(() => {
-    (async () => {
-      const responseJsonObject = await guestApi.guestView(guestNo);
-      setGuest(responseJsonObject.data[0]);
-      console.log(responseJsonObject);
-    })();
-
-
-  }, [guestNo]);
-
-  const onChangeGuestForm = (e) => {
-    setGuest({
-      ...guest,
-      [e.target.name]: e.target.value
-    });
-
-  }
-
-  /**********************수정함수********************** */
-  const guestModifyAction = async () => {
-    const guestForm = modifyFormRef.current;
-
-    if (guestForm.guestName.value === "") {
-      alert("이름을 입력하십시요.");
-      guestForm.guestName.focus();
-      return;
-    }
-    if (guestForm.guestEmail.value === "") {
-      alert("이메일을 입력하십시요.");
-      guestForm.guestEmail.focus();
-      return;
-    }
-    if (guestForm.guestHomepage.value === "") {
-      alert("홈페이지를 입력하십시요.");
-      guestForm.guestHomepage.focus();
-      return;
-    }
-    if (guestForm.guestTitle.value === "") {
-      alert("제목을 입력하십시요.");
-      guestForm.guestTitle.focus();
-      return;
-    }
-    if (guestForm.guestContent.value === "") {
-      alert("내용을 입력하십시요.");
-      guestForm.guestContent.focus();
-      return;
-    }
-
-    const responseJsonObject = await guestApi.guestModifyAction(guest);
-    console.log(responseJsonObject);
-    navigate(`/guest_view/${responseJsonObject.data[0].guestNo}`);
-
-
-
-  }
-
-
-
-
-  /************************************************* */
-
   return (
     <table border="0" cellpadding="0" cellspacing="0">
       <tbody>
@@ -99,11 +20,11 @@ function GuestModifyForm() {
                 </tr>
               </tbody>
             </table>
-            <form ref={modifyFormRef} name="f" method="post">
+            <form name="f" method="post">
               <input
                 type="hidden"
                 name="guestNo"
-                value={guest.guestNo}
+             
               />
               <table
                 border="0"
@@ -123,7 +44,7 @@ function GuestModifyForm() {
                       bgcolor="ffffff"
                       style={{ paddingLeft: "10px" }}
                     >
-                      {guest.guestNo}
+                      1
                     </td>
                   </tr>
                   <tr>
@@ -140,9 +61,8 @@ function GuestModifyForm() {
                         type="text"
                         style={{ width: "150px" }}
                         name="guestName"
-                        value={guest.guestName}
-                        onChange={onChangeGuestForm}
-
+                        value="김경호"
+                     
                       />
                     </td>
                   </tr>
@@ -160,8 +80,7 @@ function GuestModifyForm() {
                         type="text"
                         style={{ width: "150px" }}
                         name="guestHomepage"
-                        value={guest.guestHomepage}
-                        onChange={onChangeGuestForm}
+                        value="www.google.com"
                       />
                     </td>
                   </tr>
@@ -175,13 +94,12 @@ function GuestModifyForm() {
                       bgcolor="ffffff"
                       style={{ paddingLeft: "10px" }}
                     >
-                      <input
+                    <input
                         type="text"
                         style={{ width: "240px" }}
                         name="guestEmail"
-                        value={guest.guestEmail}
-                        onChange={onChangeGuestForm}
-                      />
+                        value="guard@gmail.com"
+                    />
                     </td>
                   </tr>
                   <tr>
@@ -198,9 +116,8 @@ function GuestModifyForm() {
                         type="text"
                         style={{ width: "240px" }}
                         name="guestTitle"
-                        value={guest.guestTitle}
-                        onChange={onChangeGuestForm}
-
+                        value="오늘은 어린이날"
+                       
                       />
                     </td>
                   </tr>
@@ -219,10 +136,8 @@ function GuestModifyForm() {
                         style={{ width: "240px" }}
                         rows="10"
                         name="guestContent"
-                        value={guest.guestContent}
-                        onChange={onChangeGuestForm}
                       >
-                        우리들세상
+                       우리들세상
                       </textarea>
                     </td>
                   </tr>
@@ -237,12 +152,10 @@ function GuestModifyForm() {
                     <input
                       type="button"
                       value="수정"
-                      onClick={guestModifyAction}
-                    />
-                    &nbsp; &nbsp; &nbsp;
-                    <input type="button" value="목록" onClick={() => {
-                      navigate(`/guest_list`)
-                    }} />
+                      id="btn_guest_modify_action"
+                    />{" "}
+                    &nbsp;{" "}
+                    <input id="btn_guest_list" type="button" value="목록" />
                   </td>
                 </tr>
               </tbody>
