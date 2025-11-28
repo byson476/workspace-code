@@ -12,7 +12,11 @@ function ContentUseStateForm2() {
     console.log(user);
     
     const onUserChangeForm=(e)=>{
-
+        console.log(e.target.value);
+        setUser({
+            ...user,
+            ['userId']:e.target.value
+        });
     }
 
     const joinButtonAction=()=>{
@@ -26,13 +30,13 @@ function ContentUseStateForm2() {
     <div className='content'>
       <h3>useState로 폼입력관리하기2</h3>
       <form onSubmit={joinSubmitButtonAction}>
-        아이디:<input type='text' value={user.userId} 
+        아이디:<input type='text' name="userId" value={user.userId} 
+                onChange={onUserChangeForm} /><br/>
+        패쓰워드:<input type='password' name="password" value={user.password}
                 onChange={onUserChangeForm}/><br/>
-        패쓰워드:<input type='password' value={user.password}
+        이름:<input type='text'name="name" value={user.name}
                 onChange={onUserChangeForm}/><br/>
-        이름:<input type='text' value={user.name}
-                onChange={onUserChangeForm}/><br/>
-        이메일:<input type='text' value={user.email}
+        이메일:<input type='text' name="email" value={user.email}
                 onChange={onUserChangeForm}/><br/>
         <input type='button' value="가입[button]" 
             onClick={joinButtonAction}/>
