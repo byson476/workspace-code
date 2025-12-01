@@ -56,7 +56,10 @@ function GuestModifyForm() {
       guestForm.guestContent.focus();
       return;
     }
-    
+    const responseJsonObject=await guestApi.guestModifyAction(guest);
+    console.log(responseJsonObject);
+    navigate(`/guest_view/${responseJsonObject.data[0].guestNo}`)
+
   }
   /************************************************************/
   return (
