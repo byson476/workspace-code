@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 function GuestWriteForm() {
-  console.log(">> component update[GuestWriteForm]")
+  console.log(">> component update[GuestWriteForm]");
+  const navigate = useNavigate();
   const [guest,setGuest]=useState({
     guestNo:0,
     guestName:"",
@@ -186,12 +188,16 @@ function GuestWriteForm() {
                         type="button"
                         value="방명록쓰기"
                         id="btn_guest_write_action"
+
                       />
                       &nbsp;
                       <input
                         type="button"
                         id="btn_guest_list_btn"
                         value="방명록목록"
+                        onClick={()=>{
+                          navigate('/guest_list')
+                        }}
                       />
                     </td>
                   </tr>
