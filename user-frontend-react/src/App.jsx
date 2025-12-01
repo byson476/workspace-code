@@ -1,5 +1,5 @@
-import "./css/styles.css";
-import "./css/user.css";
+import "./assets/css/styles.css";
+import "./assets/css/user.css";
 import * as userApi from "./api/userApi";
 function App() {
   userApi.userLoginCheck()
