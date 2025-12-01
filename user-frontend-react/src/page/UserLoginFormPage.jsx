@@ -1,7 +1,25 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export const UserLoginFormPage = () => {
- 
+  const [user, setUser] = useState({
+    userId: "",
+    password: "",
+    name: "",
+    email: ""
+  });
+  const [message, setMessage] = useState({
+    id: '',
+    password: ''
+  });
+
+  const handleOnChangeLoginForm=(e)=>{
+    setUser({
+      ...user,
+      [e.target.name]:e.target.value
+    })
+  }
+
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -44,12 +62,12 @@ export const UserLoginFormPage = () => {
                         type="text"
                         style={{ width: 150 }}
                         name="userId"
-                      
-                        
+                        value={user.userId}
+
                       />
                       &nbsp;&nbsp;
                       <font color="red" id="idMessage">
-                       
+                        {message.id}
                       </font>
                     </td>
                   </tr>
@@ -67,11 +85,11 @@ export const UserLoginFormPage = () => {
                         type="password"
                         style={{ width: 150 }}
                         name="password"
-                       
+                        value={user.password}
                       />
                       &nbsp;&nbsp;
                       <font color="red" id="passwordMessage">
-                       
+                        {message.password}
                       </font>
                     </td>
                   </tr>
@@ -86,14 +104,13 @@ export const UserLoginFormPage = () => {
                     <input
                       type="button"
                       value="로그인"
-                      id="btn_user_login_action"
-                     
-                    />{" "}
+
+                    />
                     &nbsp;
                     <Link to={`/user_write_form`}>
-                    <input
-                      type="button"
-                      value="회원가입폼"
+                      <input
+                        type="button"
+                        value="회원가입폼"
                       />
                     </Link>
                   </td>
