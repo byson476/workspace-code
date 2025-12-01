@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import * as guestApi from "../api/guestApiAxios"
 function GuestModifyForm() {
   const { guestNo } = useParams();
   const navigate = useNavigate();
-
+  const modifyFormRef = useRef();
   const [guest, setGuest] = useState({
-    guestNo: 0,
+    guestNo: null,
     guestName: "",
     guestEmail: "",
     guestHomepage: "",
@@ -22,13 +22,43 @@ function GuestModifyForm() {
       setGuest(responseJsonObject.data[0]);
     })();
   }, [guestNo]);
-  const onChangeGuestForm=(e)=>{
+  const onChangeGuestForm = (e) => {
     setGuest({
       ...guest,
-      [e.target.name]:e.target.value
+      [e.target.name]: e.target.value
     });
   }
-
+  /**************************수정함수**************************/
+  const guestModifyAction = async () => {
+    const guestForm = modifyFormRef.current;
+    if (guestForm.guestName.value === '') {
+      alert('이름을 입력하십시요.');
+      guestForm.guestName.focus();
+      return;
+    }
+    if (guestForm.guestEmail.value == "") {
+      alert("이메일을 입력하십시요.");
+      guestForm.guestEmail.focus();
+      return;
+    }
+    if (guestForm.guestHomepage.value == "") {
+      alert("홈페이지를 입력하십시요.");
+      guestForm.guestHomepage.focus();
+      return;
+    }
+    if (guestForm.guestTitle.value == "") {
+      alert("제목을 입력하십시요.");
+      guestForm.guestTitle.focus();
+      return;
+    }
+    if (guestForm.guestContent.value == "") {
+      alert("내용을 입력하십시요.");
+      guestForm.guestContent.focus();
+      return;
+    }
+    
+  }
+  /************************************************************/
   return (
     <table border="0" cellpadding="0" cellspacing="0">
       <tbody>
@@ -49,7 +79,7 @@ function GuestModifyForm() {
                 </tr>
               </tbody>
             </table>
-            <form name="f" method="post">
+            <form ref={modifyFormRef} name="f" method="post">
               <input
                 type="hidden"
                 name="guestNo"
