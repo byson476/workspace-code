@@ -106,7 +106,5 @@ export default function Navigation() {
 - Context는 **전역 상태 공유에 유용**
 - 남발 시 컴포넌트 재렌더링 증가 → 성능 저하 발생 가능
 - 글로벌 상태 관리가 많다면 Recoil, Zustand, Redux 등 고려
-
 ---
 
-Made by ChatGPT 😊
