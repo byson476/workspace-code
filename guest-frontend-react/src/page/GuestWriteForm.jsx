@@ -30,6 +30,26 @@ function GuestWriteForm() {
         guestForm.guestName.focus();
         return;
       }
+       if (guestForm.guestEmail.value == "") {
+      alert("이메일을 입력하십시요.");
+      guestForm.guestEmail.focus();
+      return;
+    }
+    if (guestForm.guestHomepage.value == "") {
+      alert("홈페이지를 입력하십시요.");
+      guestForm.guestHomepage.focus();
+      return;
+    }
+    if (guestForm.guestTitle.value == "") {
+      alert("제목을 입력하십시요.");
+      guestForm.guestTitle.focus();
+      return;
+    }
+    if (guestForm.guestContent.value == "") {
+      alert("내용을 입력하십시요.");
+      guestForm.guestContent.focus();
+      return;
+    }
   };
 
   return (
