@@ -1,6 +1,21 @@
+import { useState } from "react";
 
 
 function GuestWriteForm() {
+  console.log(">> component update[GuestWriteForm]")
+  const [guest,setGuest]=useState({
+    guestNo:0,
+    guestName:"",
+    guestEmail:"",
+    guestHomepage:"",
+    guestTitle:"",
+    guestDate:"",
+    guestContent:""
+  });
+  console.log(guest);
+
+
+
   return (
     <>
       <table width="0" border="0" cellPadding="0" cellSpacing="0">
@@ -50,6 +65,14 @@ function GuestWriteForm() {
                           type="text"
                           style={{ width: 150 }}
                           name="guestName"
+                          value={guest.guestName}
+                          onChange={(e)=>{
+                            setGuest({
+                              ...guest,
+                              guestName:e.target.value
+                            });
+
+                          }}
                         />
                       </td>
                     </tr>
@@ -73,6 +96,7 @@ function GuestWriteForm() {
                           type="text"
                           style={{ width: 150 }}
                           name="guestEmail"
+                          value={guest.guestEmail}
                         />
                       </td>
                     </tr>
@@ -95,6 +119,7 @@ function GuestWriteForm() {
                           type="text"
                           style={{ width: 150 }}
                           name="guestHomepage"
+                          value={guest.guestHomepage}
                         />
                       </td>
                     </tr>
@@ -117,6 +142,7 @@ function GuestWriteForm() {
                           type="text"
                           style={{ width: 240 }}
                           name="guestTitle"
+                          value={guest.guestTitle}
                         />
                       </td>
                     </tr>
@@ -140,12 +166,13 @@ function GuestWriteForm() {
                           style={{ width: 240 }}
                           rows="10"
                           name="guestContent"
+                          value={guest.guestContent}
                         ></textarea>
                       </td>
                     </tr>
                   </tbody>
                 </table>
-              </form>{" "}
+              </form>
               <br />
               <table width="590" border="0" cellPadding="0" cellSpacing="0">
                 <tbody>
@@ -154,17 +181,14 @@ function GuestWriteForm() {
                       <input
                         type="button"
                         value="방명록쓰기"
-
                         id="btn_guest_write_action"
                       />
                       &nbsp;
-
                       <input
                         type="button"
                         id="btn_guest_list_btn"
                         value="방명록목록"
                       />
-
                     </td>
                   </tr>
                 </tbody>

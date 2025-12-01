@@ -16,10 +16,12 @@ function GuestList() {
     console.log(">> useEffect");
     (async () => {
       const responseJsonObject = await guestApi.guestList();
-      console.log(responseJsonObject.data);
+      console.log(">>> mount",responseJsonObject.data);
       setGuest(responseJsonObject.data);
     })();
-
+   return ()=>{
+    console.log(">>> unmount");
+   }
   }, []);
 
   /*  
@@ -72,7 +74,7 @@ function GuestList() {
 
                   {guests.map((guest) => {
                     return (
-                      <tr className="guest_item">
+                      <tr className="guest_item" key={guest.guestNo}>
                         <td width="50" align="center" bgcolor="ffffff" height="20">
                            {guest.guestNo}
                         </td>
