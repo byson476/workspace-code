@@ -31,11 +31,20 @@ function GuestView() {
     })();
   },[guestNo]);
 
-
-
-
-
-
+/******************삭제함수**************/
+const guestRemoveAction=async()=>{
+  if(!window.confirm('삭제하시겠습니까?')){
+    return;
+  }
+  const responseJsonObject=await guestApi.guestRemoveAction(guestNo);
+  console.log(responseJsonObject);
+  if(responseJsonObject.status===1){
+    navigate('/guest_list');
+  }else{
+    alert('삭제실패');
+  }
+}
+/****************************************/
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -176,10 +185,10 @@ function GuestView() {
                       id="btn_guest_modify_form"
                       guest_no="1"
                     />
-                    &nbsp; <input type="button" value="삭제" />
+                    &nbsp; <input type="button" value="삭제" onClick={guestRemoveAction}/>
                     &nbsp;{" "}
                     <input type="button" value="목록" id="btn_guest_list" onClick={(e)=>{
-                      
+
                       navigate('/guest_list')
                     }} />
                   </td>
