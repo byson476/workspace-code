@@ -50,6 +50,7 @@ function GuestWriteForm() {
       guestForm.guestContent.focus();
       return;
     }
+    
   };
 
   return (
