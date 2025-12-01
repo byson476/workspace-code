@@ -6,7 +6,7 @@ function GuestModifyForm() {
   const navigate = useNavigate();
   const modifyFormRef = useRef();
   const [guest, setGuest] = useState({
-    guestNo: null,
+    guestNo: guestNo,
     guestName: "",
     guestEmail: "",
     guestHomepage: "",

@@ -26,7 +26,11 @@ export const guestWriteAction = async (sendJsonOject) => {
   return response.data;
 };
 
-export const guestModifyAction = async (sendJsonOject) => {};
+export const guestModifyAction = async (sendJsonOject) => {
+    const response=await axios.put(`${prefix}/${sendJsonOject.guestNo}`);
+    return response.data;
+
+};
 
 export const guestRemoveAction = async (guestNo) => {
   const response = await axios.delete(`${prefix}/${guestNo}`);
