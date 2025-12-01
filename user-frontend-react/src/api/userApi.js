@@ -55,9 +55,9 @@ export const userLoginAction=async(sendJsonObject)=>{
     const response= await fetch(`${BACKEND_SERVER}/user/login`,{
         method:'POST',
         headers:{
-            'Content-type':'application/json'
+            'Content-type':'application/x-www-form-urlencoded'
         },
-        body:JSON.stringify(sendJsonObject)
+        body:`userId=${sendJsonObject.userId}&password=${sendJsonObject.password}`
     });
     const resultJsonObject=await response.json();
     return resultJsonObject;
