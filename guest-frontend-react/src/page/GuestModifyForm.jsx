@@ -220,6 +220,7 @@ function GuestModifyForm() {
                       type="button"
                       value="수정"
                       id="btn_guest_modify_action"
+                      onClick={guestModifyAction}
                     />{" "}
                     &nbsp;{" "}
                     <input id="btn_guest_list" type="button" value="목록" />
