@@ -36,6 +36,19 @@ export const UserLoginFormPage = () => {
       return;
     }
     const responseJsonObject=await userApi.userLoginAction(user);
+    console.log("UserLoginFormPage response:",responseJsonObject);
+    switch(responseJsonObject.status){
+      case responseStatusCode.LOGIN_SUCCESS:
+          
+      break;
+
+      case responseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:
+        
+      break;
+      case responseStatusCode.LOGIN_FAIL_PASSWORD_MISMATCH_USER:
+       
+      break;
+    }
 
   }
   /************************************ */
