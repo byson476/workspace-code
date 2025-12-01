@@ -179,6 +179,7 @@ function GuestView() {
                     &nbsp; <input type="button" value="삭제" />
                     &nbsp;{" "}
                     <input type="button" value="목록" id="btn_guest_list" onClick={(e)=>{
+                      
                       navigate('/guest_list')
                     }} />
                   </td>
