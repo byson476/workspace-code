@@ -19,18 +19,11 @@ function GuestModifyForm() {
     (async () => {
       const responseJsonObject = await guestApi.guestView(guestNo);
       console.log(responseJsonObject);
-      if (responseJsonObject.status === 1) {
-        setGuest(responseJsonObject.data[0]);
-        console.log(responseJsonObject.data[0]);
-      } else {
-        alert(responseJsonObject.msg);
-        navigate("/guest_list");
-        return;
-      }
+      setGuest(responseJsonObject.data[0]);
     })();
   }, [guestNo]);
 
-  
+
   return (
     <table border="0" cellpadding="0" cellspacing="0">
       <tbody>
