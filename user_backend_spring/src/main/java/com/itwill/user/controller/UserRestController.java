@@ -70,7 +70,6 @@ public class UserRestController {
 		
 		userService.login(userId, password);
 		session.setAttribute("sUserId", userId);
-
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.LOGIN_SUCCESS);
 		response.setMessage(ResponseMessage.LOGIN_SUCCESS);
