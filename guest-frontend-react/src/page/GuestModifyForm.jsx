@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 
 function GuestModifyForm() {
   const { guestNo } = useParams();
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
   const [guest, setGuest] = useState({
     guestNo: 0,
@@ -22,7 +22,12 @@ function GuestModifyForm() {
       setGuest(responseJsonObject.data[0]);
     })();
   }, [guestNo]);
-
+  const onChangeGuestForm=(e)=>{
+    setGuest({
+      ...guest,
+      [e.target.name]:e.target.value
+    });
+  }
 
   return (
     <table border="0" cellpadding="0" cellspacing="0">
@@ -48,7 +53,7 @@ function GuestModifyForm() {
               <input
                 type="hidden"
                 name="guestNo"
-
+                value={guest.guestNo}
               />
               <table
                 border="0"
@@ -68,7 +73,7 @@ function GuestModifyForm() {
                       bgcolor="ffffff"
                       style={{ paddingLeft: "10px" }}
                     >
-                      1
+                      {guest.guestNo}
                     </td>
                   </tr>
                   <tr>
@@ -85,8 +90,8 @@ function GuestModifyForm() {
                         type="text"
                         style={{ width: "150px" }}
                         name="guestName"
-                        value="김경호"
-
+                        value={guest.guestName}
+                        onChange={onChangeGuestForm}
                       />
                     </td>
                   </tr>
