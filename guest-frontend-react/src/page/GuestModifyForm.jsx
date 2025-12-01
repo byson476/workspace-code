@@ -1,5 +1,36 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 function GuestModifyForm() {
+  const { guestNo } = useParams();
+  const navigate=useNavigate();
+
+  const [guest, setGuest] = useState({
+    guestNo: 0,
+    guestName: "",
+    guestEmail: "",
+    guestHomepage: "",
+    guestTitle: "",
+    guestDate: "",
+    guestContent: ""
+  });
+
+  useEffect(() => {
+    (async () => {
+      const responseJsonObject = await guestApi.guestView(guestNo);
+      console.log(responseJsonObject);
+      if (responseJsonObject.status === 1) {
+        setGuest(responseJsonObject.data[0]);
+        console.log(responseJsonObject.data[0]);
+      } else {
+        alert(responseJsonObject.msg);
+        navigate("/guest_list");
+        return;
+      }
+    })();
+  }, [guestNo]);
+
+  
   return (
     <table border="0" cellpadding="0" cellspacing="0">
       <tbody>
@@ -24,7 +55,7 @@ function GuestModifyForm() {
               <input
                 type="hidden"
                 name="guestNo"
-             
+
               />
               <table
                 border="0"
@@ -62,7 +93,7 @@ function GuestModifyForm() {
                         style={{ width: "150px" }}
                         name="guestName"
                         value="김경호"
-                     
+
                       />
                     </td>
                   </tr>
@@ -94,12 +125,12 @@ function GuestModifyForm() {
                       bgcolor="ffffff"
                       style={{ paddingLeft: "10px" }}
                     >
-                    <input
+                      <input
                         type="text"
                         style={{ width: "240px" }}
                         name="guestEmail"
                         value="guard@gmail.com"
-                    />
+                      />
                     </td>
                   </tr>
                   <tr>
@@ -117,7 +148,7 @@ function GuestModifyForm() {
                         style={{ width: "240px" }}
                         name="guestTitle"
                         value="오늘은 어린이날"
-                       
+
                       />
                     </td>
                   </tr>
@@ -137,7 +168,7 @@ function GuestModifyForm() {
                         rows="10"
                         name="guestContent"
                       >
-                       우리들세상
+                        우리들세상
                       </textarea>
                     </td>
                   </tr>
