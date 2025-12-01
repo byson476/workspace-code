@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-
+import * as userApi from "../api/userApi";
+import * as responseStatusCode from "../api/responseStatusCode";
+import * as responseMessage from "../api/responseMessage";
 export const UserLoginFormPage = () => {
   const loginFormRef=useRef();
   const [user, setUser] = useState({
@@ -33,7 +35,7 @@ export const UserLoginFormPage = () => {
       f.password.focus();
       return;
     }
-    
+    const responseJsonObject=await userApi.userLoginAction(user);
 
   }
   /************************************ */
