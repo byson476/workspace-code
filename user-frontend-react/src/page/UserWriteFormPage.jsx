@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 
 export const UserWriteFormPage = () => {
   const writeFormRef=useRef();
-  
+
   const [user, setUser] = useState({
     userId: "",
     password: "",
@@ -20,9 +20,10 @@ export const UserWriteFormPage = () => {
   }
  /***************회원가입************ */
  const userWriteAction=async()=>{
-  if(user.userId===''){
+  const f= writeFormRef.current;
+  if(f.userId.value===''){
     alert('사용자아이디를 입력하세요.');
-
+    f.userId.focus();
     return;
   }
  }
