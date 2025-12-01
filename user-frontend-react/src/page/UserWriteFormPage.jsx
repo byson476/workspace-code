@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 export const UserWriteFormPage = () => {
-  const writeFormRef=useRef();
+  const writeFormRef = useRef();
 
   const [user, setUser] = useState({
     userId: "",
@@ -10,7 +10,7 @@ export const UserWriteFormPage = () => {
     name: "",
     email: ""
   });
-  console.log(">>>",user);
+  console.log(">>>", user);
   const handleOnChangeUserWriteForm = (e) => {
     setUser({
       ...user,
@@ -18,16 +18,42 @@ export const UserWriteFormPage = () => {
     });
 
   }
- /***************회원가입************ */
- const userWriteAction=async()=>{
-  const f= writeFormRef.current;
-  if(f.userId.value===''){
-    alert('사용자아이디를 입력하세요.');
-    f.userId.focus();
-    return;
+  /***************회원가입************ */
+  const userWriteAction = async () => {
+    const f = writeFormRef.current;
+    if (f.userId.value === "") {
+      alert("사용자 아이디를 입력하세요");
+      f.userId.focus();
+      return;
+    }
+    if (f.password.value === "") {
+      alert("비밀번호를 입력하십시요.");
+      f.password.focus();
+      return;
+    }
+    if (f.password2.value === "") {
+      alert("비밀번호확인을 입력하십시요.");
+      f.password2.focus();
+      return;
+    }
+    if (f.name.value === "") {
+      alert("이름을 입력하십시요.");
+      f.name.focus();
+      return;
+    }
+    if (f.email.value === "") {
+      alert("이메일 주소를 입력하십시요.");
+      f.email.focus();
+      return;
+    }
+    if (f.password.value !== f.password2.value) {
+      alert("비밀번호와 비밀번호 확인은 일치하여야합니다.");
+      f.password.focus();
+      f.password.select();
+      return;
+    }
   }
- }
- /********************************** */
+  /********************************** */
   return (
     <table width="0" border="0" cellPadding="0" cellSpacing="0">
       <tbody>
