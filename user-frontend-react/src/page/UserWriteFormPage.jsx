@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export const UserWriteFormPage = () => {
+  const writeFormRef=useRef();
+  
   const [user, setUser] = useState({
     userId: "",
     password: "",
@@ -16,6 +18,15 @@ export const UserWriteFormPage = () => {
     });
 
   }
+ /***************회원가입************ */
+ const userWriteAction=async()=>{
+  if(user.userId===''){
+    alert('사용자아이디를 입력하세요.');
+
+    return;
+  }
+ }
+ /********************************** */
   return (
     <table width="0" border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -38,7 +49,7 @@ export const UserWriteFormPage = () => {
               </tbody>
             </table>
             {/* <!-- write Form  --> */}
-            <form name="f" method="post" >
+            <form ref={writeFormRef} >
               <table
                 border="0"
                 cellPadding="0"
@@ -155,11 +166,11 @@ export const UserWriteFormPage = () => {
                 <tr>
                   <td align="center">
                     <input
-
                       type="button"
                       id="btn_user_write_action"
                       value="회원 가입"
-                    />{" "}
+                      onClick={userWriteAction}
+                    />
                     &nbsp;
                   </td>
                 </tr>
