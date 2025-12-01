@@ -1,4 +1,7 @@
 import { useRef, useState } from "react";
+import * as userApi from "../api/userApi";
+import * as responseStatusCode from "../api/responseStatusCode";
+import * as responseMessage from "../api/responseMessage";
 
 export const UserWriteFormPage = () => {
   const writeFormRef = useRef();
@@ -52,7 +55,7 @@ export const UserWriteFormPage = () => {
       f.password.select();
       return;
     }
-    
+    user
 
   }
   /********************************** */
