@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
 function GuestWriteForm() {
   console.log(">> component update[GuestWriteForm]");
+  const writeFormRef=useRef();
   const navigate = useNavigate();
   const [guest,setGuest]=useState({
     guestNo:0,
@@ -23,7 +24,12 @@ function GuestWriteForm() {
      console.log('onChnage >>>>',guest);
   }
   const guestWriteAction=async(e)=>{
-    
+      const guestForm=writeFormRef.current;
+      if(guestForm.guestName.value===''){
+        alert('이름을 입력하십시요.');
+        guestForm.guestName.focus();
+        return;
+      }
   };
 
   return (
@@ -47,7 +53,7 @@ function GuestWriteForm() {
                   </tr>
                 </tbody>
               </table>
-              <form id="guest_write_form" name="f" method="post">
+              <form  ref={writeFormRef} id="guest_write_form" name="f" method="post">
                 <table
                   border="0"
                   cellPadding="0"
