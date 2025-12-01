@@ -18,8 +18,16 @@ export const guestView = async (guestNo) => {
 };
 
 export const guestWriteAction = async (sendJsonOject) => {
-
-
+    const response=await axios.post(
+        `${prefix}`,
+        sendJsonOject,
+        {
+            headers:{
+                'Content-type':'application/json'
+            }
+        }
+    );
+    return response.data;
 
 };
 

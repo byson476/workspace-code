@@ -1,13 +1,13 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import * as guestApi from "../api/guestApiAxios";
 
 function GuestWriteForm() {
   console.log(">> component update[GuestWriteForm]");
   const writeFormRef = useRef();
   const navigate = useNavigate();
   const [guest, setGuest] = useState({
-    guestNo: 0,
+    guestNo: null,
     guestName: "",
     guestEmail: "",
     guestHomepage: "",
@@ -50,6 +50,10 @@ function GuestWriteForm() {
       guestForm.guestContent.focus();
       return;
     }
+    const responseJsonObject = await guestApi.guestWriteAction(guest);
+    console.log(responseJsonObject);
+
+    navigate(`/guest_view/${responseJsonObject.data[0].guestNo}`);
     
   };
 
