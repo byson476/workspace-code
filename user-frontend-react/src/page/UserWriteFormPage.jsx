@@ -61,7 +61,7 @@ export const UserWriteFormPage = () => {
     console.log(">>> UserWriteFormPage response:",responseJsonObject);
     switch(responseJsonObject.status){
       case responseStatusCode.CREATED_USER:
-        
+        navigate(`/user_login_form`);
         break;
       case responseStatusCode.CREATE_FAIL_EXISTED_USER:
         setIdMessage(responseMessage.CREATE_FAIL_EXISTED_USER);
