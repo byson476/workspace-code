@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 function Navigation() {
   return (
@@ -9,10 +10,10 @@ function Navigation() {
         <ul>
           {/* 로그인전 */}
           <li>
-            <a href="/user_login_form">로그인</a>
+            <Link to={`/user_login_form`}>로그인</Link>
           </li>
           <li>
-            <a href="/user_write_form">회원가입</a>
+            <Link to={`/user_write_form`}>회원가입</Link>
           </li>
           {/*   로그인후 
           <li>

@@ -6,6 +6,8 @@ import Navigation from "./layout/Navigation";
 import Footer from "./layout/Footer"
 import { Route, Routes } from "react-router-dom";
 import {UserMainPage} from "./page/UserMainPage"
+import {UserWriteFormPage} from "./page/UserWriteFormPage"
+import {UserLoginFormPage} from "./page/UserLoginFormPage"
 function App() {
   userApi.userLoginCheck()
   return (
@@ -22,6 +24,8 @@ function App() {
           <Routes>
             <Route path="/" element={<UserMainPage/>}/>
             <Route path="/user_main" element={<UserMainPage/>}/>
+            <Route path="/user_write_form" element={<UserWriteFormPage/>}/>
+            <Route path="/user_login_form" element={<UserLoginFormPage/>}/>
           </Routes>
           {/* UserContent.jsx end */}
         </div>

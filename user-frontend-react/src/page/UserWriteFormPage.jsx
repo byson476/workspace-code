@@ -47,7 +47,7 @@ export const UserWriteFormPage = () => {
                         name="userId"
                        
                       />
-                      &nbsp;&nbsp;<font color="red">{message.id}</font>
+                      &nbsp;&nbsp;<font color="red"></font>
                     </td>
                   </tr>
                   <tr>
