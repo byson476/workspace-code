@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
+import * as guestApi from "../api/guestApiAxios"
 function GuestModifyForm() {
   const { guestNo } = useParams();
   const navigate = useNavigate();
@@ -109,7 +109,8 @@ function GuestModifyForm() {
                         type="text"
                         style={{ width: "150px" }}
                         name="guestHomepage"
-                        value="www.google.com"
+                        value={guest.guestHomepage}
+                        onChange={onChangeGuestForm}
                       />
                     </td>
                   </tr>
@@ -127,7 +128,8 @@ function GuestModifyForm() {
                         type="text"
                         style={{ width: "240px" }}
                         name="guestEmail"
-                        value="guard@gmail.com"
+                        value={guest.guestEmail}
+                        onChange={onChangeGuestForm}
                       />
                     </td>
                   </tr>
@@ -145,7 +147,8 @@ function GuestModifyForm() {
                         type="text"
                         style={{ width: "240px" }}
                         name="guestTitle"
-                        value="오늘은 어린이날"
+                        value={guest.guestTitle}
+                        onChange={onChangeGuestForm}
 
                       />
                     </td>
@@ -165,6 +168,8 @@ function GuestModifyForm() {
                         style={{ width: "240px" }}
                         rows="10"
                         name="guestContent"
+                        value={guest.guestContent}
+                        onChange={onChangeGuestForm}
                       >
                         우리들세상
                       </textarea>
