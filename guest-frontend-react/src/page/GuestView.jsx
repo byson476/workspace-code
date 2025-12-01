@@ -184,6 +184,9 @@ const guestRemoveAction=async()=>{
                       value="수정"
                       id="btn_guest_modify_form"
                       guest_no="1"
+                      onClick={()=>{
+                        navigate(`/guest_modify_form/${guestNo}`)
+                      }}
                     />
                     &nbsp; <input type="button" value="삭제" onClick={guestRemoveAction}/>
                     &nbsp;{" "}
