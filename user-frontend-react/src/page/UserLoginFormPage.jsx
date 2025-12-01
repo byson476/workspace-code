@@ -63,7 +63,7 @@ export const UserLoginFormPage = () => {
                         style={{ width: 150 }}
                         name="userId"
                         value={user.userId}
-
+                        onChange={handleOnChangeLoginForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red" id="idMessage">
@@ -86,6 +86,7 @@ export const UserLoginFormPage = () => {
                         style={{ width: 150 }}
                         name="password"
                         value={user.password}
+                        onChange={handleOnChangeLoginForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red" id="passwordMessage">
