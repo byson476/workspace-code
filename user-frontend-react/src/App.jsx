@@ -21,6 +21,7 @@ function App() {
           {/* UserContent.jsx start */}
           <Routes>
             <Route path="/" element={<UserMainPage/>}/>
+            <Route path="/user_main" element={<UserMainPage/>}/>
           </Routes>
           {/* UserContent.jsx end */}
         </div>
