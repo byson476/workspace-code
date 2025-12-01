@@ -4,33 +4,33 @@ import { useNavigate } from "react-router-dom";
 
 function GuestWriteForm() {
   console.log(">> component update[GuestWriteForm]");
-  const writeFormRef=useRef();
+  const writeFormRef = useRef();
   const navigate = useNavigate();
-  const [guest,setGuest]=useState({
-    guestNo:0,
-    guestName:"",
-    guestEmail:"",
-    guestHomepage:"",
-    guestTitle:"",
-    guestDate:"",
-    guestContent:""
+  const [guest, setGuest] = useState({
+    guestNo: 0,
+    guestName: "",
+    guestEmail: "",
+    guestHomepage: "",
+    guestTitle: "",
+    guestDate: "",
+    guestContent: ""
   });
   console.log(guest);
-  const onChangeGuestForm=(e)=>{
-     setGuest({
+  const onChangeGuestForm = (e) => {
+    setGuest({
       ...guest,
-      [e.target.name]:e.target.value
-     });
-     console.log('onChnage >>>>',guest);
+      [e.target.name]: e.target.value
+    });
+    console.log('onChnage >>>>', guest);
   }
-  const guestWriteAction=async(e)=>{
-      const guestForm=writeFormRef.current;
-      if(guestForm.guestName.value===''){
-        alert('이름을 입력하십시요.');
-        guestForm.guestName.focus();
-        return;
-      }
-       if (guestForm.guestEmail.value == "") {
+  const guestWriteAction = async (e) => {
+    const guestForm = writeFormRef.current;
+    if (guestForm.guestName.value === '') {
+      alert('이름을 입력하십시요.');
+      guestForm.guestName.focus();
+      return;
+    }
+    if (guestForm.guestEmail.value == "") {
       alert("이메일을 입력하십시요.");
       guestForm.guestEmail.focus();
       return;
@@ -73,7 +73,7 @@ function GuestWriteForm() {
                   </tr>
                 </tbody>
               </table>
-              <form  ref={writeFormRef} id="guest_write_form" name="f" method="post">
+              <form ref={writeFormRef} id="guest_write_form" name="f" method="post">
                 <table
                   border="0"
                   cellPadding="0"
@@ -223,7 +223,7 @@ function GuestWriteForm() {
                         type="button"
                         id="btn_guest_list_btn"
                         value="방명록목록"
-                        onClick={()=>{
+                        onClick={() => {
                           navigate('/guest_list')
                         }}
                       />
