@@ -12,7 +12,7 @@ function App(){
 }
 ```
 
-## 2️⃣ 2. App.jsx 컴포넌트에서 Provider로 공급할값 상태유지하기
+## 2️⃣ App.jsx 컴포넌트에서 Provider로 공급할값 상태유지하기
 
 App.jsx
 
@@ -33,7 +33,7 @@ export default function App() {
 export default App;
 ```
 
-## 2️⃣ 2. App.jsx 모든컴포넌트에 Provider로 값 공급하기 [Context객체.Provider태그]
+## 3️⃣ App.jsx 모든컴포넌트에 Provider로 값 공급하기 [Context객체.Provider태그]
 
 App.jsx
 
@@ -56,7 +56,7 @@ export default function App() {
 export default App;
 ```
 
-## 3️⃣ 하위 컴포넌트에서 useContext로 사용하기
+## 4️⃣ 하위 컴포넌트에서 useContext로 사용하기
 
 Navigation.jsx
 
@@ -91,7 +91,7 @@ export default function Navigation() {
 
 ---
 
-## 🔍 정리
+## 5️⃣ 정리
 
 | 단계 | 설명                                            |
 | ---- | ----------------------------------------------- |
