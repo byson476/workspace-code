@@ -27,7 +27,15 @@ export const guestWriteAction = async (sendJsonOject) => {
 };
 
 export const guestModifyAction = async (sendJsonOject) => {
-    const response=await axios.put(`${prefix}/${sendJsonOject.guestNo}`);
+    const response=await axios.put(
+            `${prefix}/${sendJsonOject.guestNo}`,
+            sendJsonOject,
+            {
+                headers:{
+                    "Content-Type":"application/json"
+                }
+            }
+        );
     return response.data;
 
 };
