@@ -2,10 +2,12 @@ import { useRef, useState } from "react";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
 import * as responseMessage from "../api/responseMessage";
+import { useNavigate } from "react-router-dom";
 
 export const UserWriteFormPage = () => {
+  const navigate=useNavigate();
   const writeFormRef = useRef();
-
+  const [idMessage,setIdMessage] = useState('');
   const [user, setUser] = useState({
     userId: "",
     password: "",
@@ -55,7 +57,16 @@ export const UserWriteFormPage = () => {
       f.password.select();
       return;
     }
-    user
+    const responseJsonObject=await userApi.userWriteAction(user);
+    console.log(">>> UserWriteFormPage response:",responseJsonObject);
+    switch(responseJsonObject.status){
+      case responseStatusCode.CREATED_USER:
+        
+        break;
+      case responseStatusCode.CREATE_FAIL_EXISTED_USER:
+        setIdMessage(responseMessage.CREATE_FAIL_EXISTED_USER);
+        break;  
+    }
 
   }
   /********************************** */
@@ -107,7 +118,7 @@ export const UserWriteFormPage = () => {
                         value={user.userId}
                         onChange={handleOnChangeUserWriteForm}
                       />
-                      &nbsp;&nbsp;<font color="red"></font>
+                      &nbsp;&nbsp;<font color="red">{idMessage}</font>
                     </td>
                   </tr>
                   <tr>

@@ -38,7 +38,7 @@ DELETE 	/user/{userId} 			- Delete the user with {userId}
 */
 @CrossOrigin(origins = "*") 
 @RestController
-@RequestMapping("/user/")
+@RequestMapping("/user")
 public class UserRestController {
 	private final UserService userService;
 	
