@@ -1,5 +1,5 @@
 //const BACKEND_SERVER='http://localhost:8080';
-const BACKEND_SERVER='';
+const BACKEND_SERVER='/api';
 export const userDeleteAction=async(userId)=>{
 	const response= await fetch(`${BACKEND_SERVER}/user/${userId}`,
     {
