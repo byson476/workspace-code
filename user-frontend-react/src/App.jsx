@@ -9,12 +9,17 @@ import {UserMainPage} from "./page/UserMainPage"
 import {UserWriteFormPage} from "./page/UserWriteFormPage"
 import {UserLoginFormPage} from "./page/UserLoginFormPage"
 import React from "react";
-/***초기값이{} 인 Context객체생성후  export */
+/***1.초기값이{} 인 Context객체생성후  export */
 export const UserGlobalCommonContext = React.createContext({});
 function App() {
-  userApi.userLoginCheck()
+   
+
+
   return (
     <>
+     {/*
+     2. Context객체.Provider태그로 App.jsx모든컴포넌트 포함시킴 
+    */}
       {/* Header.jsx start */}
       <Header />
       {/* Header.jsx end */}
