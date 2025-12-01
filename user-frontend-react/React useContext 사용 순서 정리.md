@@ -58,10 +58,12 @@ export default App;
 
 ## 3️⃣ 하위 컴포넌트에서 useContext로 사용하기
 
+Navigation.jsx
+
 ```javascript
 import { UserGlobalCommonContext } from "../App";
 
-export default function Home() {
+export default function Navigation() {
   const [loginStatus, setLoginStatus] = useContext(UserGlobalCommonContext);
 
   return (
