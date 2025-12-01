@@ -22,7 +22,9 @@ function GuestWriteForm() {
      });
      console.log('onChnage >>>>',guest);
   }
-
+  const guestWriteAction=async(e)=>{
+    
+  };
 
   return (
     <>
@@ -188,7 +190,7 @@ function GuestWriteForm() {
                         type="button"
                         value="방명록쓰기"
                         id="btn_guest_write_action"
-
+                        onClick={guestWriteAction}
                       />
                       &nbsp;
                       <input
