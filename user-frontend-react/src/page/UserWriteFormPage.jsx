@@ -1,5 +1,21 @@
+import { useState } from "react";
 
 export const UserWriteFormPage = () => {
+  const [user, setUser] = useState({
+    userId: "",
+    password: "",
+    password2: "",
+    name: "",
+    email: ""
+  });
+  console.log(">>>",user);
+  const handleOnChangeUserWriteForm = (e) => {
+    setUser({
+      ...user,
+      [e.target.name]: e.target.value
+    });
+
+  }
   return (
     <table width="0" border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -45,7 +61,8 @@ export const UserWriteFormPage = () => {
                         type="text"
                         style={{ width: "150px" }}
                         name="userId"
-                       
+                        value={user.userId}
+                        onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;<font color="red"></font>
                     </td>
@@ -64,7 +81,9 @@ export const UserWriteFormPage = () => {
                         type="password"
                         style={{ width: "150px" }}
                         name="password"
-                      
+                        value={user.password}
+                        onChange={handleOnChangeUserWriteForm}
+
                       />
                     </td>
                   </tr>
@@ -82,7 +101,9 @@ export const UserWriteFormPage = () => {
                         type="password"
                         style={{ width: "150px" }}
                         name="password2"
-                      
+                        value={user.password2}
+                        onChange={handleOnChangeUserWriteForm}
+
                       />
                     </td>
                   </tr>
@@ -100,7 +121,8 @@ export const UserWriteFormPage = () => {
                         type="text"
                         style={{ width: "150px" }}
                         name="name"
-                    
+                        value={user.name}
+                        onChange={handleOnChangeUserWriteForm}
                       />
                     </td>
                   </tr>
@@ -118,7 +140,8 @@ export const UserWriteFormPage = () => {
                         type="text"
                         style={{ width: "150px" }}
                         name="email"
-                       
+                        value={user.email}
+                        onChange={handleOnChangeUserWriteForm}
                       />
                     </td>
                   </tr>
@@ -132,7 +155,7 @@ export const UserWriteFormPage = () => {
                 <tr>
                   <td align="center">
                     <input
-                    
+
                       type="button"
                       id="btn_user_write_action"
                       value="회원 가입"
