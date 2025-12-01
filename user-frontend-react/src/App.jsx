@@ -8,15 +8,22 @@ import { Route, Routes } from "react-router-dom";
 import {UserMainPage} from "./page/UserMainPage"
 import {UserWriteFormPage} from "./page/UserWriteFormPage"
 import {UserLoginFormPage} from "./page/UserLoginFormPage"
-import React from "react";
-/***1.초기값이{} 인 Context객체생성후  export */
-export const UserGlobalCommonContext = React.createContext({});
+import React, { useState } from "react";
+/***1.초기값이[] 인 Context객체생성후  export */
+export const UserGlobalCommonContext = React.createContext([]);
 function App() {
+   const [loginStatus, setLoginStatus] = useState(
+    {
+      isLogin: false,
+      loginUser: {}
+    }
+  );
   return (
     <>
      {/*
      2. Context객체.Provider태그로 App.jsx모든컴포넌트 포함시킴 
     */}
+      <UserGlobalCommonContext.Provider value={[loginStatus,setLoginStatus]}>
       {/* Header.jsx start */}
       <Header />
       {/* Header.jsx end */}
@@ -38,6 +45,7 @@ function App() {
       {/* Footer.jsx start */}
       <Footer />
       {/* Footer.jsx end */}
+      </UserGlobalCommonContext.Provider>
     </>
   );
 }

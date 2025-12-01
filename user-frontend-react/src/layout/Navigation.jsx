@@ -1,33 +1,49 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { Link } from 'react-router-dom'
-
+import {UserGlobalCommonContext} from "../App"
 function Navigation() {
+  const [loginStatus,setLoginStatus]=useContext(UserGlobalCommonContext);
+  console.log(">>> Navigation.jsx update")
+  console.log(">>> Navigation loginStatus:", loginStatus);
   return (
-       <div id="navigation">
-        <p>
-          <strong>메뉴</strong>
-        </p>
-        <ul>
-          {/* 로그인전 */}
-          <li>
-            <Link to={`/user_login_form`}>로그인</Link>
-          </li>
-          <li>
-            <Link to={`/user_write_form`}>회원가입</Link>
-          </li>
-          {/*   로그인후 
-          <li>
-            <a href="/user_view/guard1">guard1 님</a>
-          </li>
-          <li>
-            <a href="/user_view/guard1">내정보</a>
-          </li>
-          <li>
-            <a href="/">로그아웃</a>
-          </li>
-          */}
-        </ul>
-      </div>
+         <div id="navigation">
+            <p>
+                <strong>메뉴</strong>
+            </p>
+            <ul>
+                {!loginStatus.isLogin ? (
+                    <>
+                        {/* 로그인전 start*/}
+                        <li>
+
+                            <Link to={"/user_login_form"}>로그인</Link>
+                        </li>
+                        <li>
+                            <Link to="/user_write_form">회원가입</Link>
+                        </li>
+                        {/* 로그인전 end */}
+                    </>
+                ) : (
+                    <>
+                        {/*로그인후 start */}
+                        < li >
+                            <Link to={""}>{loginStatus.loginUser.userId} 님</Link>
+                        </li>
+                        <li>
+                            <Link to={`/user_view/${loginStatus.loginUser.userId}`}>내정보</Link>
+                        </li>
+                        <li>
+                            <Link to={''}>로그아웃</Link>
+                        </li>
+                        {/*로그인후 end */}
+                    </>
+                )
+                }
+                <li>
+                    <a href="http://localhost:8080/swagger-ui/index.html">swagger</a>
+                </li>
+            </ul>
+        </div >
   )
 }
 

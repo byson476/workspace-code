@@ -1,12 +1,12 @@
 import { useContext, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
 import * as responseMessage from "../api/responseMessage";
 import {UserGlobalCommonContext} from "../App";
 export const UserLoginFormPage = () => {
-  const {loginStatus,setLoginStatus} = useContext(UserGlobalCommonContext);
-
+  const [loginStatus,setLoginStatus] = useContext(UserGlobalCommonContext);
+  const navigate=useNavigate();
   const loginFormRef=useRef();
   const [user, setUser] = useState({
     userId: "",
@@ -46,7 +46,7 @@ export const UserLoginFormPage = () => {
             isLogin:true,
             loginUser:responseJsonObject.data
           });
-          Navigate("/user_main");
+          navigate("/user_main");
       break;
 
       case responseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:
