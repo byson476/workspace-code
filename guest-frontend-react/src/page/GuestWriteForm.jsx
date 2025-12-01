@@ -13,7 +13,13 @@ function GuestWriteForm() {
     guestContent:""
   });
   console.log(guest);
-
+  const onChangeGuestForm=(e)=>{
+     setGuest({
+      ...guest,
+      [e.target.name]:e.target.value
+     });
+     console.log('onChnage >>>>',guest);
+  }
 
 
   return (
@@ -66,13 +72,7 @@ function GuestWriteForm() {
                           style={{ width: 150 }}
                           name="guestName"
                           value={guest.guestName}
-                          onChange={(e)=>{
-                            setGuest({
-                              ...guest,
-                              guestName:e.target.value
-                            });
-
-                          }}
+                          onChange={onChangeGuestForm}
                         />
                       </td>
                     </tr>
@@ -97,6 +97,7 @@ function GuestWriteForm() {
                           style={{ width: 150 }}
                           name="guestEmail"
                           value={guest.guestEmail}
+                          onChange={onChangeGuestForm}
                         />
                       </td>
                     </tr>
@@ -120,6 +121,7 @@ function GuestWriteForm() {
                           style={{ width: 150 }}
                           name="guestHomepage"
                           value={guest.guestHomepage}
+                          onChange={onChangeGuestForm}
                         />
                       </td>
                     </tr>
@@ -143,6 +145,7 @@ function GuestWriteForm() {
                           style={{ width: 240 }}
                           name="guestTitle"
                           value={guest.guestTitle}
+                          onChange={onChangeGuestForm}
                         />
                       </td>
                     </tr>
@@ -167,6 +170,7 @@ function GuestWriteForm() {
                           rows="10"
                           name="guestContent"
                           value={guest.guestContent}
+                          onChange={onChangeGuestForm}
                         ></textarea>
                       </td>
                     </tr>
