@@ -22,7 +22,17 @@ export const UserLoginFormPage = () => {
   }
   /*****************로그인************* */
   const userLoginAction=async()=>{
-
+    const f = loginFormRef.current;
+    if(f.userId.value===''){
+      alert('사용자아이디를 입력하세요');
+      f.userId.focus();
+      return;
+    }
+    if(f.password.value===''){
+      alert('비밀번호를 입력하세요');
+      f.password.focus();
+      return;
+    }
 
 
   }
