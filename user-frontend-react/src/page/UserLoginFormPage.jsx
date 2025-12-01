@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export const UserLoginFormPage = () => {
  
   return (
@@ -88,12 +90,12 @@ export const UserLoginFormPage = () => {
                      
                     />{" "}
                     &nbsp;
+                    <Link to={`/user_write_form`}>
                     <input
                       type="button"
                       value="회원가입폼"
-                      id="btn_user_write_form"
-                      data-navigate="#/user_write_form"
-                    />
+                      />
+                    </Link>
                   </td>
                 </tr>
               </tbody>
