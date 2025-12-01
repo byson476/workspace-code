@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 export const UserLoginFormPage = () => {
+  const loginFormRef=useRef();
   const [user, setUser] = useState({
     userId: "",
     password: "",
@@ -19,7 +20,13 @@ export const UserLoginFormPage = () => {
       [e.target.name]:e.target.value
     })
   }
+  /*****************로그인************* */
+  const userLoginAction=async()=>{
 
+
+
+  }
+  /************************************ */
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -40,7 +47,7 @@ export const UserLoginFormPage = () => {
                 </tr>
               </tbody>
             </table>
-            <form name="f" method="post" >
+            <form ref={loginFormRef} name="f" method="post" >
               <table
                 border="0"
                 cellPadding="0"
@@ -105,7 +112,7 @@ export const UserLoginFormPage = () => {
                     <input
                       type="button"
                       value="로그인"
-
+                      onClick={userLoginAction}
                     />
                     &nbsp;
                     <Link to={`/user_write_form`}>
