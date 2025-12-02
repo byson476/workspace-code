@@ -6,9 +6,6 @@ import * as responseMessage from "../api/responseMessage";
 import { UserGlobalCommonContext } from '../App';
 export const UserLoginFormPage = () => {
   const [loginStatus, setLoginStatus] = useContext(UserGlobalCommonContext);
-
-
-
   const navigate = useNavigate();
   const loginFormRef = useRef();
   const [user, setUser] = useState({
@@ -53,10 +50,14 @@ export const UserLoginFormPage = () => {
         break;
 
       case responseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:
-
+        setMessage({
+          id:responseJsonObject.message
+        });
         break;
       case responseStatusCode.LOGIN_FAIL_PASSWORD_MISMATCH_USER:
-
+        setMessage({
+          password:responseJsonObject.message
+        })
         break;
     }
 
