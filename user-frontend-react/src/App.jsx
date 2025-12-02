@@ -12,13 +12,17 @@ import React, { useState } from "react";
 /***1.초기값이[] 인 Context객체생성후  export */
 export const UserGlobalCommonContext = React.createContext([]);
 function App() {
+  const [loginStatus,setLoginStatus]=useState({
+    isLogin:false,
+    loginUser:{}
+  }); 
 
   return (
     <>
       {/*
      2. Context객체.Provider태그로 App.jsx모든컴포넌트 포함시킴 
     */}
-      <UserGlobalCommonContext.Provider>
+      <UserGlobalCommonContext.Provider value={[loginStatus,setLoginStatus]} >
         {/* Header.jsx start */}
         <Header />
         {/* Header.jsx end */}
