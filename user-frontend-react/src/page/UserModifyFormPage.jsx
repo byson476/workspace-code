@@ -77,6 +77,28 @@ export const UserModifyFormPage = () => {
       f.password.select();
       return;
     }
+    fetch(`/api/user/${user.userId}`, {
+      method: 'PUT',
+      headers: {
+        "Content-type": "application/json"
+      },
+      body: JSON.stringify(user)
+    }).then((response) => {
+      return response.json();
+    }).then((responseJsonObject) => {
+      switch (responseJsonObject.status) {
+        case responseStatusCode.UPDATE_USER:
+          navigate(`/user_view/${responseJsonObject.data.userId}`)
+          break;
+        case responseStatusCode.UNAUTHORIZED_USER:
+          alert(responseJsonObject.message);
+          
+          break;
+
+      }
+
+    });
+
   }
   /**************************************************** */
   return (
