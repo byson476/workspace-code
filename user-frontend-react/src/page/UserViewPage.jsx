@@ -26,6 +26,10 @@ export const UserViewPage = () => {
       }
     })()
   },[]);
+  const userDeleteAction=()=>{
+    alert('>>>> delete action');
+  }
+
 
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
@@ -102,7 +106,7 @@ export const UserViewPage = () => {
                     <input
                       type="button"
                       value="탈퇴"
-                      onClick={alert('탈퇴')}
+                      onClick={userDeleteAction}
                     />
                     &nbsp;
                   </td>

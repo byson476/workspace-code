@@ -10,6 +10,7 @@ import { UserWriteFormPage } from "./page/UserWriteFormPage"
 import { UserLoginFormPage } from "./page/UserLoginFormPage"
 import { UserViewPage } from "./page/UserViewPage"
 import { UserNonPage } from "./page/UserNonePage"
+import { UserModifyFormPage } from "./page/UserModifyFormPage"
 import React, { useEffect, useState } from "react";
 import * as responseStatusCode from "./api/responseStatusCode" ;
 /***1.초기값이[] 인 Context객체생성후  export */
@@ -57,6 +58,7 @@ function App() {
               <Route path="/user_write_form" element={<UserWriteFormPage />} />
               <Route path="/user_login_form" element={<UserLoginFormPage />} />
               <Route path="/user_view/:userId" element={(loginStatus.isLogin)?<UserViewPage/>:<UserMainPage/>} />
+              <Route path="/user_modify_form/:userId" element={(loginStatus.isLogin)?<UserModifyFormPage/>:<UserMainPage/>} />
               <Route path="*" element={<UserNonPage/>}/>
             </Routes>
             {/* UserContent.jsx end */}
