@@ -90,7 +90,7 @@ POST /login
 
 ---
 
-## 📌 Security 설정 핵심 코드 예시
+## 📌 Security 설정 코드 
 
 ```java
 http.formLogin(form -> form
@@ -116,15 +116,5 @@ http.formLogin(form -> form
 
 ---
 
-## 🚀 확장 가능 기능
 
-| 기능 | 설명 |
-|------|------|
-| JWT 로그인 전환 | API 보안 강화 |
-| 예외별 메시지 처리 | FailureHandler 커스터마이징 |
-| Role 기반 리다이렉트 | SuccessHandler 커스터마이징 |
-| Swagger에서 로그인 테스트 | REST 로그인 API 추가 |
 
----
-
-이 자료는 교육 및 사내 문서에 바로 활용할 수 있도록 구성하였습니다.
