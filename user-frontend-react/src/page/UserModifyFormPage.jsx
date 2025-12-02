@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
 export const UserModifyFormPage = () => {
+  const modifyFormRef=useRef();
   const navigate=useNavigate();
   const { userId } = useParams();
   const [user, setUser] = useState({
@@ -46,7 +47,11 @@ export const UserModifyFormPage = () => {
       [e.target.name]: e.target.value
     });
   }
+  /*****************사용자수정************************* */
+  const userModifyAction=()=>{
 
+  }
+  /**************************************************** */
   return (
     <table width="0" border="0" cellPadding="0" cellSpacing="0">
       <tbody>
@@ -69,7 +74,7 @@ export const UserModifyFormPage = () => {
               </tbody>
             </table>
             {/* <!-- write Form  --> */}
-            <form name="f" method="post" >
+            <form ref={modifyFormRef} >
               <table
                 border="0"
                 cellPadding="0"
@@ -179,7 +184,7 @@ export const UserModifyFormPage = () => {
                     <input
                       type="button"
                       value="수정"
-
+                      onClick={userModifyAction}
                     />
                     &nbsp;
                   </td>
