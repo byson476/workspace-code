@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-
+import { useNavigate, useParams } from "react-router-dom";
+import * as userApi from "../api/userApi";
+import * as responseStatusCode from "../api/responseStatusCode";
 export const UserModifyFormPage = () => {
+  const navigate=useNavigate();
   const { userId } = useParams();
   const [user, setUser] = useState({
     userId: '',
@@ -11,10 +13,33 @@ export const UserModifyFormPage = () => {
     email: ''
   });
 
- useEffect(()=>{
-  
- },[]);
+  useEffect(() => {
+    userApi.userView(userId).then((responseJsonObject) => {
+      switch (responseJsonObject.status) {
+        case responseStatusCode.READ_USER:
+          setUser({
+             ...responseJsonObject.data,
+             password2:responseJsonObject.data.password
+          });
+          break;
+        case responseStatusCode.UNAUTHORIZED_USER:
+          alert(responseJsonObject.message);
+          navigate(`/user_main`)
+          break;
+      }
 
+    });
+
+  }, []);
+  /*
+   useEffect(()=>{
+      (async()=>{
+       const responseJsonObject=await userApi.userView(userId);
+       console.log(responseJsonObject);
+      })();
+     
+   },[]);
+  */
   const onChangeUserModifyForm = (e) => {
     setUser({
       ...user,
