@@ -70,10 +70,12 @@ public class UserRestController {
 		
 		userService.login(userId, password);
 		session.setAttribute("sUserId", userId);
+		UserDto loginUser=userService.findUser(userId);
+				
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.LOGIN_SUCCESS);
 		response.setMessage(ResponseMessage.LOGIN_SUCCESS);
-		response.setData(new UserDto(userId, password, "",""));
+		response.setData(loginUser);
 		return ResponseEntity.status(HttpStatus.OK).body(response);
 	}
 

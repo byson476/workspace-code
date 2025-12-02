@@ -1,11 +1,18 @@
 import React, { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { UserGlobalCommonContext } from "../App"
+import * as userApi from "../api/userApi";
 function Navigation() {
     const [loginStatus, setLoginStatus] = useContext(UserGlobalCommonContext);
     console.log(">>> Navigation.jsx update");
     console.log(">>> Navigation.jsx loginStatus:", loginStatus);
-
+    const userLogoutAction=async()=>{
+        const responseJsonObject = await userApi.userLogoutAction();
+        setLoginStatus({
+            isLogin:false,
+            loginUser:{}
+        });
+    }
     return (
         <div id="navigation">
             <p>
@@ -28,13 +35,13 @@ function Navigation() {
                         <>
                             {/*로그인후 start */}
                             <li>
-                                <Link to={``}>guard1 님</Link>
+                                <Link to={``}>{loginStatus.loginUser.name} 님</Link>
                             </li>
                             <li>
-                                <Link to={`/user_view/guard1`}>내정보</Link>
+                                <Link to={`/user_view/${loginStatus.loginUser.userId}`}>내정보</Link>
                             </li>
                             <li>
-                                <Link to={``}>로그아웃</Link>
+                                <Link to={``} onClick={userLogoutAction}>로그아웃</Link>
                             </li>
                             {/*로그인후 end */}
                         </>
