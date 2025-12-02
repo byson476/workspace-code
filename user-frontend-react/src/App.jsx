@@ -27,8 +27,6 @@ function App() {
         loginUser:responseJsonObject.data
       });
     })();
-
-
   },[]);
 
 
