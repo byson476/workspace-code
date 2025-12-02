@@ -4,7 +4,7 @@ export const UserNonPage = () => {
       alt="에러이미지"
       width="540px"
       height="350px"
-      style={{ margin: "10px",opacity:0.2 }}
+      style={{ margin: "10px",opacity:0.5 }}
     />
   );
 };
