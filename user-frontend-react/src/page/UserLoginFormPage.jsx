@@ -3,9 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
 import * as responseMessage from "../api/responseMessage";
-import {UserGlobalCommonContext} from "../App";
+
 export const UserLoginFormPage = () => {
-  const [loginStatus,setLoginStatus] = useContext(UserGlobalCommonContext);
+  
   const navigate=useNavigate();
   const loginFormRef=useRef();
   const [user, setUser] = useState({
@@ -42,11 +42,8 @@ export const UserLoginFormPage = () => {
     console.log("UserLoginFormPage response:",responseJsonObject);
     switch(responseJsonObject.status){
       case responseStatusCode.LOGIN_SUCCESS:
-          setLoginStatus({
-            isLogin:true,
-            loginUser:responseJsonObject.data
-          });
-          navigate("/user_main");
+          
+          //navigate("/user_main");
       break;
 
       case responseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:

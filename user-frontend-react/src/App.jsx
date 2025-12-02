@@ -22,7 +22,7 @@ function App() {
       {/*
      2. Context객체.Provider태그로 App.jsx모든컴포넌트 포함시킴 
     */}
-      <UserGlobalCommonContext.Provider value={[/>-loginStatus,setLoginStatus]} >
+      <UserGlobalCommonContext.Provider value={[loginStatus,setLoginStatus]} >
         {/* Header.jsx start */}
         <Header />
         {/* Header.jsx end */}
