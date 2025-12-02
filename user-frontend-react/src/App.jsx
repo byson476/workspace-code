@@ -23,7 +23,7 @@ function App() {
       const responseJsonObject=await userApi.userLoginCheck();
       console.log("userApi.userLoginCheck:"+responseJsonObject);
       setLoginStatus({
-        isLogin:responseJsonObject.status===responseStatusCode.LOGIN_SUCCESS,
+        isLogin:responseJsonObject.status===responseStatusCode.LOGIN_CHECK_SUCCESS_USER,
         
       });
     })();
