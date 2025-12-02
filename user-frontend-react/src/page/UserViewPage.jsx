@@ -2,6 +2,8 @@ import { useParams } from "react-router-dom";
 
 export const UserViewPage = () => {
   const {userId}=useParams();
+
+  
  return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
