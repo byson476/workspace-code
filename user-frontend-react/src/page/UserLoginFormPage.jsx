@@ -3,14 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
 import * as responseMessage from "../api/responseMessage";
-import {UserGlobalCommonContext} from '../App';
+import { UserGlobalCommonContext } from '../App';
 export const UserLoginFormPage = () => {
-  const [loginStatus,setLoginStatus]=useContext(UserGlobalCommonContext);
-  
+  const [loginStatus, setLoginStatus] = useContext(UserGlobalCommonContext);
 
 
-  const navigate=useNavigate();
-  const loginFormRef=useRef();
+
+  const navigate = useNavigate();
+  const loginFormRef = useRef();
   const [user, setUser] = useState({
     userId: "",
     password: "",
@@ -22,39 +22,42 @@ export const UserLoginFormPage = () => {
     password: ''
   });
 
-  const handleOnChangeLoginForm=(e)=>{
+  const handleOnChangeLoginForm = (e) => {
     setUser({
       ...user,
-      [e.target.name]:e.target.value
+      [e.target.name]: e.target.value
     })
   }
   /*****************로그인************* */
-  const userLoginAction=async()=>{
+  const userLoginAction = async () => {
     const f = loginFormRef.current;
-    if(f.userId.value===''){
+    if (f.userId.value === '') {
       alert('사용자아이디를 입력하세요');
       f.userId.focus();
       return;
     }
-    if(f.password.value===''){
+    if (f.password.value === '') {
       alert('비밀번호를 입력하세요');
       f.password.focus();
       return;
     }
-    const responseJsonObject=await userApi.userLoginAction(user);
-    console.log("UserLoginFormPage response:",responseJsonObject);
-    switch(responseJsonObject.status){
+    const responseJsonObject = await userApi.userLoginAction(user);
+    console.log("UserLoginFormPage response:", responseJsonObject);
+    switch (responseJsonObject.status) {
       case responseStatusCode.LOGIN_SUCCESS:
-          
-          //navigate("/user_main");
-      break;
+        setLoginStatus({
+          isLogin: true,
+          loginUser: responseJsonObject.data
+        });
+        navigate("/user_main");
+        break;
 
       case responseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:
-        
-      break;
+
+        break;
       case responseStatusCode.LOGIN_FAIL_PASSWORD_MISMATCH_USER:
-       
-      break;
+
+        break;
     }
 
   }

@@ -16,6 +16,8 @@ function App() {
     isLogin:false,
     loginUser:{}
   }); 
+  console.log("App.jsx update");
+  console.log("App.jsx loginStatus",loginStatus);
 
   return (
     <>
