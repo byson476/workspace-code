@@ -92,13 +92,9 @@ export const UserModifyFormPage = () => {
           break;
         case responseStatusCode.UNAUTHORIZED_USER:
           alert(responseJsonObject.message);
-          
           break;
-
       }
-
     });
-
   }
   /**************************************************** */
   return (
