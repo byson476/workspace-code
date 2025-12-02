@@ -1,7 +1,26 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 export const UserModifyFormPage = () => {
- 
+  const { userId } = useParams();
+  const [user, setUser] = useState({
+    userId: '',
+    password: '',
+    password2: '',
+    name: '',
+    email: ''
+  });
+
+ useEffect(()=>{
   
+ },[]);
+
+  const onChangeUserModifyForm = (e) => {
+    setUser({
+      ...user,
+      [e.target.name]: e.target.value
+    });
+  }
 
   return (
     <table width="0" border="0" cellPadding="0" cellSpacing="0">
@@ -44,7 +63,7 @@ export const UserModifyFormPage = () => {
                       style={{ paddingLeft: "10px" }}
                       align="left"
                     >
-                     guard1
+                      {user.userId}
                     </td>
                   </tr>
                   <tr>
@@ -61,8 +80,8 @@ export const UserModifyFormPage = () => {
                         type="password"
                         style={{ width: "150px" }}
                         name="password"
-                        value={'1111'}
-                       
+                        value={user.password}
+                        onChange={onChangeUserModifyForm}
                       />
                     </td>
                   </tr>
@@ -80,7 +99,8 @@ export const UserModifyFormPage = () => {
                         type="password"
                         style={{ width: "150px" }}
                         name="password2"
-                        value={'1111'}
+                        value={user.password2}
+                        onChange={onChangeUserModifyForm}
                       />
                     </td>
                   </tr>
@@ -98,7 +118,8 @@ export const UserModifyFormPage = () => {
                         type="text"
                         style={{ width: "150px" }}
                         name="name"
-                        value={'김경호1'}
+                        value={user.name}
+                        onChange={onChangeUserModifyForm}
                       />
                     </td>
                   </tr>
@@ -116,7 +137,8 @@ export const UserModifyFormPage = () => {
                         type="text"
                         style={{ width: "150px" }}
                         name="email"
-                        value={'guard1@gmail.com'}
+                        value={user.email}
+                        onChange={onChangeUserModifyForm}
                       />
                     </td>
                   </tr>
@@ -132,7 +154,7 @@ export const UserModifyFormPage = () => {
                     <input
                       type="button"
                       value="수정"
-                     
+
                     />
                     &nbsp;
                   </td>

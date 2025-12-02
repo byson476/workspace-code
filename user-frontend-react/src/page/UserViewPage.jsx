@@ -99,8 +99,7 @@ export const UserViewPage = () => {
                       <input
                         id="btn_user_modify_form"
                         type="button"
-                        value="수정폼"
-                      />
+                        value="수정폼"/>
                     </Link>
                     &nbsp;
                     <input
