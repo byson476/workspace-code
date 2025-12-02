@@ -3,8 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
 export const UserModifyFormPage = () => {
-  const modifyFormRef=useRef();
-  const navigate=useNavigate();
+  const modifyFormRef = useRef();
+  const navigate = useNavigate();
   const { userId } = useParams();
   const [user, setUser] = useState({
     userId: '',
@@ -19,8 +19,8 @@ export const UserModifyFormPage = () => {
       switch (responseJsonObject.status) {
         case responseStatusCode.READ_USER:
           setUser({
-             ...responseJsonObject.data,
-             password2:responseJsonObject.data.password
+            ...responseJsonObject.data,
+            password2: responseJsonObject.data.password
           });
           break;
         case responseStatusCode.UNAUTHORIZED_USER:
@@ -48,8 +48,35 @@ export const UserModifyFormPage = () => {
     });
   }
   /*****************사용자수정************************* */
-  const userModifyAction=()=>{
+  const userModifyAction = () => {
+    const f = modifyFormRef.current;
 
+    if (f.password.value === '') {
+      alert('비밀번호를 입력하세요');
+      f.password.focus();
+      return;
+    }
+    if (f.password2.value === "") {
+      alert("비밀번호확인을 입력하십시요.");
+      f.password2.focus();
+      return;
+    }
+    if (f.name.value === "") {
+      alert("이름을 입력하십시요.");
+      f.name.focus();
+      return;
+    }
+    if (f.email.value === "") {
+      alert("이메일 주소를 입력하십시요.");
+      f.email.focus();
+      return;
+    }
+    if (f.password.value !== f.password2.value) {
+      alert("비밀번호와 비밀번호 확인은 일치하여야합니다.");
+      f.password.focus();
+      f.password.select();
+      return;
+    }
   }
   /**************************************************** */
   return (
