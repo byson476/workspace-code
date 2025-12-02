@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
+import {UserGlobalCommonContext} from "../App"
 export const UserModifyFormPage = () => {
+  const [loginStatus,setLoginStatus]=useContext(UserGlobalCommonContext);
   const modifyFormRef = useRef();
   const navigate = useNavigate();
   const { userId } = useParams();
@@ -88,6 +90,10 @@ export const UserModifyFormPage = () => {
     }).then((responseJsonObject) => {
       switch (responseJsonObject.status) {
         case responseStatusCode.UPDATE_USER:
+          setLoginStatus({
+            ...loginStatus,
+            loginUser:{...responseJsonObject.data}
+          });
           navigate(`/user_view/${responseJsonObject.data.userId}`)
           break;
         case responseStatusCode.UNAUTHORIZED_USER:
