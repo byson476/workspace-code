@@ -1,10 +1,33 @@
-import { useParams } from "react-router-dom";
-
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import * as userApi from "../api/userApi";
+import * as responseStatusCode from "../api/responseStatusCode";
 export const UserViewPage = () => {
-  const {userId}=useParams();
+  const navigate =useNavigate();
+  const { userId } = useParams();
+  const [user, setUser] = useState({
+    userId: '',
+    password: '',
+    name: '',
+    email: ''
+  });
+  useEffect(()=>{
+    (async()=>{
+      let responseJsonObject =await userApi.userView(userId);
+      console.log(responseJsonObject);
+      switch(responseJsonObject.status){
+        case responseStatusCode.READ_USER:
+          setUser(responseJsonObject.data);
+          break;
+        case responseStatusCode.UNAUTHORIZED_USER:
+          alert(responseJsonObject.message);
+          navigate(`/user_main`);
+          break;  
+      }
+    })()
+  },[]);
 
-  
- return (
+  return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
         <tr>
@@ -12,7 +35,7 @@ export const UserViewPage = () => {
             {/* <!--contents--> */}
             <br />
             <table
-              style={{paddingLeft: '10px'}}
+              style={{ paddingLeft: '10px' }}
               border="0"
               cellPadding="0"
               cellSpacing="0"
@@ -27,7 +50,7 @@ export const UserViewPage = () => {
             </table>
             {/* <!-- view Form  --> */}
             <form name="f" method="post">
-              <input type="hidden" name="userId" value='guard1' />
+              <input type="hidden" name="userId" value={user.userId} />
               <table
                 border="0"
                 cellPadding="0"
@@ -40,24 +63,24 @@ export const UserViewPage = () => {
                     <td width="100" align="center" bgcolor="E6ECDE" height="22">
                       사용자 아이디
                     </td>
-                    <td width="490" bgcolor="ffffff" style={{paddingLeft: '10px'}}>
-                     guard1
+                    <td width="490" bgcolor="ffffff" style={{ paddingLeft: '10px' }}>
+                      {user.userId}
                     </td>
                   </tr>
                   <tr>
                     <td width="100" align="center" bgcolor="E6ECDE" height="22">
                       이름
                     </td>
-                    <td width="490" bgcolor="ffffff" style={{paddingLeft: '10px'}}>
-                    김경호1
+                    <td width="490" bgcolor="ffffff" style={{ paddingLeft: '10px' }}>
+                       {user.name}
                     </td>
                   </tr>
                   <tr>
                     <td width="100" align="center" bgcolor="E6ECDE" height="22">
                       이메일 주소
                     </td>
-                    <td width="490" bgcolor="ffffff" style={{paddinLeft:'10px'}}>
-                    guard1@gmail.com
+                    <td width="490" bgcolor="ffffff" style={{ paddinLeft: '10px' }}>
+                       {user.email}
                     </td>
                   </tr>
                 </tbody>
@@ -68,17 +91,18 @@ export const UserViewPage = () => {
               <tbody>
                 <tr>
                   <td align="center">
-                   
-                    <input
-                      id="btn_user_modify_form"
-                      type="button"
-                      value="수정폼"
-                    />
+                    <Link to={`/user_modify_form/${user.userId}`}>
+                      <input
+                        id="btn_user_modify_form"
+                        type="button"
+                        value="수정폼"
+                      />
+                    </Link>
                     &nbsp;
                     <input
                       type="button"
                       value="탈퇴"
-                      id="btn_user_delete_action"
+                      onClick={alert('탈퇴')}
                     />
                     &nbsp;
                   </td>
