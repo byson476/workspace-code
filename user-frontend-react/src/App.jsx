@@ -24,7 +24,7 @@ function App() {
       console.log("userApi.userLoginCheck:"+responseJsonObject);
       setLoginStatus({
         isLogin:responseJsonObject.status===responseStatusCode.LOGIN_CHECK_SUCCESS_USER,
-        
+        loginUser:responseJsonObject.data
       });
     })();
 
