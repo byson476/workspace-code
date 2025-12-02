@@ -34,10 +34,9 @@ public class SecurityConfiguration {
 								"/context",
 								"/principle",
 								"/access-denied", // 접근 거부 페이지는 누구나 볼 수 있게
-								  "/swagger-ui/**",
+								"/swagger-ui/**",
 								"/v3/api-docs/**",
-								"/swagger-ui.html"
-								)
+								"/swagger-ui.html")
 						.permitAll()
 						.anyRequest().authenticated())
 
@@ -47,16 +46,15 @@ public class SecurityConfiguration {
 						.loginProcessingUrl("/login") // 로그인 처리 URL (폼 action)
 						.defaultSuccessUrl("/", true) // 로그인 성공 시 항상 "/"로 이동
 						.failureUrl("/login-form?error=true") // 실패 시 파라미터와 함께 이동
-						.usernameParameter("username") // 아이디 파라미터 이름
-						.passwordParameter("password")
+						.usernameParameter("username")// 아이디 파라미터 이름
+						.passwordParameter("password")// 패쓰워드 파라미터 이름
 						.permitAll())
 
 				// 3. 로그아웃 설정
 				.logout(logout -> logout
 						.logoutUrl("/logout") // 로그아웃 요청 URL
 						.logoutSuccessUrl("/") // 로그아웃 후 이동할 URL
-						.permitAll()
-				)
+						.permitAll())
 
 				// 4. 예외(권한 부족) 처리
 				.exceptionHandling(exception -> exception
@@ -70,6 +68,16 @@ public class SecurityConfiguration {
 		return (webSecurity) -> {
 			webSecurity
 					.ignoring()
+					// ⭐ Spring Boot 기본 정적 리소스 경로를 Security Filter에서 완전히 제외
+					// static, public, resources, META-INF/resources 내 정적 파일이 해당
+					//
+					// 예시:
+					// /css/**, /js/**, /images/**, /webjars/**
+					// favicon.ico
+					//
+					// ✔️ permitAll() 과 차이점
+					// permitAll() : SecurityFilterChain은 거치나 인증/인가만 검사 안 함
+					// ignoring() : SecurityFilter 자체를 아예 타지 않음 → 성능 향상
 					.requestMatchers(PathRequest.toStaticResources().atCommonLocations());
 		};
 	}
