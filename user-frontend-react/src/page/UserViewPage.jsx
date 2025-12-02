@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as responseStatusCode from "../api/responseStatusCode";
+import { UserGlobalCommonContext } from "../App"
 export const UserViewPage = () => {
-  const navigate =useNavigate();
+  const [loginStatus, setLoginStatus] = useContext(UserGlobalCommonContext);
+  const navigate = useNavigate();
   const { userId } = useParams();
   const [user, setUser] = useState({
     userId: '',
@@ -11,25 +13,41 @@ export const UserViewPage = () => {
     name: '',
     email: ''
   });
-  useEffect(()=>{
-    (async()=>{
-      let responseJsonObject =await userApi.userView(userId);
+  useEffect(() => {
+    (async () => {
+      let responseJsonObject = await userApi.userView(userId);
       console.log(responseJsonObject);
-      switch(responseJsonObject.status){
+      switch (responseJsonObject.status) {
         case responseStatusCode.READ_USER:
           setUser(responseJsonObject.data);
           break;
         case responseStatusCode.UNAUTHORIZED_USER:
           alert(responseJsonObject.message);
           navigate(`/user_main`);
-          break;  
+          break;
       }
     })()
-  },[]);
-  const userDeleteAction=()=>{
-    alert('>>>> delete action');
+  }, []);
+  /*****************사용자탈퇴*************** */
+  const userDeleteAction = async () => {
+     if(!window.confirm('탈퇴하시겠습니까?'))return;
+     
+    const responseJsonObject = await userApi.userDeleteAction(userId);
+    switch (responseJsonObject.status) {
+      case responseStatusCode.DELETE_USER:
+        setLoginStatus({
+          isLogin:false,
+          loginUser:{}
+        });
+        navigate(`/user_main`);
+        break;
+      case responseStatusCode.UNAUTHORIZED_USER:
+        alert(responseJsonObject.message);
+        navigate(`/user_main`)
+        break;
+    }
   }
-
+  /***************************************** */
 
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
@@ -76,7 +94,7 @@ export const UserViewPage = () => {
                       이름
                     </td>
                     <td width="490" bgcolor="ffffff" style={{ paddingLeft: '10px' }}>
-                       {user.name}
+                      {user.name}
                     </td>
                   </tr>
                   <tr>
@@ -84,7 +102,7 @@ export const UserViewPage = () => {
                       이메일 주소
                     </td>
                     <td width="490" bgcolor="ffffff" style={{ paddinLeft: '10px' }}>
-                       {user.email}
+                      {user.email}
                     </td>
                   </tr>
                 </tbody>
@@ -99,7 +117,7 @@ export const UserViewPage = () => {
                       <input
                         id="btn_user_modify_form"
                         type="button"
-                        value="수정폼"/>
+                        value="수정폼" />
                     </Link>
                     &nbsp;
                     <input
