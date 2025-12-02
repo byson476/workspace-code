@@ -8,7 +8,8 @@ import { Route, Routes } from "react-router-dom";
 import { UserMainPage } from "./page/UserMainPage"
 import { UserWriteFormPage } from "./page/UserWriteFormPage"
 import { UserLoginFormPage } from "./page/UserLoginFormPage"
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import * as responseStatusCode from "./api/responseStatusCode" ;
 /***1.초기값이[] 인 Context객체생성후  export */
 export const UserGlobalCommonContext = React.createContext([]);
 function App() {
@@ -16,6 +17,22 @@ function App() {
     isLogin:false,
     loginUser:{}
   }); 
+
+  useEffect(()=>{
+    (async()=>{
+      const responseJsonObject=await userApi.userLoginCheck();
+      console.log("userApi.userLoginCheck:"+responseJsonObject);
+      setLoginStatus({
+        isLogin:responseJsonObject.status===responseStatusCode.LOGIN_SUCCESS,
+        
+      });
+    })();
+
+
+  },[]);
+
+
+
   console.log("App.jsx update");
   console.log("App.jsx loginStatus",loginStatus);
 
