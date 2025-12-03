@@ -8,13 +8,11 @@ import org.springframework.context.ApplicationContext;
 
 import com.itwill.transaction.spring.Employee;
 import com.itwill.transaction.spring.EmployeeService;
-
 @SpringBootApplication
 public class SpringTransactionApplication {
 	public static void main(String[] args) {
 		ApplicationContext applicationContext=
 				SpringApplication.run(SpringTransactionApplication.class, args);
-		
 		System.out.println("=============update전====================");
 		EmployeeService service = (EmployeeService) applicationContext.getBean("empService");
 		List<Employee> emps = service.getEmps();
