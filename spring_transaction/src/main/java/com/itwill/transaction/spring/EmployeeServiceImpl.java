@@ -1,5 +1,6 @@
 package com.itwill.transaction.spring;
 
+import java.sql.SQLException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,7 +47,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 		
 		
 	}
-	@Transactional(propagation = Propagation.REQUIRED,isolation = Isolation.READ_COMMITTED,rollbackFor = RuntimeException.class)
+	@Transactional(propagation = Propagation.REQUIRED,isolation = Isolation.READ_COMMITTED,rollbackFor = {RuntimeException.class,Exception.class})
 	public void increaseSalaryForAllCheckedException()throws Exception{
 		List<Employee> emps = getEmps();
 		int random_index = (int)(Math.random()*10)+1;
@@ -57,6 +58,13 @@ public class EmployeeServiceImpl implements EmployeeService {
 			if (i == random_index) {
 				System.out.println((i+1)+" 번째실행후  throw new Exception()");
 				throw new Exception("throw checked exception");
+				/**************case2****************
+				try{
+				  throw new Exception("throw checked exception");
+				}catch(Exception e){
+					 throw new RuntimeException(e.getMessage());
+				}
+			    ************************************/
 			}				
 		}
 		
