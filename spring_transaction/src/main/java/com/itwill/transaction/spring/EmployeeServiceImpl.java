@@ -4,6 +4,9 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 
 @Service("empService")
@@ -27,7 +30,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 	public List<Employee> getEmps() {
 		return employeeDao.list();
 	}
-	
+	@Transactional(propagation = Propagation.REQUIRED,isolation = Isolation.READ_COMMITTED,rollbackFor = RuntimeException.class)
 	public void increaseSalaryForAllUnCheckedException() {
 
 		List<Employee> emps = getEmps();
@@ -43,7 +46,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 		
 		
 	}
-	
+	@Transactional(propagation = Propagation.REQUIRED,isolation = Isolation.READ_COMMITTED,rollbackFor = RuntimeException.class)
 	public void increaseSalaryForAllCheckedException()throws Exception{
 		List<Employee> emps = getEmps();
 		int random_index = (int)(Math.random()*10)+1;

@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
+import org.springframework.transaction.TransactionManager;
 
 import com.itwill.transaction.spring.Employee;
 import com.itwill.transaction.spring.EmployeeService;
@@ -21,13 +22,13 @@ public class SpringTransactionApplication {
 		}
 		
 		try {
-			System.out.println(">> 모든사원급여 50원증가 start");
-			service.increaseSalaryForAllUnCheckedException();
-			System.out.println(">> 모든사원급여 50원증가 end");
-			
 			//System.out.println(">> 모든사원급여 50원증가 start");
-			//service.increaseSalaryForAllCheckedException();
+			//service.increaseSalaryForAllUnCheckedException();
 			//System.out.println(">> 모든사원급여 50원증가 end");
+			
+			System.out.println(">> 모든사원급여 50원증가 start");
+			service.increaseSalaryForAllCheckedException();
+			System.out.println(">> 모든사원급여 50원증가 end");
 		} catch (Exception e) {
 			System.out.println(">> 모든사원급여 50원증가시키다가 예외발생");
 			e.printStackTrace();
