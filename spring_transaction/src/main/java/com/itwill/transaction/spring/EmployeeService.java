@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+@Transactional
 public interface EmployeeService {
 	public abstract void registerEmployee(Employee emp);
 	public abstract void deleteEmployee(int id);
@@ -14,7 +15,7 @@ public interface EmployeeService {
 					isolation = Isolation.READ_COMMITTED,
 					rollbackFor = RuntimeException.class)
 	public abstract void increaseSalaryForAllUnCheckedException();
-	@Transactional(propagation = Propagation.REQUIRED,
+	@Transactional(propagation = Propagation.MANDATORY,
 				   isolation = Isolation.READ_COMMITTED,
 				   rollbackFor = {RuntimeException.class,CustomException.class})
 	public abstract void increaseSalaryForAllCheckedException() 
