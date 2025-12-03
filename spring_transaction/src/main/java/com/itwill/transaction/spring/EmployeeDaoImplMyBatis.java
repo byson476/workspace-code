@@ -12,8 +12,6 @@ import org.springframework.stereotype.Repository;
 public class EmployeeDaoImplMyBatis implements EmployeeDao {
 	@Autowired
 	private SqlSession sqlsession;
-	
-	
 	public int insert(Employee emp) {
 		return sqlsession.insert("com.itwill.transaction.spring.EmployeeMapper.insert", emp);
 	}
