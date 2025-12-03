@@ -29,6 +29,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 	}
 	
 	public void increaseSalaryForAllUnCheckedException() {
+
 		List<Employee> emps = getEmps();
 		int random_index = (int)(Math.random()*10);
 		for (int i=0;i<emps.size();i++) {
@@ -39,6 +40,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 				throw new RuntimeException("throw unchecked exception");
 			}				
 		}
+		
 		
 	}
 	

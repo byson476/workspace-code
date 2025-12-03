@@ -25,9 +25,9 @@ public class SpringTransactionApplication {
 			service.increaseSalaryForAllUnCheckedException();
 			System.out.println(">> 모든사원급여 50원증가 end");
 			
-			System.out.println(">> 모든사원급여 50원증가 start");
-			service.increaseSalaryForAllCheckedException();
-			System.out.println(">> 모든사원급여 50원증가 end");
+			//System.out.println(">> 모든사원급여 50원증가 start");
+			//service.increaseSalaryForAllCheckedException();
+			//System.out.println(">> 모든사원급여 50원증가 end");
 		} catch (Exception e) {
 			System.out.println(">> 모든사원급여 50원증가시키다가 예외발생");
 			e.printStackTrace();
