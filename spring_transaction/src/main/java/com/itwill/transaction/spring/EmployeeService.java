@@ -15,7 +15,7 @@ public interface EmployeeService {
 					isolation = Isolation.READ_COMMITTED,
 					rollbackFor = RuntimeException.class)
 	public abstract void increaseSalaryForAllUnCheckedException();
-	@Transactional(propagation = Propagation.MANDATORY,
+	@Transactional(propagation = Propagation.REQUIRED,
 				   isolation = Isolation.READ_COMMITTED,
 				   rollbackFor = {RuntimeException.class,CustomException.class})
 	public abstract void increaseSalaryForAllCheckedException() 
