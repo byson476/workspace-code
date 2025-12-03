@@ -31,7 +31,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 	public List<Employee> getEmps() {
 		return employeeDao.list();
 	}
-	@Transactional(propagation = Propagation.REQUIRED,isolation = Isolation.READ_COMMITTED,rollbackFor = RuntimeException.class)
+	
 	public void increaseSalaryForAllUnCheckedException() {
 
 		List<Employee> emps = getEmps();
@@ -47,9 +47,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 		
 		
 	}
-	@Transactional(propagation = Propagation.REQUIRED,
-				   isolation = Isolation.READ_COMMITTED,
-				   rollbackFor = {RuntimeException.class,CustomException.class})
+	
 	public void increaseSalaryForAllCheckedException()throws Exception{
 		List<Employee> emps = getEmps();
 		int random_index = (int)(Math.random()*10)+1;

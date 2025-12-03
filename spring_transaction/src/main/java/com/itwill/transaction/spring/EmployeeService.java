@@ -10,7 +10,13 @@ public interface EmployeeService {
 	public abstract void deleteEmployee(int id);
 	public abstract void udpateEmployee(Employee emp);
 	public abstract List<Employee> getEmps();
+	@Transactional(propagation = Propagation.REQUIRED,
+					isolation = Isolation.READ_COMMITTED,
+					rollbackFor = RuntimeException.class)
 	public abstract void increaseSalaryForAllUnCheckedException();
+	@Transactional(propagation = Propagation.REQUIRED,
+				   isolation = Isolation.READ_COMMITTED,
+				   rollbackFor = {RuntimeException.class,CustomException.class})
 	public abstract void increaseSalaryForAllCheckedException() 
 			throws Exception;
 }
