@@ -6,15 +6,17 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.itwill.security.user.entity.UserDetailsImpl;
-import com.itwill.security.user.service.UserDetailsServiceImpl;
+import com.itwill.security.user.entity.User;
+import com.itwill.security.user.entity.UserAuthority;
+import com.itwill.security.user.service.UserService;
 
 @SpringBootApplication
 public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 	@Autowired
-	private UserDetailsServiceImpl userService;
+	private UserService userService;
 	@Autowired
 	private PasswordEncoder passwordEncoder;
+
 	public static void main(String[] args) {
 		SpringApplication.run(SpringSecurityFormLogin2Application.class, args);
 	}
@@ -22,27 +24,32 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
-		if (userService.findByUserId("user1").isEmpty()) {
-			UserDetailsImpl users1 = userService.createUser(UserDetailsImpl.builder().userid("user1").password(passwordEncoder.encode("1111"))
-					.email("user1@gamil.com").enabled(true).build());
-			userService.addAuthority(users1.getUserid(), "ROLE_USER");
+		User user1 = User.builder()
+				.userid("user1")
+				.password(passwordEncoder.encode("1111"))
+				.email("user1@gamil.com")
+				.build();
 
-		}
+		userService.createUser(user1);
 
-		if (userService.findByUserId("user2").isEmpty()) {
-			UserDetailsImpl users2 = userService.createUser(UserDetailsImpl.builder().userid("user2").password(passwordEncoder.encode("2222"))
-					.email("user2@gamil.com").enabled(true).build());
+		User user2 = User.builder()
+				.userid("user2")
+				.password(passwordEncoder.encode("2222"))
+				.email("user2@gamil.com")
+				.build();
 
-			userService.addAuthority(users2.getUserid(), "ROLE_USER");
-		}
+		userService.createUser(user2);
 
-		if (userService.findByUserId("admin").isEmpty()) {
-			UserDetailsImpl user3 = userService.createUser(UserDetailsImpl.builder().userid("admin").password(passwordEncoder.encode("admin"))
-					.email("admin@gmail.com").enabled(true).build());
-			userService.addAuthority(user3.getUserid(), "ROLE_ADMIN");
-			//userService.addAuthority(user3.getUserid(), "ROLE_USER");
-		}
+		User admin = User.builder()
+				.userid("admin")
+				.password(passwordEncoder.encode("admin"))
+				.email("admin@gamil.com")
+				.build();
+		admin.addAuthority(UserAuthority.builder()
+				.authority("ROLE_ADMIN")
+				.user(admin)
+				.build());
+		userService.createUser(admin);
 
 	}
-
 }

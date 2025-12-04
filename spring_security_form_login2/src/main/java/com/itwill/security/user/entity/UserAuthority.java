@@ -2,46 +2,44 @@ package com.itwill.security.user.entity;
 
 import org.springframework.security.core.GrantedAuthority;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.NonNull;
-import lombok.ToString;
+import lombok.Setter;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
 @Entity
-@EqualsAndHashCode(exclude = { "user" })
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Table(name = "user_authority")
 public class UserAuthority implements GrantedAuthority {
 	@SequenceGenerator(name = "user_authority_no_seq", sequenceName = "user_authority_no_seq", initialValue = 1, allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "user_authority_no_seq")
 	@Id
 	private Long no;
 
-	@ManyToOne
-	@JoinColumn(name = "userid", referencedColumnName = "userid")
-	@ToString.Exclude
-	@JsonIgnore
-	private UserDetailsImpl user;
-
-	@NonNull
+	@Column(nullable = false)
 	private String authority;
 
-	public UserAuthority(UserDetailsImpl user, String authority) {
-		this.user = user;
-		this.authority = authority;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name="userid", referencedColumnName="userid")
+	private User user;
+
+	@Override
+	public String getAuthority() {
+		return authority;
 	}
 }

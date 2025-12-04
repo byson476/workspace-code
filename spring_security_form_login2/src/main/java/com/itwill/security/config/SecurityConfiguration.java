@@ -18,6 +18,7 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import com.itwill.security.config.handler.CustomAccessDeniedHandler;
 import com.itwill.security.config.handler.CustomAuthenticationFailureHandler;
 import com.itwill.security.config.handler.CustomAuthenticationSuccessHandler;
+import com.itwill.security.user.service.UserDetailsServiceImpl;
 
 import lombok.RequiredArgsConstructor;
 
@@ -28,7 +29,7 @@ import lombok.RequiredArgsConstructor;
 public class SecurityConfiguration {
 
 	@Autowired
-	UserDetailsService userDetailsService;
+	UserDetailsServiceImpl userDetailsService;
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
