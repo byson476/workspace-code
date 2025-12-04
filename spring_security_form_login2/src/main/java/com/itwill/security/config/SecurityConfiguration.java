@@ -32,62 +32,52 @@ public class SecurityConfiguration {
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-		/*
-		 * httpSecurity.authorizeHttpRequests((auth) -> {
-		 * auth.requestMatchers("/index", "/login-form", "/", "/authentication",
-		 * "/context")
-		 * .permitAll()
-		 * .anyRequest().authenticated();
-		 * });
-		 * 
-		 * httpSecurity.formLogin((form) -> {
-		 * form.loginPage("/login-form")
-		 * .loginProcessingUrl("/login")
-		 * .successHandler(authenticationSuccessHandler())
-		 * .failureHandler(authenticationFailureHandler())
-		 * .usernameParameter("username")
-		 * .passwordParameter("password")
-		 * .permitAll();
-		 * });
-		 * httpSecurity.logout((logout) -> {
-		 * logout.logoutUrl("/logout")
-		 * .logoutSuccessUrl("/");
-		 * });
-		 * httpSecurity.exceptionHandling((exception) -> {
-		 * exception.accessDeniedHandler(new
-		 * CustomAccessDeniedHandler("/access-denied"));
-		 * });
-		 * httpSecurity.userDetailsService(userDetailsService);
-		 */
+
 		httpSecurity
 				// 1. URL 권한 설정
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(
-								"/",
-								"/index",
-								"/authentication",
-								"/context",
-								"/principle",
-								"/access-denied", // 접근 거부 페이지는 누구나 볼 수 있게
-								"/swagger-ui/**",
-								"/v3/api-docs/**",
-								"/swagger-ui.html")
-						.permitAll()
-						.anyRequest().authenticated())
+								"/", // 메인 페이지
+								"/index", // 인덱스 페이지
+								"/login-form", // 로그인 페이지(누구나 접근 가능해야 함)
+								"/authentication", // 인증 정보 확인용 엔드포인트
+								"/context", // 컨텍스트 정보 확인용
+								"/principle", // Principal 정보 확인용
+								"/access-denied", // 접근 거부 페이지는 모든 사용자 접근 가능
+								"/swagger-ui/**", // Swagger UI
+								"/v3/api-docs/**", // Swagger API Docs
+								"/swagger-ui.html" // Swagger HTML
+						)
+						.permitAll() // 위 URL들은 인증 없이 누구나 접근 가능
+						.anyRequest().authenticated() // 그 외 모든 요청은 인증 필요
+				)
+
 				// 2. 로그인 설정
-				.formLogin((form) -> form
-						.loginPage("/login-form")
-						.loginProcessingUrl("/login")
-						.successHandler(authenticationSuccessHandler())
-						.failureHandler(authenticationFailureHandler())
-						.usernameParameter("username")
-						.passwordParameter("password")
-						.permitAll())
+				.formLogin(form -> form
+						.loginPage("/login-form") // 커스텀 로그인 페이지 URL
+						.loginProcessingUrl("/login") // 로그인 요청이 들어오는 URL (POST)
+						.successHandler(authenticationSuccessHandler()) // 로그인 성공 시 처리할 핸들러
+						.failureHandler(authenticationFailureHandler()) // 로그인 실패 시 처리할 핸들러
+						.usernameParameter("username") // 로그인 form의 username 필드 이름
+						.passwordParameter("password") // 로그인 form의 password 필드 이름
+						.permitAll() // 로그인 관련 URL은 모두 접근 허용
+				)
+
+				// 3. 로그아웃 설정
+				.logout(logout -> logout
+						.logoutUrl("/logout") // 로그아웃 요청 URL
+						.logoutSuccessUrl("/") // 로그아웃 성공 후 이동할 페이지
+						.permitAll() // 로그아웃은 누구나 요청 가능
+				)
+
 				// 4. 예외(권한 부족) 처리
-				.exceptionHandling((exception) -> {
+				.exceptionHandling(exception -> {
+					// 권한 부족(403 Forbidden) 발생 시 이동할 페이지 지정
 					exception.accessDeniedHandler(new CustomAccessDeniedHandler("/access-denied"));
-				});
-		httpSecurity.userDetailsService(userDetailsService);
+				})
+
+				// 5.사용자 정보 제공 서비스 설정 (UserDetailsService 구현체 등록)
+				.userDetailsService(userDetailsService);
 
 		return httpSecurity.build();
 	}
@@ -109,8 +99,20 @@ public class SecurityConfiguration {
 
 	@Bean
 	public WebSecurityCustomizer webSecurityCustomizer() {
-		return (t) -> {
-			t.ignoring().requestMatchers(PathRequest.toStaticResources().atCommonLocations());
+		return (webSecurity) -> {
+			webSecurity
+					.ignoring()
+					// ⭐ Spring Boot 기본 정적 리소스 경로를 Security Filter에서 완전히 제외
+					// static, public, resources, META-INF/resources 내 정적 파일이 해당
+					//
+					// 예시:
+					// /css/**, /js/**, /images/**, /webjars/**
+					// favicon.ico
+					//
+					// ✔️ permitAll() 과 차이점
+					// permitAll() : SecurityFilterChain은 거치나 인증/인가만 검사 안 함
+					// ignoring() : SecurityFilter 자체를 아예 타지 않음 → 성능 향상
+					.requestMatchers(PathRequest.toStaticResources().atCommonLocations());
 		};
 	}
 
