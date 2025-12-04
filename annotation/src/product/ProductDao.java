@@ -2,7 +2,7 @@ package product;
 
 import annotation.Repository;
 
-@Repository("productDao")
+@Repository(value = "productDao")
 public class ProductDao{
     
     public ProductDao(){

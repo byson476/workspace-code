@@ -3,7 +3,7 @@ package product;
 import annotation.AutoWired;
 import annotation.Service;
 
-@Service("productService")
+@Service(value = "productService")
 public class ProductService {
     @AutoWired
     private ProductDao productDao;
