@@ -1,22 +1,14 @@
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-import annotation.AutoWired;
-import annotation.Repository;
-import annotation.Service;
-import product.ProductDao;
 import product.ProductService;
 
 public class ProductServiceMain {
 
 	public static void main(String[] args) throws Exception {
-
-		Map<String, Object> beanContainer = new HashMap<>();
 		
+		Map<String, Object> beanContainer = new HashMap<>();
+		/*
 		String serviceBeanName = null;
 		String repositoryBeanName = null;
 		// 패키지안의 모든 클래스를 리스트로
@@ -48,6 +40,7 @@ public class ProductServiceMain {
 				}
 			}
 		}
+			*/
 		System.out.println("******************************************************");
 		ProductService productService=(ProductService) beanContainer.get("productService");
 		productService.productList();

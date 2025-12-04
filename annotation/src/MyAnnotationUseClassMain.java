@@ -1,15 +1,13 @@
 import java.lang.reflect.Method;
 
-import annotation.MyAnnotation;
 
 public class MyAnnotationUseClassMain {
     public static void main(String[] args) throws Exception {
-        Class<?> clazz = MyAnnotationUseClass.class;
-       
-
         /***************************************************************
          * MyAnnotationUseClass 로부터 @MyAnnotation 어노테이션 객체얻기
          *************************************************************/
+        /*
+        Class<?> clazz = MyAnnotationUseClass.class;
         MyAnnotation classMyAnnotation = clazz.getAnnotation(MyAnnotation.class);
         if (classMyAnnotation != null) {
             String value = classMyAnnotation.value();
@@ -26,9 +24,11 @@ public class MyAnnotationUseClassMain {
             System.out.println(name);
             System.out.println(required);
         }
+        */
          /***************************************************************
          * MyAnnotationUseClass의 myAnnotationMethod 로부터 @MyAnnotation 어노테이션 객체얻기
          *************************************************************/
+        /*
          Method method = clazz.getDeclaredMethod("myAnnotationMethod");
         MyAnnotation methodMyAnnotation = method.getAnnotation(MyAnnotation.class);
         if (methodMyAnnotation != null) {
@@ -46,6 +46,7 @@ public class MyAnnotationUseClassMain {
             System.out.println(name);
             System.out.println(required);
         }
+        */
     }
 
 }
