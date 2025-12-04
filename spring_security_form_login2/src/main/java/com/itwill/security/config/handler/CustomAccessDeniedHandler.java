@@ -22,7 +22,7 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
 	public void handle(HttpServletRequest request, HttpServletResponse response,
 			AccessDeniedException accessDeniedException) throws IOException {
 
-		String deniedUrl = errorPage + "?exception=" + accessDeniedException.getMessage();
+		String deniedUrl = errorPage + "?error=true&message=ACCESS_DENIED";
 		redirectStrategy.sendRedirect(request, response, deniedUrl);
 
 	}

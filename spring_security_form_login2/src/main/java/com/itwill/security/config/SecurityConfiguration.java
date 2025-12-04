@@ -32,30 +32,63 @@ public class SecurityConfiguration {
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-
-		httpSecurity.authorizeHttpRequests((auth) -> {
-			auth.requestMatchers("/index", "/login-form", "/", "/authentication", "/context")
-					.permitAll()
-					.anyRequest().authenticated();
-		});
-
-		httpSecurity.formLogin((form) -> {
-			form.loginPage("/login-form")
-					.loginProcessingUrl("/login")
-					.successHandler(authenticationSuccessHandler())
-					.failureHandler(authenticationFailureHandler())
-					.usernameParameter("username")
-					.passwordParameter("password")
-					.permitAll();
-		});
-		httpSecurity.logout((logout) -> {
-			logout.logoutUrl("/logout")
-					.logoutSuccessUrl("/");
-		});
-		httpSecurity.exceptionHandling((exception) -> {
-			exception.accessDeniedHandler(new CustomAccessDeniedHandler("/access-denied"));
-		});
+		/*
+		 * httpSecurity.authorizeHttpRequests((auth) -> {
+		 * auth.requestMatchers("/index", "/login-form", "/", "/authentication",
+		 * "/context")
+		 * .permitAll()
+		 * .anyRequest().authenticated();
+		 * });
+		 * 
+		 * httpSecurity.formLogin((form) -> {
+		 * form.loginPage("/login-form")
+		 * .loginProcessingUrl("/login")
+		 * .successHandler(authenticationSuccessHandler())
+		 * .failureHandler(authenticationFailureHandler())
+		 * .usernameParameter("username")
+		 * .passwordParameter("password")
+		 * .permitAll();
+		 * });
+		 * httpSecurity.logout((logout) -> {
+		 * logout.logoutUrl("/logout")
+		 * .logoutSuccessUrl("/");
+		 * });
+		 * httpSecurity.exceptionHandling((exception) -> {
+		 * exception.accessDeniedHandler(new
+		 * CustomAccessDeniedHandler("/access-denied"));
+		 * });
+		 * httpSecurity.userDetailsService(userDetailsService);
+		 */
+		httpSecurity
+				// 1. URL 권한 설정
+				.authorizeHttpRequests(auth -> auth
+						.requestMatchers(
+								"/",
+								"/index",
+								"/authentication",
+								"/context",
+								"/principle",
+								"/access-denied", // 접근 거부 페이지는 누구나 볼 수 있게
+								"/swagger-ui/**",
+								"/v3/api-docs/**",
+								"/swagger-ui.html")
+						.permitAll()
+						.anyRequest().authenticated())
+				// 2. 로그인 설정
+				.formLogin((form) -> form
+						.loginPage("/login-form")
+						.loginProcessingUrl("/login")
+						.successHandler(authenticationSuccessHandler())
+						.failureHandler(authenticationFailureHandler())
+						.usernameParameter("username")
+						.passwordParameter("password")
+						.permitAll())
+				// 4. 예외(권한 부족) 처리
+				.exceptionHandling((exception) -> {
+					exception.accessDeniedHandler(new CustomAccessDeniedHandler("/access-denied"));
+				});
 		httpSecurity.userDetailsService(userDetailsService);
+
 		return httpSecurity.build();
 	}
 

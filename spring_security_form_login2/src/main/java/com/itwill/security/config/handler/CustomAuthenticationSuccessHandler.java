@@ -3,10 +3,7 @@ package com.itwill.security.config.handler;
 import java.io.IOException;
 
 import org.springframework.security.core.Authentication;
-import org.springframework.security.web.DefaultRedirectStrategy;
-import org.springframework.security.web.RedirectStrategy;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
-
 import org.springframework.stereotype.Component;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,6 +16,6 @@ public class CustomAuthenticationSuccessHandler extends SimpleUrlAuthenticationS
     public void onAuthenticationSuccess(final HttpServletRequest request,
             final HttpServletResponse response,
             final Authentication authentication) throws IOException {
-        response.sendRedirect("/index");
+        response.sendRedirect("/");
     }
 }
