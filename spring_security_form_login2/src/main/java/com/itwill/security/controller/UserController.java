@@ -8,7 +8,9 @@ import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 /*
 @PreAuthorize("hasRole('USER')") == @Secured("ROLE_USER")
@@ -27,9 +29,14 @@ public class UserController {
 		System.out.println(principal);
 		return "index";
 	}
+@GetMapping("/login-form")
+	public String loginForm(@RequestParam(value = "error", required = false) String error,
+							@RequestParam(value = "message", required = false) String message,
+							Model model) {
 
-	@GetMapping("/login-form")
-	public String login() {
+		if (error != null) {
+			model.addAttribute("message", message);
+		}
 		return "login-form";
 	}
 

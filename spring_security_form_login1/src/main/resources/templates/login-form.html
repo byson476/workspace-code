@@ -33,8 +33,8 @@
                 </label>
             </div>
             <button class="btn btn-lg btn-primary btn-block"  type="submit"> 로그인 </button>
-            <div class="error-message" th:if="${loginError}">
-                <span th:text="${loginError}">아이디나 패스워드가 올바르지 않습니다..</span>
+            <div class="error-message" th:if="${message}">
+                <span th:text="${message}">아이디나 패스워드가 올바르지 않습니다..</span>
             </div>
         </form>
 

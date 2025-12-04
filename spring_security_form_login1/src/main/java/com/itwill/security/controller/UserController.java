@@ -32,10 +32,11 @@ public class UserController {
 
 	@GetMapping("/login-form")
 	public String loginForm(@RequestParam(value = "error", required = false) String error,
-			Model model) {
+							@RequestParam(value = "message", required = false) String message,
+							Model model) {
 
 		if (error != null) {
-			model.addAttribute("loginError", "아이디나 패스워드가 올바르지 않습니다.");
+			model.addAttribute("message", "아이디나 패스워드가 올바르지 않습니다.");
 		}
 		return "login-form";
 	}
