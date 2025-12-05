@@ -44,10 +44,8 @@ public class WebConfig implements WebMvcConfigurer {
 		AuthLoginAnnotationInterceptor authLoginAnnotationInterceptor=
 				new AuthLoginAnnotationInterceptor();
 		registry.addInterceptor(authLoginAnnotationInterceptor)
-		.addPathPatterns("/**")
-		.excludePathPatterns("/css/**")
-		.excludePathPatterns("/js/**")
-		.excludePathPatterns("/image/**");
+		.addPathPatterns("/user/**");
 		*/
+		
 	}
 }
