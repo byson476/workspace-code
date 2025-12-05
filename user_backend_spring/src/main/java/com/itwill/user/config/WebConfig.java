@@ -23,7 +23,7 @@ public class WebConfig implements WebMvcConfigurer {
 	 */
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
-		/*******AuthLoginInterceptor*************************/
+		/*******AuthLoginInterceptor*************************
 		AuthLoginInterceptor authLoginInterceptor=new AuthLoginInterceptor();
 		registry.addInterceptor(authLoginInterceptor)
 		.addPathPatterns("/**")
@@ -36,8 +36,8 @@ public class WebConfig implements WebMvcConfigurer {
 		.excludePathPatterns("/user_login_action")
 		.excludePathPatterns("/user_write_form")
 		.excludePathPatterns("/user_write_action");
-		
-		/*******AuthLoginAnnotationInterceptor*************************/
+		*/
+		/*******AuthLoginAnnotationInterceptor*************************
 		AuthLoginAnnotationInterceptor authLoginAnnotationInterceptor=
 				new AuthLoginAnnotationInterceptor();
 		registry.addInterceptor(authLoginAnnotationInterceptor)
@@ -45,6 +45,6 @@ public class WebConfig implements WebMvcConfigurer {
 		.excludePathPatterns("/css/**")
 		.excludePathPatterns("/js/**")
 		.excludePathPatterns("/image/**");
-		
+		*/
 	}
 }
