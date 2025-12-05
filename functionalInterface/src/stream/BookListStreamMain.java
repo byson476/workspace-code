@@ -17,28 +17,33 @@ public class BookListStreamMain {
                 System.out.println(book);
             }
         }
-        
+
         System.out.println("------------forEach-------------------");
-        books.stream().forEach((book)->System.out.println(book));
+        books.stream().forEach((book) -> System.out.println(book));
         System.out.println("----------filter--> forEach---------------------");
-        books.stream().filter(book->book.isEbook()).forEach(book->System.out.println(book));;
+        books.stream().filter(book -> book.isEbook()).forEach(book -> System.out.println(book));
+        ;
         System.out.println("----------filter--> toList---------------------");
-        List<Book> ebooks=books.stream().filter(book->book.isEbook()).toList();
-        ebooks.stream().forEach(book->System.out.println(book));
+        List<Book> ebooks = books.stream().filter(book -> book.isEbook()).toList();
+        ebooks.stream().forEach(book -> System.out.println(book));
         System.out.println("----------filter--> mapXX -->forEach ---------------------");
         books.stream()
-                .filter(book->book.getPrice()> 40000)
-                .mapToInt(book->book.getPrice())
-                .forEach(price->System.out.println(price));
+                .filter(book -> book.getPrice() > 40000)
+                .mapToInt(book -> book.getPrice())
+                .forEach(price -> System.out.println(price));
         System.out.println("----------filter--> mapToInt -->average ---------------------");
-       
+        double avgEBookPrice = books.stream()
+                .filter(book -> book.isEbook())
+                .mapToInt(book -> book.getPrice())
+                .average().getAsDouble();
+        System.out.println("avg Ebook price:" + avgEBookPrice);
         System.out.println("----------> mapToInt -->average ---------------------");
         
         System.out.println("----------> sorted(Comparable) -->toList ---------------------");
-        
+
         System.out.println("----------> sorted(Comparator) -->toList ---------------------");
 
         System.out.println("-----------------------------");
-        
+
     }
 }
