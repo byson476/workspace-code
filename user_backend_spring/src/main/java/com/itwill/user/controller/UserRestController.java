@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.user.UserService;
+import com.itwill.user.controller.interceptor.LoginCheck;
 import com.itwill.user.dto.UserDto;
 import com.itwill.user.exception.ExistedUserException;
 import com.itwill.user.exception.PasswordMismatchException;
@@ -80,7 +81,7 @@ public class UserRestController {
 	}
 
 	@Operation(summary = "회원로그아웃")
-
+	@LoginCheck
 	@GetMapping("/logout")
 	public ResponseEntity<Response> user_logout_action(HttpSession session) throws Exception {
 		
@@ -95,6 +96,7 @@ public class UserRestController {
 	}
 
 	@Operation(summary = "회원정보보기")
+	@LoginCheck
 	@GetMapping("/{userId}")
 	public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
 			throws Exception, UnauthorizedUserException {
@@ -115,6 +117,7 @@ public class UserRestController {
 		return responseEntity;
 	}
 	@Operation(summary = "회원리스트")
+	@LoginCheck
 	@GetMapping
 	public ResponseEntity<Response> user_list( HttpSession session)
 			throws Exception, UnauthorizedUserException {
@@ -135,6 +138,7 @@ public class UserRestController {
 	}
 
 	@Operation(summary = "회원수정")
+	@LoginCheck
 	@PutMapping("/{userId}")
 	public ResponseEntity<Response> user_modify_action(@PathVariable("userId") String userId,
 			@RequestBody UserDto userDto,
@@ -157,6 +161,7 @@ public class UserRestController {
 	}
 
 	@Operation(summary = "회원탈퇴")
+	@LoginCheck
 	@DeleteMapping("/{userId}")
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, 
 	        											HttpSession session)

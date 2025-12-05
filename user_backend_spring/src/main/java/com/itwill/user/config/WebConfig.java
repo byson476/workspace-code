@@ -34,18 +34,18 @@ public class WebConfig implements WebMvcConfigurer {
 		GET 	/user/{userId} 			- 회원정보보기
 		DELETE 	/user/{userId} 			- Delete the user with {userId} 
 		*/
-		/*******AuthLoginInterceptor*************************/
+		/*******AuthLoginInterceptor*************************
 		AuthLoginInterceptor authLoginInterceptor=new AuthLoginInterceptor();
 		registry.addInterceptor(authLoginInterceptor)
 		.addPathPatterns("/user/**")
 		.excludePathPatterns("/user/login","/user");
-		
-		/*******AuthLoginAnnotationInterceptor*************************
+		*/
+		/*******AuthLoginAnnotationInterceptor*************************/
 		AuthLoginAnnotationInterceptor authLoginAnnotationInterceptor=
 				new AuthLoginAnnotationInterceptor();
 		registry.addInterceptor(authLoginAnnotationInterceptor)
 		.addPathPatterns("/user/**");
-		*/
+		
 		
 	}
 }
