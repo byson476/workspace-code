@@ -75,12 +75,24 @@ public class FunctionalInterfaceMain3 {
         System.out.println(operator3.apply(1.3, 4.7));
         BinaryOperator<Double> operator4=(no1,no2)->no1*no2;
         System.out.println(operator4.apply(134.345654, 4.76634));
-        
-
 
         System.out.println("-----Predicate(매개변수 O ,리턴값 true,false )------");
-        //Predicate<String>
+        Predicate<String> predicate1=new Predicate<String>() {
+            @Override
+            public boolean test(String str) {
+                return str.length() > 5;
+            }
+        };
         
+        System.out.println(predicate1.test("guard"));
+        System.out.println(predicate1.test("kimguard"));
+        Predicate<String> predicate2 = str->str.length()>5;
+        System.out.println(predicate2.test("kimguard"));
+        System.out.println(predicate2.test("peach"));
+
+       Predicate<Integer> predicate3=num->num%2==0;
+       System.out.println(predicate3.test(1));
+       System.out.println(predicate3.test(2));
 
         
     }
