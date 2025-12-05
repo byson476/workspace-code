@@ -153,9 +153,9 @@ public class UserRestController {
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, 
 	        											HttpSession session)
 			throws Exception {
-	/*********************세션아이디얻기******************/		
+		/*********************세션아이디얻기******************/		
 		String sUserId = (String)session.getAttribute("sUserId");
-	/*****************************************************/							
+		/*****************************************************/							
 		userService.remove(sUserId);
 		session.invalidate();
 		

@@ -26,6 +26,7 @@ public class AuthLoginAnnotationInterceptor implements HandlerInterceptor {
 	public AuthLoginAnnotationInterceptor() {
 		System.out.println("### AuthLoginAnnotationInterceptor()생성자");
 	}
+
 	// preHandle() : 컨트롤러보다 먼저 수행되는 메서드
 	@Override
 	public boolean preHandle(HttpServletRequest request,
@@ -97,8 +98,9 @@ public class AuthLoginAnnotationInterceptor implements HandlerInterceptor {
 			String method = request.getMethod();
 			String contextPath = request.getContextPath();
 			String requestURI = request.getRequestURI().substring(contextPath.length());
+
 			/*
-			 
+			 * 
 			 * ^ | 문자열의 시작을 의미합니다. 즉, /user/...로 시작하는 경우만 허용됩니다.
 			 * /user/ | 경로의 고정 문자열입니다. 정확히 /user/ 로 시작해야 합니다.
 			 * \\w+ | \w word character (단어 문자) -> 영문 대소문자, 숫자,*밑줄(_)
@@ -110,6 +112,9 @@ public class AuthLoginAnnotationInterceptor implements HandlerInterceptor {
 					(method.equalsIgnoreCase("PUT") ||
 							method.equalsIgnoreCase("GET") ||
 							method.equalsIgnoreCase("DELETE"))) {
+				if (requestURI.equals("/user/logout")) {
+					return true;
+				}
 				String userId = requestURI.substring(requestURI.lastIndexOf("/") + 1);
 				/*
 				 * PUT /user/{id} - modify user by {id}
@@ -126,7 +131,7 @@ public class AuthLoginAnnotationInterceptor implements HandlerInterceptor {
 		}
 		// preHandle의 return은 컨트롤러 요청 uri로 가도 되냐 안되냐를 허가하는 의미임
 		// 따라서 true로하면 컨트롤러 uri로 가게 됨.
-		System.out.println("### AuthLoginAnnotationInterceptor.preHandle() sUserId = "+sUserId);
+		System.out.println("### AuthLoginAnnotationInterceptor.preHandle() sUserId = " + sUserId);
 		return true;
 	}
 
