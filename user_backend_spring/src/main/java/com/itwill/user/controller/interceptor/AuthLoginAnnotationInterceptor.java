@@ -123,10 +123,11 @@ public class AuthLoginAnnotationInterceptor implements HandlerInterceptor {
 
 				}
 			}
-			
+
 		}
 		// preHandle의 return은 컨트롤러 요청 uri로 가도 되냐 안되냐를 허가하는 의미임
 		// 따라서 true로하면 컨트롤러 uri로 가게 됨.
+		System.out.println("### AuthLoginAnnotationInterceptor.preHandle() sUserId = "+sUserId);
 		return true;
 	}
 

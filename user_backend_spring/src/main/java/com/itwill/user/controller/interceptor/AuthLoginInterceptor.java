@@ -72,11 +72,39 @@ public class AuthLoginInterceptor implements HandlerInterceptor {
 		//login처리를 담당하는 사용자 정보를 담고 있는 객체를 가져옴
 		String sUserId = (String) session.getAttribute("sUserId");
 		if (sUserId == null) {
-			// 로그인이 안되어 있는 상태임으로 UnauthorizedUserException을던짐
-			System.out.println("### AuthLoginInterceptor.preHandle() sUserId == null");
+			// 로그인이 안되어 있는 상태임으로 로그인 폼으로 다시 돌려보냄(redirect)
 			throw new UnauthorizedUserException("인증받지않은예외");
 			// 더이상 컨트롤러 요청으로 가지 않도록 false로 반환함
-			//return false;
+		} else {
+			String method = request.getMethod();
+			String contextPath = request.getContextPath();
+			String requestURI = request.getRequestURI().substring(contextPath.length());
+			/*
+			 
+			 * ^ | 문자열의 시작을 의미합니다. 즉, /user/...로 시작하는 경우만 허용됩니다.
+			 * /user/ | 경로의 고정 문자열입니다. 정확히 /user/ 로 시작해야 합니다.
+			 * \\w+ | \w word character (단어 문자) -> 영문 대소문자, 숫자,*밑줄(_)
+			 * 자바문자열 안에서 \w 사용 시 \\w 로 이스케이프 처리
+			 * $ | 문자열의 끝 을 의미합니다. 즉, /user/abc와 정확히 끝나야 하며 `/user/abc/extra` 는 ❌ 매칭 안 됩니다.
+			 * 
+			 */
+			if (requestURI.matches("^/user/\\w+$") &&
+					(method.equalsIgnoreCase("PUT") ||
+							method.equalsIgnoreCase("GET") ||
+							method.equalsIgnoreCase("DELETE"))) {
+				String userId = requestURI.substring(requestURI.lastIndexOf("/") + 1);
+				/*
+				 * PUT /user/{id} - modify user by {id}
+				 * GET /user/{id} - GETs the details of the user with {id}
+				 * DELETE /user/{id} - Delete the user with id
+				 */
+				System.out.println(userId);
+				if (!sUserId.equals(userId)) {
+					throw new UnauthorizedUserException("인증받지않은예외");
+
+				}
+			}
+			
 		}
 
 		// preHandle의 return은 컨트롤러 요청 uri로 가도 되냐 안되냐를 허가하는 의미임
