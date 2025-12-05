@@ -56,6 +56,9 @@ public class BookListStreamMain {
 
         List<Book> sortedBooks2 = books.stream().sorted((b1,b2)->b1.getPrice()-b2.getPrice()).toList();
         sortedBooks2.stream().forEach(System.out::println);
+         System.out.println("-----------------------------");
+        List<Book> sortedBooks3 = books.stream().sorted((b1,b2)->b1.getPublisher().compareTo(b2.getPublisher())).toList();
+        sortedBooks3.stream().forEach(System.out::println);
         System.out.println("-----------------------------");
 
     }
