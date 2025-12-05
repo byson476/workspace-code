@@ -81,12 +81,12 @@ public class AuthLoginInterceptor implements HandlerInterceptor {
 			String requestURI = request.getRequestURI().substring(contextPath.length());
 			/*
 			 
-			 * ^ | 문자열의 시작을 의미합니다. 즉, /user/...로 시작하는 경우만 허용됩니다.
-			 * /user/ | 경로의 고정 문자열입니다. 정확히 /user/ 로 시작해야 합니다.
-			 * \\w+ | \w word character (단어 문자) -> 영문 대소문자, 숫자,*밑줄(_)
-			 * 자바문자열 안에서 \w 사용 시 \\w 로 이스케이프 처리
-			 * $ | 문자열의 끝 을 의미합니다. 즉, /user/abc와 정확히 끝나야 하며 `/user/abc/extra` 는 ❌ 매칭 안 됩니다.
-			 * 
+			 ^ 		| 문자열의 시작을 의미합니다. 즉, /user/...로 시작하는 경우만 허용됩니다.
+			/user/ 	| 경로의 고정 문자열입니다. 정확히 /user/ 로 시작해야 합니다.
+			\\w+ 	| \w word character (단어 문자) -> 영문 대소문자, 숫자,밑줄(_)
+			 			- 자바문자열 안에서 \w 사용 시 \\w 로 이스케이프 처리
+			$ 		| 문자열의 끝 을 의미합니다. 즉, /user/abc와 정확히 끝나야 하며 `/user/abc/extra` 는 ❌ 매칭 안 됩니다.
+			  
 			 */
 			if (requestURI.matches("^/user/\\w+$") &&
 					(method.equalsIgnoreCase("PUT") ||
