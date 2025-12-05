@@ -26,7 +26,10 @@ public class BookListStreamMain {
         List<Book> ebooks=books.stream().filter(book->book.isEbook()).toList();
         ebooks.stream().forEach(book->System.out.println(book));
         System.out.println("----------filter--> mapXX -->forEach ---------------------");
-       
+        books.stream()
+                .filter(book->book.getPrice()> 40000)
+                .mapToInt(book->book.getPrice())
+                .forEach(price->System.out.println(price));
         System.out.println("----------filter--> mapToInt -->average ---------------------");
        
         System.out.println("----------> mapToInt -->average ---------------------");
