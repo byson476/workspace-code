@@ -2,6 +2,7 @@ package com.itwill.security.controller;
 
 import java.security.Principal;
 
+import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
@@ -10,11 +11,17 @@ import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 import jakarta.servlet.http.HttpSession;
+
 /*
 @PreAuthorize("hasRole('USER')")
 @PreAuthorize("hasAuthority('ROLE_USER')")
@@ -41,12 +48,19 @@ public class UserController {
 		return "/login-form";
 	}
 
+	@Operation(summary = "폼 로그인 (x-www-form-urlencoded)")
+	@PostMapping(value = "/login", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+	public void loginSimple(
+			@RequestParam String username,
+			@RequestParam String password,
+		   @RequestParam(name = "_csrf", required = false) String csrfToken) {
+	}
+
 	@GetMapping("/access-denied")
 	public String accessDenied() {
 		return "access-denied";
 	}
 
-	
 	@GetMapping("/user-page")
 	public String userPage(HttpSession session, Authentication authentication) {
 		System.out.println(">>>>" + authentication);
@@ -55,7 +69,7 @@ public class UserController {
 		System.out.println(SecurityContextHolder.getContext().getAuthentication());
 		return "user-page";
 	}
-	
+
 	@GetMapping("/admin-page")
 	public String adminPage() {
 		return "admin-page";

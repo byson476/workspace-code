@@ -2,6 +2,7 @@ package com.itwill.security.controller;
 
 import java.security.Principal;
 
+import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
@@ -10,6 +11,7 @@ import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 /*
@@ -17,6 +19,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @PreAuthorize("hasAnyAuthority('ROLE_USER')")
 @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" OR hasAnyAuthority('ROLE_USER')") == @Secured({"ROLE_USER","ROLE_ADMIN"})
 */
+
+import io.swagger.v3.oas.annotations.Operation;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -30,10 +34,12 @@ public class UserController {
 		return "index";
 	}
 
+	
+
 	@GetMapping("/login-form")
 	public String loginForm(@RequestParam(value = "error", required = false) String error,
-							@RequestParam(value = "message", required = false) String message,
-							Model model) {
+			@RequestParam(value = "message", required = false) String message,
+			Model model) {
 
 		if (error != null) {
 			model.addAttribute("message", "아이디나 패스워드가 올바르지 않습니다.");
