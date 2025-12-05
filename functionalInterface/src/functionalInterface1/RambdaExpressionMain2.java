@@ -6,11 +6,18 @@ public class RambdaExpressionMain2 {
         System.out.println("A.m() 메쏘드 구현");
       };
       a.m();
-
-      B b=(str)->{
+      //인자타입을 사용하지않음
+      B b=(/*String*/ str)->{
         System.out.println("B.m() 메쏘드구현 "+str);
       }; 
       b.m("인자문자열");
+
+      C c=()->{
+        System.out.println("C.m()메쏘드구현");
+        return "c";
+      };
+      System.out.println(c.m());
+
 
     }
 }
