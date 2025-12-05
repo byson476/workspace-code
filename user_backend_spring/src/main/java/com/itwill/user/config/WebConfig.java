@@ -37,7 +37,7 @@ public class WebConfig implements WebMvcConfigurer {
 		/*******AuthLoginInterceptor*************************/
 		AuthLoginInterceptor authLoginInterceptor=new AuthLoginInterceptor();
 		registry.addInterceptor(authLoginInterceptor)
-		.addPathPatterns("/user/**","/user")
+		.addPathPatterns("/user/**")
 		.excludePathPatterns("/user/login");
 		
 		/*******AuthLoginAnnotationInterceptor*************************
