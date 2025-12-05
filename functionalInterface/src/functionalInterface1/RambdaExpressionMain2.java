@@ -18,6 +18,11 @@ public class RambdaExpressionMain2 {
       };
       System.out.println(c.m());
 
+      D d=(x,y)->{
+        System.out.println("D.m()메쏘드구현");
+        return x+y;
+      };
+      System.out.println(d.m(11, 22));
 
     }
 }
