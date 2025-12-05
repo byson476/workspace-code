@@ -2,6 +2,7 @@ package functionalInterface1;
 
 import java.util.Random;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class FunctionalInterfaceMain3 {
@@ -36,6 +37,14 @@ public class FunctionalInterfaceMain3 {
 
 
         System.out.println("-----Function(매개변수 O ,리턴값 O )------");
+        Function<String,Integer> function1=new Function<String,Integer>() {
+            @Override
+            public Integer apply(String str) {
+                return Integer.parseInt(str);
+            }
+        };
+        System.out.println(function1.apply("342342") + 111111);
+
 
         System.out.println("-----Operator(매개변수 O ,리턴값 O )------");
 
