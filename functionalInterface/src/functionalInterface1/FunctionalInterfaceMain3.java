@@ -4,6 +4,7 @@ import java.util.Random;
 import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
@@ -72,9 +73,13 @@ public class FunctionalInterfaceMain3 {
             }
         };
         System.out.println(operator3.apply(1.3, 4.7));
+        BinaryOperator<Double> operator4=(no1,no2)->no1*no2;
+        System.out.println(operator4.apply(134.345654, 4.76634));
+        
+
 
         System.out.println("-----Predicate(매개변수 O ,리턴값 true,false )------");
-        
+        //Predicate<String>
         
 
         
