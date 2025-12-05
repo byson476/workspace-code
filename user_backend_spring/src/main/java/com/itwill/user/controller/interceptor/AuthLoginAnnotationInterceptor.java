@@ -26,7 +26,6 @@ public class AuthLoginAnnotationInterceptor implements HandlerInterceptor {
 	public AuthLoginAnnotationInterceptor() {
 		System.out.println("### AuthLoginAnnotationInterceptor()생성자");
 	}
-
 	// preHandle() : 컨트롤러보다 먼저 수행되는 메서드
 	@Override
 	public boolean preHandle(HttpServletRequest request,

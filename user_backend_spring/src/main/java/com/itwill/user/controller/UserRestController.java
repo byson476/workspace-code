@@ -100,12 +100,9 @@ public class UserRestController {
 	@GetMapping("/{userId}")
 	public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
 			throws Exception, UnauthorizedUserException {
-		/*********************로그인체크******************/		
+		/*********************세션아이디얻기******************/		
 		String sUserId = (String)session.getAttribute("sUserId");
-		if(sUserId==null|| !sUserId.equals(userId)){
-			throw new UnauthorizedUserException("인증받지않은유저입니다");
-		}
-		/*************************************************/			
+		/*****************************************************/			
 		UserDto loginUser=userService.findUser(sUserId);
 		
 		Response response = new Response();
@@ -121,12 +118,7 @@ public class UserRestController {
 	@GetMapping
 	public ResponseEntity<Response> user_list( HttpSession session)
 			throws Exception, UnauthorizedUserException {
-		/*********************로그인체크******************/		
-		String sUserId = (String)session.getAttribute("sUserId");
-		if(sUserId==null){
-			throw new UnauthorizedUserException("인증받지않은유저입니다");
-		}
-		/*************************************************/			
+	
 		List<UserDto> userDtoList=userService.findUserList();
 		
 		Response response = new Response();
@@ -144,12 +136,7 @@ public class UserRestController {
 			@RequestBody UserDto userDto,
 			HttpSession session)
 			throws Exception {
-		/*********************로그인체크******************/		
-		String sUserId = (String)session.getAttribute("sUserId");
-		if(sUserId==null|| !sUserId.equals(userId)){
-			throw new UnauthorizedUserException("인증받지않은유저입니다");
-		}
-		/*************************************************/					
+				
 		userDto.setUserId(userId);
 		userService.update(userDto);
 		
@@ -166,12 +153,9 @@ public class UserRestController {
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, 
 	        											HttpSession session)
 			throws Exception {
-		/*********************로그인체크******************/		
+	/*********************세션아이디얻기******************/		
 		String sUserId = (String)session.getAttribute("sUserId");
-		if(sUserId==null|| !sUserId.equals(userId)){
-			throw new UnauthorizedUserException("인증받지않은유저입니다");
-		}
-		/*************************************************/						
+	/*****************************************************/							
 		userService.remove(sUserId);
 		session.invalidate();
 		
