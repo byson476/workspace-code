@@ -13,14 +13,28 @@
 	}
 	
 
-②mvc-config.xml에 mvc:interceptor설정
-	/***********************************************************************/
-	<mvc:interceptors>
-	    <mvc:interceptor>
-	        <mvc:mapping path="/**"/>  
-	        <bean class="com.itwill.user.controller.AuthLoginAnnotationInterceptor" />
-	    </mvc:interceptor>
-    </mvc:interceptors>
+② WebConfig.java 에 인터셉터등록
+/***********************************************************************/
+	@Configuration
+	public class WebConfig implements WebMvcConfigurer {
+
+		/*
+		* 인터셉터등록
+		*/
+		@Override
+		public void addInterceptors(InterceptorRegistry registry) {
+			
+			/*******AuthLoginAnnotationInterceptor*************************/
+			AuthLoginAnnotationInterceptor authLoginAnnotationInterceptor=
+					new AuthLoginAnnotationInterceptor();
+			registry.addInterceptor(authLoginAnnotationInterceptor)
+			.addPathPatterns("/**")
+			.excludePathPatterns("/css/**")
+			.excludePathPatterns("/js/**")
+			.excludePathPatterns("/image/**");
+			
+		}
+	}
     
 ③LoginCheck 어노테이션생성
 	/***********************************************************************/
