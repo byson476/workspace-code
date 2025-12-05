@@ -38,11 +38,23 @@ public class BookListStreamMain {
                 .average().getAsDouble();
         System.out.println("avg Ebook price:" + avgEBookPrice);
         System.out.println("----------> mapToInt -->average ---------------------");
-        
+        double avgBookPrice = books.stream().mapToInt((book)->book.getPrice()).average().getAsDouble();
+        System.out.println("avg book price:"+avgBookPrice);
         System.out.println("----------> sorted(Comparable) -->toList ---------------------");
-
+        List<Book> sortedBooks1=books.stream().sorted().toList();
+        sortedBooks1.stream().forEach(book->System.out.println(book));
+        sortedBooks1.stream().forEach(System.out::println);
         System.out.println("----------> sorted(Comparator) -->toList ---------------------");
+        Comparator<Book> comparator1=new Comparator<Book>() {
+            public int compare(Book b1, Book b2) {
+                return b1.getPrice()-b2.getPrice();
+            };
+        };
+        Comparator<Book> comparator2=(b1,b2)->b1.getPrice()-b2.getPrice();
 
+
+        List<Book> sortedBooks2 = books.stream(()).sorted(null).toList();
+        Comparator
         System.out.println("-----------------------------");
 
     }
