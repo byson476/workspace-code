@@ -14,27 +14,33 @@
 	
 
 ② WebConfig.java 에 인터셉터등록
-/***********************************************************************/
 	@Configuration
 	public class WebConfig implements WebMvcConfigurer {
-
+		/*
+		@Override
+		public void addCorsMappings(CorsRegistry registry) {
+			registry.addMapping("/**")
+					.allowedOrigins("*")
+					.allowedMethods("*")
+					.allowedHeaders("*")
+					.maxAge(3600);
+		}*/
 		/*
 		* 인터셉터등록
 		*/
 		@Override
 		public void addInterceptors(InterceptorRegistry registry) {
-			
+		
 			/*******AuthLoginAnnotationInterceptor*************************/
 			AuthLoginAnnotationInterceptor authLoginAnnotationInterceptor=
 					new AuthLoginAnnotationInterceptor();
 			registry.addInterceptor(authLoginAnnotationInterceptor)
-			.addPathPatterns("/**")
-			.excludePathPatterns("/css/**")
-			.excludePathPatterns("/js/**")
-			.excludePathPatterns("/image/**");
+			.addPathPatterns("/user/**");
+			
 			
 		}
 	}
+
     
 ③LoginCheck 어노테이션생성
 	/***********************************************************************/
@@ -45,13 +51,19 @@
 	}   
  
 ④LoginCheck 어노테이션 UserController에 적용
+	
 	/***********************************************************************/
-	@Controller
-	public class UserController {
+	@RestController
+	@RequestMapping("/user")
+	public class UserRestController {
+		
+
+		@Operation(summary = "회원정보보기")
 		@LoginCheck
-		@RequestMapping(value = "/user_view")
-		public String user_view(){}
-		@LoginCheck
-		@RequestMapping(value = "/user_list")
-		public String user_list() {	}
+		@GetMapping("/{userId}")
+		public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
+				throws Exception, UnauthorizedUserException {
+			
+		}
+		
 	}

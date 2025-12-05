@@ -5,7 +5,6 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import com.itwill.user.controller.interceptor.AuthLoginAnnotationInterceptor;
-import com.itwill.user.controller.interceptor.AuthLoginInterceptor;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
