@@ -11,7 +11,7 @@ public class BookListStreamMain {
         books.add(new Book("CSS", 30000, "한빛미디어", true));
         books.add(new Book("REACT", 67000, "정보문화사", true));
         books.add(new Book("SPRING BOOT", 45000, "제이펍", false));
-        
+
         for (Book book : books) {
             if (book.isEbook()) {
                 System.out.println(book);
@@ -19,11 +19,12 @@ public class BookListStreamMain {
         }
         
         System.out.println("------------forEach-------------------");
-
+        books.stream().forEach((book)->System.out.println(book));
         System.out.println("----------filter--> forEach---------------------");
-        
+        books.stream().filter(book->book.isEbook()).forEach(book->System.out.println(book));;
         System.out.println("----------filter--> toList---------------------");
-       
+        List<Book> ebooks=books.stream().filter(book->book.isEbook()).toList();
+        ebooks.stream().forEach(book->System.out.println(book));
         System.out.println("----------filter--> mapXX -->forEach ---------------------");
        
         System.out.println("----------filter--> mapToInt -->average ---------------------");
