@@ -40,15 +40,17 @@ public class SecurityConfiguration {
 								"/", // 메인 페이지
 								"/index", // 인덱스 페이지
 								"/login-form", // 로그인 페이지(누구나 접근 가능해야 함)
-								"/authentication", // 인증 정보 확인용 엔드포인트
+								//"/authentication", // 인증 정보 확인용 엔드포인트
 								"/context", // 컨텍스트 정보 확인용
 								"/principle", // Principal 정보 확인용
 								"/access-denied", // 접근 거부 페이지는 모든 사용자 접근 가능
 								"/swagger-ui/**", // Swagger UI
 								"/v3/api-docs/**", // Swagger API Docs
 								"/swagger-ui.html" // Swagger HTML
-						)
-						.permitAll() // 위 URL들은 인증 없이 누구나 접근 가능
+						).permitAll() // 위 URL들은 인증 없이 누구나 접근 가능
+						.requestMatchers("/user-page").hasAnyRole("USER")// 로그인한 관리자 & 일반유져
+						.requestMatchers("/admin-page").hasRole("ADMIN") // 로그인한 관리자
+						.requestMatchers("/authentication").hasAnyRole("USER", "ADMIN") // 로그인한 관리자 & 일반유져
 						.anyRequest().authenticated() // 그 외 모든 요청은 인증 필요
 				)
 

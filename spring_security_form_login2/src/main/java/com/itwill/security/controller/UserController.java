@@ -12,14 +12,14 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-/*
-@PreAuthorize("hasRole('USER')") == @Secured("ROLE_USER")
-@PreAuthorize("hasAnyAuthority('ROLE_USER')")
-@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" OR hasAnyAuthority('ROLE_USER')") == @Secured({"ROLE_USER","ROLE_ADMIN"})
-*/
+
 
 import jakarta.servlet.http.HttpSession;
-
+/*
+@PreAuthorize("hasRole('USER')")
+@PreAuthorize("hasAuthority('ROLE_USER')")
+@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" or hasAnyAuthority('ROLE_USER')")
+*/
 @Controller
 public class UserController {
 
@@ -46,7 +46,7 @@ public class UserController {
 		return "access-denied";
 	}
 
-	@PreAuthorize("hasAuthority('ROLE_USER')")
+	
 	@GetMapping("/user-page")
 	public String userPage(HttpSession session, Authentication authentication) {
 		System.out.println(">>>>" + authentication);
@@ -55,12 +55,16 @@ public class UserController {
 		System.out.println(SecurityContextHolder.getContext().getAuthentication());
 		return "user-page";
 	}
-
-	// @Secured("ROLE_ADMIN")
-	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
+	
 	@GetMapping("/admin-page")
 	public String adminPage() {
 		return "admin-page";
+	}
+
+	@ResponseBody
+	@GetMapping("/context")
+	public SecurityContext securitycontext() {
+		return SecurityContextHolder.getContext();
 	}
 
 	@ResponseBody
@@ -70,8 +74,8 @@ public class UserController {
 	}
 
 	@ResponseBody
-	@GetMapping("/context")
-	public SecurityContext securityConetext() {
-		return SecurityContextHolder.getContext();
+	@GetMapping("/principle")
+	public Object principle() {
+		return SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 	}
 }
