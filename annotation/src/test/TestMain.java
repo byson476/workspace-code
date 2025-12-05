@@ -11,5 +11,7 @@ public class TestMain {
             }
         };
         test2.a();
+
+        
     }
 }
