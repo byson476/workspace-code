@@ -23,20 +23,23 @@ public class WebConfig implements WebMvcConfigurer {
 	 */
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
-		/*******AuthLoginInterceptor*************************
+
+		/*
+		POST 	/user/login 			- 로그인
+		GET 	/user 			        - 회원리스트 
+		GET 	/user/login 			- 로그인체크 
+		GET   	/user/logout			- 로그아웃
+		POST 	/user 					- 회원가입
+		PUT 	/user/{userId} 			- 회원수정
+		GET 	/user/{userId} 			- 회원정보보기
+		DELETE 	/user/{userId} 			- Delete the user with {userId} 
+		*/
+		/*******AuthLoginInterceptor*************************/
 		AuthLoginInterceptor authLoginInterceptor=new AuthLoginInterceptor();
 		registry.addInterceptor(authLoginInterceptor)
-		.addPathPatterns("/**")
-		.excludePathPatterns("/css/**")
-		.excludePathPatterns("/js/**")
-		.excludePathPatterns("/image/**")
+		.addPathPatterns("/user/**","/user")
+		.excludePathPatterns("/user/login");
 		
-		.excludePathPatterns("/user_main")
-		.excludePathPatterns("/user_login_form")
-		.excludePathPatterns("/user_login_action")
-		.excludePathPatterns("/user_write_form")
-		.excludePathPatterns("/user_write_action");
-		*/
 		/*******AuthLoginAnnotationInterceptor*************************
 		AuthLoginAnnotationInterceptor authLoginAnnotationInterceptor=
 				new AuthLoginAnnotationInterceptor();
