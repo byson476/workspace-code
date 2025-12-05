@@ -1,9 +1,11 @@
 package functionalInterface1;
 
 import java.util.Random;
+import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 public class FunctionalInterfaceMain3 {
     public static void main(String[] args) {
@@ -45,8 +47,31 @@ public class FunctionalInterfaceMain3 {
         };
         System.out.println(function1.apply("342342") + 111111);
 
+        Function<String,Integer> function2=(str)->Integer.parseInt(str);
+        System.out.println(function2.apply("342342"));
+
+        Function<String,String> function3=str->str.toUpperCase();
+        System.out.println(function3.apply("lowercase"));
 
         System.out.println("-----Operator(매개변수 O ,리턴값 O )------");
+        UnaryOperator<Integer> operator1=new UnaryOperator<Integer>() {
+            @Override
+            public Integer apply(Integer num) {
+                return num*num;
+            }
+        };
+        System.out.println(operator1.apply(3));
+        UnaryOperator<Integer> operator2=num->num*num;
+        System.out.println(operator2.apply(23));
+        
+        BinaryOperator<Double> operator3=new BinaryOperator<Double>() {
+            @Override
+            public Double apply(Double no1, Double no2) {
+                // TODO Auto-generated method stub
+                return no1*no2;
+            }
+        };
+        System.out.println(operator3.apply(1.3, 4.7));
 
         System.out.println("-----Predicate(매개변수 O ,리턴값 true,false )------");
         
