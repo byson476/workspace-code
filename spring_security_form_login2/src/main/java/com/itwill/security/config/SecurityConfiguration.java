@@ -40,13 +40,13 @@ public class SecurityConfiguration {
 								"/", // 메인 페이지
 								"/index", // 인덱스 페이지
 								"/login-form", // 로그인 페이지(누구나 접근 가능해야 함)
+								"/access-denied", // 접근 거부 페이지는 모든 사용자 접근 가능
+
 								//"/authentication", // 인증 정보 확인용 엔드포인트
 								"/context", // 컨텍스트 정보 확인용
 								"/principle", // Principal 정보 확인용
-								"/access-denied", // 접근 거부 페이지는 모든 사용자 접근 가능
-								"/swagger-ui/**", // Swagger UI
-								"/v3/api-docs/**", // Swagger API Docs
-								"/swagger-ui.html" // Swagger HTML
+								"/css/**", "/js/**", "/images/**", "/webjars/**",
+								"/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html"// Swagger UI, Swagger API Docs,Swagger HTML
 						).permitAll() // 위 URL들은 인증 없이 누구나 접근 가능
 						.requestMatchers("/user-page").hasAnyRole("USER")// 로그인한 관리자 & 일반유져
 						.requestMatchers("/admin-page").hasRole("ADMIN") // 로그인한 관리자
@@ -114,8 +114,8 @@ public class SecurityConfiguration {
 					// ✔️ permitAll() 과 차이점
 					// permitAll() : SecurityFilterChain은 거치나 인증/인가만 검사 안 함
 					// ignoring() : SecurityFilter 자체를 아예 타지 않음 → 성능 향상
+					.requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**")
 					.requestMatchers(PathRequest.toStaticResources().atCommonLocations());
 		};
 	}
-
 }
