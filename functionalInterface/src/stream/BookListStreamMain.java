@@ -11,6 +11,7 @@ public class BookListStreamMain {
         books.add(new Book("CSS", 30000, "한빛미디어", true));
         books.add(new Book("REACT", 67000, "정보문화사", true));
         books.add(new Book("SPRING BOOT", 45000, "제이펍", false));
+        
         for (Book book : books) {
             if (book.isEbook()) {
                 System.out.println(book);
