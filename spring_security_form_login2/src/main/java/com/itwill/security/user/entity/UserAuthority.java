@@ -28,6 +28,7 @@ import lombok.Setter;
 public class UserAuthority implements GrantedAuthority {
 	@SequenceGenerator(name = "user_authority_no_seq", sequenceName = "user_authority_no_seq", initialValue = 1, allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "user_authority_no_seq")
+	
 	@Id
 	private Long no;
 

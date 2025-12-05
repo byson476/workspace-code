@@ -8,7 +8,6 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -18,7 +17,7 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import com.itwill.security.config.handler.CustomAccessDeniedHandler;
 import com.itwill.security.config.handler.CustomAuthenticationFailureHandler;
 import com.itwill.security.config.handler.CustomAuthenticationSuccessHandler;
-import com.itwill.security.user.service.UserDetailsServiceImpl;
+import com.itwill.security.user.service.CustomUserDetailsService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -29,7 +28,7 @@ import lombok.RequiredArgsConstructor;
 public class SecurityConfiguration {
 
 	@Autowired
-	UserDetailsServiceImpl userDetailsService;
+	CustomUserDetailsService userDetailsService;
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
