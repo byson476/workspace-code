@@ -27,7 +27,6 @@ public class FunctionalInterfaceMain3 {
         Supplier<Integer> supplier1=new Supplier<Integer>() {
             @Override
             public Integer get() {
-                // TODO Auto-generated method stub
                 return new Random().nextInt(10);
             }
         };
@@ -68,7 +67,6 @@ public class FunctionalInterfaceMain3 {
         BinaryOperator<Double> operator3=new BinaryOperator<Double>() {
             @Override
             public Double apply(Double no1, Double no2) {
-                // TODO Auto-generated method stub
                 return no1*no2;
             }
         };

@@ -1,10 +1,5 @@
 package functionalInterface2;
 
-import java.util.function.IntConsumer;
-import java.util.function.IntFunction;
-import java.util.function.LongConsumer;
-import java.util.function.Supplier;
-
 public class FunctionalInterfaceUseAClassMain {
     public static void main(String[] args) {
         // 매개변수 없는생성자호출을통한객체얻기
