@@ -7,6 +7,10 @@ public class RambdaExpressionMain2 {
       };
       a.m();
 
-      
+      B b=(str)->{
+        System.out.println("B.m() 메쏘드구현 "+str);
+      }; 
+      b.m("인자문자열");
+
     }
 }
