@@ -1,11 +1,32 @@
 package functionalInterface2;
 
+import java.util.function.IntFunction;
+import java.util.function.Supplier;
+
 public class FunctionalInterfaceUseAClassMain {
     public static void main(String[] args) {
+        System.out.println("------매개변수 없는생성자호출을통한객체얻기-----");
         // 매개변수 없는생성자호출을통한객체얻기
-       
+        Supplier<A> supplier1=new Supplier<A>() {
+            @Override
+            public A get() {
+                return new A();
+            }
+        };
+        System.out.println(supplier1.get());
+        Supplier<A> supplier2=()->new A();
+        System.out.println(supplier2.get());
+        Supplier<A>  supplier3=A::new;
+        System.out.println(supplier3.get());
+         System.out.println("------매개변수 있는생성자호출을통한객체얻기-----");
         // int값을줄테니 매개변수있는A생성자호출해서객체얻기
-        
+        IntFunction<A> intFunction1=new IntFunction<A>() {
+            @Override
+            public A apply(int i) {
+                return new A(i);
+            }
+        };
+        System.out.println(intFunction1.apply(1));
 
         /************ 람다식안에서 A 클래스 static 메쏘드사용 ********** */
         
