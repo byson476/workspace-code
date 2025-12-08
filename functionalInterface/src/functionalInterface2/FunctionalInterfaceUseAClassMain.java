@@ -1,10 +1,15 @@
 package functionalInterface2;
 
+import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
+import java.util.function.LongConsumer;
 import java.util.function.Supplier;
 
 public class FunctionalInterfaceUseAClassMain {
     public static void main(String[] args) {
+        /*
+        :: (method reference operator)
+        */
         System.out.println("------매개변수 없는생성자호출을통한객체얻기-----");
         // 매개변수 없는생성자호출을통한객체얻기
         Supplier<A> supplier1=new Supplier<A>() {
@@ -27,10 +32,22 @@ public class FunctionalInterfaceUseAClassMain {
             }
         };
         System.out.println(intFunction1.apply(1));
-
+        IntFunction<A> intFunction2=i->new A(i);
+        System.out.println(intFunction2.apply(1));
+        IntFunction<A> intFunction3=A::new;
+        System.out.println(intFunction3.apply(1));
         /************ 람다식안에서 A 클래스 static 메쏘드사용 ********** */
+        IntConsumer intConsumer1= x->A.ma(x);
+        intConsumer1.accept(12234);
+        IntConsumer intConsumer2=A::ma;
+        intConsumer2.accept(12234);
+        /************ 람다식안에서 A 클래스 inatance(System.out) 메쏘드사용 ********** */
         
-        /************ 람다식안에서 A 클래스 inatance 메쏘드사용 ********** */
-        
+         /************ 람다식안에서 System.out 메쏘드사용 ********** */
+        LongConsumer longConsumer4 = x-> System.out.println(x);
+        longConsumer4.accept(12345L);
+        LongConsumer longConsumer5 = System.out::println;
+        longConsumer5.accept(12345L);
+
     }
 }
