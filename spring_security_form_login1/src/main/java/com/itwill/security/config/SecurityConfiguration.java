@@ -48,9 +48,9 @@ public class SecurityConfiguration {
 						.loginPage("/login-form") // 커스텀 로그인 페이지
 						.loginProcessingUrl("/login") // 로그인 처리 URL (폼 action)
 						.defaultSuccessUrl("/", true) // 로그인 성공 시 항상 "/"로 이동
-						//.failureUrl("/login-form?error=true") // 실패 시 파라미터와 함께 이동
-						.usernameParameter("username1")// 아이디 파라미터 이름
-						.passwordParameter("password1")// 패쓰워드 파라미터 이름
+						.failureUrl("/login-form?error=true") // 실패 시 파라미터와 함께 이동
+						.usernameParameter("username")// 아이디 파라미터 이름
+						.passwordParameter("password")// 패쓰워드 파라미터 이름
 						.permitAll())
 							
 				// 3. 로그아웃 설정

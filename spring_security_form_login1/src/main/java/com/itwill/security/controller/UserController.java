@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 /*
-@PreAuthorize("hasRole('USER')") == @Secured("ROLE_USER")
+@PreAuthorize("hasRole('USER')")
 @PreAuthorize("hasAnyAuthority('ROLE_USER')")
-@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" OR hasAnyAuthority('ROLE_USER')") == @Secured({"ROLE_USER","ROLE_ADMIN"})
+@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" OR hasAnyAuthority('ROLE_USER')")
 */
 
 import jakarta.servlet.http.HttpSession;
@@ -48,7 +48,7 @@ public class UserController {
 		return "access-denied";
 	}
 
-	
+
 	@PreAuthorize("hasAuthority('ROLE_USER')")
 	@GetMapping("/user-page")
 	public String userPage(HttpSession session) {
