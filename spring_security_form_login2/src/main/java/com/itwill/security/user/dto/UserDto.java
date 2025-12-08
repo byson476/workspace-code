@@ -24,15 +24,20 @@ public class UserDto {
     @Builder.Default
     private List<UserAuthorityDto> authorities = new ArrayList<>();
 
-    public static UserDto toDto(User userEntity) {
+
+     public static UserDto toDto(User userEntity) {
+        if (userEntity == null) return null;
 
         return UserDto.builder()
                 .userId(userEntity.getUserId())
-                .password(userEntity.getPassword())
                 .name(userEntity.getName())
                 .email(userEntity.getEmail())
-                .authorities(userEntity.getAuthorities().stream()
-                        .map(UserAuthorityDto::toDto).collect(Collectors.toList()))
+                // password는 응답에 포함하지 않는 것이 안전!
+                .authorities(
+                    userEntity.getAuthorities().stream()
+                        .map(UserAuthorityDto::toDto)
+                        .collect(Collectors.toList())
+                )
                 .build();
     }
 }

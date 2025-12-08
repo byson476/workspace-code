@@ -30,7 +30,7 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 				.email("user1@gamil.com")
 				.build();
 
-		userService.createUser(user1);
+		//userService.createUser(user1);
 
 		User user2 = User.builder()
 				.userId("user2")
@@ -38,7 +38,7 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 				.email("user2@gamil.com")
 				.build();
 
-		userService.createUser(user2);
+		//userService.createUser(user2);
 
 		User admin = User.builder()
 				.userId("admin")
@@ -49,7 +49,7 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 				.authority("ROLE_ADMIN")
 				.user(admin)
 				.build());
-		userService.createUser(admin);
+		//userService.createUser(admin);
 
 	}
 }

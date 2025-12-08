@@ -18,8 +18,10 @@ public class UserAuthorityDto {
     private Long no;          // user_authority.no
     private String authority; // ROLE_USER, ROLE_ADMIN 등
 
-      public static UserAuthorityDto toDto(UserAuthority entity) {
-        
+       // Entity → DTO
+    public static UserAuthorityDto toDto(UserAuthority entity) {
+        if (entity == null) return null;
+
         return UserAuthorityDto.builder()
                 .no(entity.getNo())
                 .authority(entity.getAuthority())

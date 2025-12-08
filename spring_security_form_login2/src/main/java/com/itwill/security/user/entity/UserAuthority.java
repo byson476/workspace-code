@@ -46,11 +46,16 @@ public class UserAuthority implements GrantedAuthority {
 		return authority;
 	}
 
-	public UserAuthority toEntity(User user) {
-		return UserAuthority.builder()
-				.no(this.no)
-				.authority(this.authority)
-				.user(user)
-				.build();
-	}
+
+	 // DTO → Entity
+    public static UserAuthority toEntity(UserAuthorityDto dto, User user) {
+        if (dto == null) return null;
+
+        return UserAuthority.builder()
+                .no(dto.getNo())
+                .authority(dto.getAuthority())
+                .user(user)
+                .build();
+    }
+   
 }

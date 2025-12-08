@@ -26,12 +26,11 @@ public class UserServiceImpl implements UserService{
         if (userDto.getAuthorities() == null || userDto.getAuthorities().isEmpty()) {
             UserAuthority auth = UserAuthority.builder()
                     .authority("ROLE_USER")
-                    .user(userDto)
-                    .build();
-
-            userDto.addAuthority(auth);
-        }
-		return userRepository.save(user);
+                    .user(User.toEntity(userDto))
+                   .build();
+        }    
+        
+		return null;
 	}
 
 	
