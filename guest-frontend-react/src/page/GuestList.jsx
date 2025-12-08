@@ -23,10 +23,6 @@ function GuestList() {
     console.log(">>> unmount");
    }
   }, []);
-
-  /*  
-
-  */
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
       <tbody>
