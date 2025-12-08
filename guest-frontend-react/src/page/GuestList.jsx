@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import * as guestApi from "../api/guestApiAxios";
 import { useNavigate } from "react-router-dom";
+import GuestItem from "../component/GuestItem";
 
 function GuestList() {
   console.log(">>> GuestList component update");
@@ -69,8 +70,9 @@ function GuestList() {
                   {/*  GuestItem.jsx start */}
 
                   {guests.map((guest) => {
+                    console.log(">>>>>>>>>",guest);
                     return (
-                      
+                      <GuestItem guest={guest} key={guest.guestNo}/>
                     )
                   })}
                   {/*  GuestItem.jsx end   */}

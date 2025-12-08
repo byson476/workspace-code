@@ -1,8 +1,8 @@
 import React from 'react'
 
-function GuestItem() {
+function GuestItem({guest}) {
     return (
-        <tr className="guest_item" key={guest.guestNo}>
+        <tr className="guest_item" key={guest.guestNo} >
             <td width="50" align="center" bgcolor="ffffff" height="20">
                 {guest.guestNo}
             </td>
@@ -10,8 +10,7 @@ function GuestItem() {
                 <a
                     href={`#guest_view/${guest.guestNo}`}
                     className="user guest_item_a"
-                    guest_no="124"
-                >
+                    guest_no="124">
                     {guest.guestTitle}
                 </a>
             </td>
@@ -19,7 +18,7 @@ function GuestItem() {
                 {guest.guestName}
             </td>
             <td width="120" align="center" bgcolor="ffffff">
-                {guest.guestDate.substring(0, 10)}
+                {guest.guestDate.substring(1,10)}
             </td>
         </tr>
     )
