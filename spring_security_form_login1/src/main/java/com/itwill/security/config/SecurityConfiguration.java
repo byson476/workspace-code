@@ -1,12 +1,17 @@
 package com.itwill.security.config;
 
+
+
 import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
+import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
+import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer.AuthorizationManagerRequestMatcherRegistry;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -20,20 +25,20 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfiguration {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+		
+		
 
 		httpSecurity
 				// 1. URL 권한 설정
-				.authorizeHttpRequests(auth -> auth
+				.authorizeHttpRequests((auth) -> auth
 						.requestMatchers(
 								"/",
 								"/index",
 								"/authentication",
 								"/context",
 								"/principle",
-								"/access-denied", // 접근 거부 페이지는 누구나 볼 수 있게
-								"/swagger-ui/**",
-								"/v3/api-docs/**",
-								"/swagger-ui.html")
+								"/access-denied" // 접근 거부 페이지는 누구나 볼 수 있게
+								)
 						.permitAll()
 						.anyRequest().authenticated())
 
@@ -75,6 +80,7 @@ public class SecurityConfiguration {
 					// ✔️ permitAll() 과 차이점
 					// permitAll() : SecurityFilterChain은 거치나 인증/인가만 검사 안 함
 					// ignoring() : SecurityFilter 자체를 아예 타지 않음 → 성능 향상
+					.requestMatchers("/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html")
 					.requestMatchers(PathRequest.toStaticResources().atCommonLocations());
 		};
 	}

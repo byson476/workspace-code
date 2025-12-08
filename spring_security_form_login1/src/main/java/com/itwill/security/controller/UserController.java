@@ -48,6 +48,7 @@ public class UserController {
 		return "access-denied";
 	}
 
+	
 	@PreAuthorize("hasAuthority('ROLE_USER')")
 	@GetMapping("/user-page")
 	public String userPage(HttpSession session) {
