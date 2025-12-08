@@ -49,7 +49,7 @@ public class UserController {
 	}
 
 
-	@PreAuthorize("hasAuthority('ROLE_USER')")
+	@PreAuthorize("hasAuthority('ROLE_USER') or hasAuthority('ROLE_ADMIN')")
 	@GetMapping("/user-page")
 	public String userPage(HttpSession session) {
 		System.out.println(">>>>>>>>>" +
@@ -59,7 +59,7 @@ public class UserController {
 	}
 
 
-	@PreAuthorize("hasAuthority('ROLE_ADMIN') or hasAnyAuthority('ROLE_USER')")
+	@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
 	@GetMapping("/admin-page")
 	public String adminPage() {
 		return "admin-page";
