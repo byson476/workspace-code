@@ -41,8 +41,14 @@ public class FunctionalInterfaceUseAClassMain {
         intConsumer1.accept(12234);
         IntConsumer intConsumer2=A::ma;
         intConsumer2.accept(12234);
-        /************ 람다식안에서 A 클래스 inatance(System.out) 메쏘드사용 ********** */
+        /************ 람다식안에서 A 클래스 inatance 메쏘드사용 ********** */
+        A a=new A();
+        LongConsumer longConsumer1=x->a.mb(x);
+        longConsumer1.accept(12345L);
         
+        LongConsumer longConsumer2=a::mb;
+        longConsumer2.accept(12345L);
+
          /************ 람다식안에서 System.out 메쏘드사용 ********** */
         LongConsumer longConsumer4 = x-> System.out.println(x);
         longConsumer4.accept(12345L);
