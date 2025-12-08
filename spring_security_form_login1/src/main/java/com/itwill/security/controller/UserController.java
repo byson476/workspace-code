@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 /*
 @PreAuthorize("hasRole('USER')")
 @PreAuthorize("hasAnyAuthority('ROLE_USER')")
-@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" OR hasAnyAuthority('ROLE_USER')")
+@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" or hasAnyAuthority('ROLE_USER')")
 */
 
 import jakarta.servlet.http.HttpSession;
@@ -59,7 +59,7 @@ public class UserController {
 	}
 
 
-	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
+	@PreAuthorize("hasAuthority('ROLE_ADMIN') or hasAnyAuthority('ROLE_USER')")
 	@GetMapping("/admin-page")
 	public String adminPage() {
 		return "admin-page";
