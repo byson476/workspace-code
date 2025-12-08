@@ -24,7 +24,7 @@ public class BookListStreamMain {
         ;
         System.out.println("----------filter--> toList---------------------");
         List<Book> ebooks = books.stream().filter(book -> book.isEbook()).toList();
-        ebooks.stream().forEach(book -> System.out.println(book));
+        ebooks.forEach(book -> System.out.println(book));
         System.out.println("----------filter--> mapXX -->forEach ---------------------");
         books.stream()
                 .filter(book -> book.getPrice() > 40000)
@@ -41,8 +41,8 @@ public class BookListStreamMain {
         System.out.println("avg book price:"+avgBookPrice);
         System.out.println("----------> sorted(Comparable) -->toList ---------------------");
         List<Book> sortedBooks1=books.stream().sorted().toList();
-        sortedBooks1.stream().forEach(book->System.out.println(book));
-        sortedBooks1.stream().forEach(System.out::println);
+        sortedBooks1.forEach(book->System.out.println(book));
+        sortedBooks1.forEach(System.out::println);
         System.out.println("----------> sorted(Comparator) -->toList ---------------------");
         /*
         Comparator<Book> comparator1=new Comparator<Book>() {
