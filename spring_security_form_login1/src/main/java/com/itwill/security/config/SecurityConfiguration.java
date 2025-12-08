@@ -5,13 +5,10 @@ package com.itwill.security.config;
 import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
-import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
-import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer.AuthorizationManagerRequestMatcherRegistry;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -25,9 +22,6 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfiguration {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-		
-		
-
 		httpSecurity
 				// 1. URL 권한 설정
 				.authorizeHttpRequests((auth) -> auth
@@ -81,7 +75,7 @@ public class SecurityConfiguration {
 					// ✔️ permitAll() 과 차이점
 					// permitAll() : SecurityFilterChain은 거치나 인증/인가만 검사 안 함
 					// ignoring() : SecurityFilter 자체를 아예 타지 않음 → 성능 향상
-					//.requestMatchers("/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html")
+					.requestMatchers("/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html")
 					.requestMatchers(PathRequest.toStaticResources().atCommonLocations());
 		};
 	}
@@ -96,6 +90,7 @@ public class SecurityConfiguration {
 		UserDetails user1 = User.withUsername("user1").password(passwordEncoder().encode("1111")).roles("USER").build();
 		UserDetails user2 = User.withUsername("user2").password(passwordEncoder().encode("2222")).roles("USER").build();
 		UserDetails admin = User.withUsername("admin").password(passwordEncoder().encode("admin")).roles("ADMIN").build();
+		System.out.println("### "+user1);
 		return new InMemoryUserDetailsManager(user1, user2, admin);
 	}
 
