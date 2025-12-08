@@ -80,7 +80,7 @@ public class SecurityConfiguration {
 					// ✔️ permitAll() 과 차이점
 					// permitAll() : SecurityFilterChain은 거치나 인증/인가만 검사 안 함
 					// ignoring() : SecurityFilter 자체를 아예 타지 않음 → 성능 향상
-					.requestMatchers("/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html")
+					//.requestMatchers("/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html")
 					.requestMatchers(PathRequest.toStaticResources().atCommonLocations());
 		};
 	}
