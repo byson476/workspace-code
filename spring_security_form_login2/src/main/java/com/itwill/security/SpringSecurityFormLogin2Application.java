@@ -25,7 +25,7 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 
 		User user1 = User.builder()
-				.userid("user1")
+				.userId("user1")
 				.password(passwordEncoder.encode("1111"))
 				.email("user1@gamil.com")
 				.build();
@@ -33,7 +33,7 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 		userService.createUser(user1);
 
 		User user2 = User.builder()
-				.userid("user2")
+				.userId("user2")
 				.password(passwordEncoder.encode("2222"))
 				.email("user2@gamil.com")
 				.build();
@@ -41,7 +41,7 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 		userService.createUser(user2);
 
 		User admin = User.builder()
-				.userid("admin")
+				.userId("admin")
 				.password(passwordEncoder.encode("admin"))
 				.email("admin@gamil.com")
 				.build();

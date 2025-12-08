@@ -35,13 +35,13 @@ public class CustomUserDetailsService implements UserDetailsService {
                         .toList();
 
         return new UserDetailsImpl(
-                user.getUserid(),
+                user.getUserId(),
                 user.getPassword(),
                 authorities,
-                user.isAccountNonExpired(),
-                user.isAccountNonLocked(),
-                user.isCredentialsNonExpired(),
-                user.isEnabled()
+                true,
+                true,
+                true,
+                true
         );
     }
 }

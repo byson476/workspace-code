@@ -2,6 +2,8 @@ package com.itwill.security.user.entity;
 
 import org.springframework.security.core.GrantedAuthority;
 
+import com.itwill.security.user.dto.UserAuthorityDto;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -28,7 +30,7 @@ import lombok.Setter;
 public class UserAuthority implements GrantedAuthority {
 	@SequenceGenerator(name = "user_authority_no_seq", sequenceName = "user_authority_no_seq", initialValue = 1, allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "user_authority_no_seq")
-	
+
 	@Id
 	private Long no;
 
@@ -36,11 +38,19 @@ public class UserAuthority implements GrantedAuthority {
 	private String authority;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name="userid", referencedColumnName="userid")
+	@JoinColumn(name = "userid", referencedColumnName = "userid")
 	private User user;
 
 	@Override
 	public String getAuthority() {
 		return authority;
+	}
+
+	public UserAuthority toEntity(User user) {
+		return UserAuthority.builder()
+				.no(this.no)
+				.authority(this.authority)
+				.user(user)
+				.build();
 	}
 }

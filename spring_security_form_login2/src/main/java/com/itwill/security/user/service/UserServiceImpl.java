@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.itwill.security.user.dto.UserDto;
 import com.itwill.security.user.entity.User;
 import com.itwill.security.user.entity.UserAuthority;
 import com.itwill.security.user.repository.UserRepository;
@@ -16,19 +17,19 @@ public class UserServiceImpl implements UserService{
 
 	
 
-	public Optional<User> findByUserid(String userId) {
-		return userRepository.findByUserid(userId);
+	public UserDto findByUserid(String userId) {
+		return UserDto.toDto(userRepository.findByUserid(userId).get());
 	}
 
-	public User createUser(User user) {
+	public UserDto createUser(UserDto userDto) {
         // 권한이 없으면 ROLE_USER 자동 추가
-        if (user.getAuthorities() == null || user.getAuthorities().isEmpty()) {
+        if (userDto.getAuthorities() == null || userDto.getAuthorities().isEmpty()) {
             UserAuthority auth = UserAuthority.builder()
                     .authority("ROLE_USER")
-                    .user(user)
+                    .user(userDto)
                     .build();
 
-            user.addAuthority(auth);
+            userDto.addAuthority(auth);
         }
 		return userRepository.save(user);
 	}
