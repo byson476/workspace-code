@@ -46,7 +46,6 @@ public class SecurityConfiguration {
                                                                 "/context",
                                                                 "/principle")
                                                 .permitAll()
-
                                                 // ✅ 로그인한 사용자만 사용 가능한 진단용/테스트용 엔드포인트
                                                 /*
                                                  * .requestMatchers(
