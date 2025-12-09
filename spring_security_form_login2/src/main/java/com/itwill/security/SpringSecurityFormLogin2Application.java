@@ -1,7 +1,6 @@
 package com.itwill.security;
 
 import java.util.List;
-import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -11,8 +10,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.itwill.security.user.dto.UserAuthorityDto;
 import com.itwill.security.user.dto.UserDto;
-import com.itwill.security.user.entity.User;
-import com.itwill.security.user.entity.UserAuthority;
 import com.itwill.security.user.service.UserService;
 
 @SpringBootApplication
