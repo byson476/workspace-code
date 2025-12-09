@@ -1,6 +1,7 @@
 package com.itwill.security.user.service;
 
 import java.util.Collection;
+import java.util.Optional;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -26,20 +27,25 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Transactional(readOnly = true) // ★ 세션 열어둔 상태에서 엔티티 접근
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         System.out.println(">>>> loadUserByUsername:"+username);
-
-
-        User user = userRepository.findByUserId(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
-
+        
+         User userEntity = userRepository.findByUserId(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username)); 
+        /*
+        Optional<User> user =  userRepository.findByUserId(username);
+       
+        if(user.isEmpty()){
+                throw new UsernameNotFoundException("User not found: " + username);
+        }
+         */       
         // 여기서 authorities 컬렉션을 완전히 초기화 + 변환
         Collection<? extends GrantedAuthority> authorities =
-                user.getAuthorities().stream()
+                userEntity.getAuthorities().stream()
                         .map(auth -> new SimpleGrantedAuthority(auth.getAuthority()))
                         .toList();
 
         return new UserDetailsImpl(
-                user.getUserId(),
-                user.getPassword(),
+                userEntity.getUserId(),
+                userEntity.getPassword(),
                 authorities,
                 true,
                 true,

@@ -80,9 +80,9 @@ public class User {
         // 2. 권한 DTO -> 엔티티 변환해서 추가
         if (userDto.getAuthorities() != null) {
             userDto.getAuthorities().stream()
-                    .map(authDto -> UserAuthority.builder()
-                            .no(authDto.getNo())
-                            .authority(authDto.getAuthority())
+                    .map(userAuthorityDto -> UserAuthority.builder()
+                            .no(userAuthorityDto.getNo())
+                            .authority(userAuthorityDto.getAuthority())
                             .build())
                     .forEach(userEntity::addAuthority);
         }

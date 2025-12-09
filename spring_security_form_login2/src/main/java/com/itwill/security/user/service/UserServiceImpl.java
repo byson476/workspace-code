@@ -34,20 +34,20 @@ public class UserServiceImpl implements UserService {
 	public UserDto createUser(UserDto userDto) {
 
 		// 1. DTO → Entity 변환 (User.toEntity 안에서 authorities 도 같이 변환됨)
-		User user = User.toEntity(userDto);
+		User userEnitity = User.toEntity(userDto);
 
 		// 2. 권한이 하나도 없으면 ROLE_USER 기본 권한 추가
-		if (user.getAuthorities() == null || user.getAuthorities().isEmpty()) {
+		if (userEnitity.getAuthorities() == null || userEnitity.getAuthorities().isEmpty()) {
 			UserAuthority defaultAuth = UserAuthority.builder()
 					.authority("ROLE_USER")
 					.build();
 
 			// 연관관계 편의 메서드 사용 (User.addAuthority)
-			user.addAuthority(defaultAuth);
+			userEnitity.addAuthority(defaultAuth);
 		}
 
 		// 3. 저장
-		User savedUser = userRepository.save(user);
+		User savedUser = userRepository.save(userEnitity);
 
 		// 4. 저장된 엔티티를 다시 DTO 로 변환해서 반환
 		return UserDto.toDto(savedUser);
