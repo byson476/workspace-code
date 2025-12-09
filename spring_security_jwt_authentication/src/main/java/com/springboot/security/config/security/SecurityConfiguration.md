@@ -30,13 +30,17 @@ public class SecurityConfiguration {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.httpBasic((httpBasicConfig) -> {
+        httpSecurity
+        .httpBasic((httpBasicConfig) -> {
             httpBasicConfig.disable();
-        }).csrf((csrfConfig) -> {
+        })
+        .csrf((csrfConfig) -> {
             csrfConfig.disable();
-        }).sessionManagement((sessionManagementConfig) -> {
+        })
+        .sessionManagement((sessionManagementConfig) -> {
             sessionManagementConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        }).authorizeHttpRequests((authorizeHttpRequestsConfig) -> {
+        })
+        .authorizeHttpRequests((authorizeHttpRequestsConfig) -> {
             authorizeHttpRequestsConfig.requestMatchers("/user/join",
                     "/user/login",
                     "/user/exception",
@@ -45,11 +49,13 @@ public class SecurityConfiguration {
             authorizeHttpRequestsConfig.requestMatchers(HttpMethod.GET, "/product/**").permitAll();
             authorizeHttpRequestsConfig.requestMatchers("**exception**").permitAll();
             authorizeHttpRequestsConfig.anyRequest().hasAnyRole("ADMIN");
-        }).exceptionHandling((exceptionHandlingConfig) -> {
+        })
+        .exceptionHandling((exceptionHandlingConfig) -> {
             exceptionHandlingConfig.accessDeniedHandler(new CustomAccessDeniedHandler());
             exceptionHandlingConfig.authenticationEntryPoint(new CustomAuthenticationEntryPoint());
 
-        }).addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider),
+        })
+        .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider),
                 UsernamePasswordAuthenticationFilter.class);
 
         return httpSecurity.build();
