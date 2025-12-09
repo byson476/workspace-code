@@ -56,8 +56,8 @@ public class UserController {
 	@Operation(summary = "폼 로그인 (x-www-form-urlencoded)")
 	@PostMapping(value = "/login", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
 	public void loginSimple(
-			@RequestParam String username,
-			@RequestParam String password,
+			@RequestParam(name="username") String username,
+			@RequestParam(name="password") String password,
 		   @RequestParam(name = "_csrf", required = false) String csrfToken) {
 	}
 
