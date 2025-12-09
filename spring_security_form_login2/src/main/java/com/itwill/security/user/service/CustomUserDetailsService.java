@@ -11,7 +11,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.itwill.security.user.details.UserDetailsImpl;
+import com.itwill.security.user.dto.UserDetailsImpl;
 import com.itwill.security.user.entity.User;
 import com.itwill.security.user.repository.UserRepository;
 

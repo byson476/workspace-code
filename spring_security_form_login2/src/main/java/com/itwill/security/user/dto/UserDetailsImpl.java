@@ -1,4 +1,4 @@
-package com.itwill.security.user.details;
+package com.itwill.security.user.dto;
 
 import java.util.Collection;
 
