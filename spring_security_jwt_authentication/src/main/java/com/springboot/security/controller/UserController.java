@@ -24,6 +24,7 @@ import com.springboot.security.data.dto.UserDto;
 import com.springboot.security.service.UserService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
@@ -86,6 +87,7 @@ public class UserController {
 	}
 
 	@GetMapping(value = "/securityContext")
+	@SecurityRequirement(name = "BearerAuth")
 	public SecurityContext securityConetxt() {
 		return SecurityContextHolder.getContext();
 	}
