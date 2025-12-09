@@ -25,11 +25,24 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public UserDto findByUserid(String userId) {
 		// Optional.get() 그대로 쓰면 NPE 나니까 map 으로 한 번 감싸주는게 안전
+		/*
 		return userRepository.findByUserId(userId)
 				.map(UserDto::toDto)
 				.orElse(null); // orElseThrow(...) 로 예외 던지도록 바꿔도 됨
-	}
+		*/		
+		Optional<User> optionalUser= userRepository.findByUserId(userId);
+		User userEntity=null;
+		if(optionalUser.isPresent()){
+			userEntity=optionalUser.get();
+		}
+		return UserDto.toDto(userEntity);
 
+		
+	}
+	
+	public User findByUserid2(String userId) {
+		return userRepository.findByUserId(userId).get();
+	}
 	@Override
 	public UserDto createUser(UserDto userDto) {
 

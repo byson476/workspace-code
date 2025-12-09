@@ -55,7 +55,7 @@ public class SecurityConfiguration {
                                                  * ).authenticated()
                                                  */
                                                 // ✅ ROLE_USER, ROLE_ADMIN 둘 다 접근 가능
-                                                .requestMatchers("/user-page").hasAnyRole("USER", "ADMIN")
+                                                .requestMatchers("/user-page","/users/**").hasAnyRole("USER", "ADMIN")
 
                                                 // ✅ ROLE_ADMIN 만 접근 가능
                                                 .requestMatchers("/admin-page").hasRole("ADMIN")

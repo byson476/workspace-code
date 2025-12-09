@@ -2,6 +2,7 @@ package com.itwill.security.user.entity;
 
 import org.springframework.security.core.GrantedAuthority;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.itwill.security.user.dto.UserAuthorityDto;
 
 import jakarta.persistence.Column;
@@ -37,6 +38,7 @@ public class UserAuthority implements GrantedAuthority {
 	@Column(nullable = false)
 	private String authority;
 
+	//@JsonIgnoreProperties
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "userid", referencedColumnName = "userid")
 	private User user;

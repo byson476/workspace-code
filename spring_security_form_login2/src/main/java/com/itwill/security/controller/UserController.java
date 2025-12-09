@@ -10,10 +10,14 @@ import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.itwill.security.user.dto.UserDto;
+import com.itwill.security.user.entity.User;
+import com.itwill.security.user.service.UserServiceImpl;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpSession;
 
@@ -24,6 +28,12 @@ import jakarta.servlet.http.HttpSession;
 */
 @Controller
 public class UserController {
+
+    private final UserServiceImpl userServiceImpl;
+
+    UserController(UserServiceImpl userServiceImpl) {
+        this.userServiceImpl = userServiceImpl;
+    }
 
 	@GetMapping(value = { "/", "/index" })
 	public String main(Authentication authentication, Principal principal) {
@@ -86,5 +96,15 @@ public class UserController {
 	@GetMapping("/principle")
 	public Object principle() {
 		return SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+	}
+	@ResponseBody
+	@GetMapping("/users/{userId}")
+	public UserDto findByUserId(@PathVariable(name = "userId") String userId) {
+		return userServiceImpl.findByUserid(userId);
+	}
+	@ResponseBody
+	@GetMapping("/users2/{userId}")
+	public User findByUserId2(@PathVariable(name = "userId") String userId) {
+		return userServiceImpl.findByUserid2(userId);
 	}
 }

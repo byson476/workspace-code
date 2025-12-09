@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.itwill.security.user.dto.UserAuthorityDto;
 import com.itwill.security.user.dto.UserDto;
 
@@ -42,7 +43,7 @@ public class User {
 
     @Column(nullable = false)
     private String email;
-
+    //@JsonIgnoreProperties
     @Builder.Default
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private Set<UserAuthority> authorities = new HashSet<>();

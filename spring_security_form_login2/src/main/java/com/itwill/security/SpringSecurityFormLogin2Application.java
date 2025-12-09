@@ -50,7 +50,9 @@ public class SpringSecurityFormLogin2Application implements CommandLineRunner {
 				.password(passwordEncoder.encode("admin"))
 				.name("어드민")
 				.email("admin@gamil.com")
-				.authorities(List.of(UserAuthorityDto.builder().authority("ROLE_ADMIN").build()))
+				.authorities(List.of(UserAuthorityDto.builder().authority("ROLE_ADMIN").build(),
+									 UserAuthorityDto.builder().authority("ROLE_USER").build(),
+									 UserAuthorityDto.builder().authority("ROLE_MANAGER").build()))
 				.build();
 
 		userService.createUser(userDto3);
