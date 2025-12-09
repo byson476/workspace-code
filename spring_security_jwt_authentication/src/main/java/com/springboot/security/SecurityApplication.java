@@ -24,6 +24,7 @@ public class SecurityApplication implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
+		
 		 User user1 = User.builder()
 	                .uid("user1")
 	                .name("김경호1")
