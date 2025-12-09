@@ -25,6 +25,9 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     @Transactional(readOnly = true) // ★ 세션 열어둔 상태에서 엔티티 접근
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        System.out.println(">>>> loadUserByUsername:"+username);
+
+
         User user = userRepository.findByUserId(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 

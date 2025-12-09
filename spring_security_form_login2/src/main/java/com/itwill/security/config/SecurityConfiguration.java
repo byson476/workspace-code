@@ -33,7 +33,7 @@ public class SecurityConfiguration {
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
 
-                httpSecurity
+                httpSecurity                               
                                 // 1. URL 권한 설정
                                 .authorizeHttpRequests(auth -> auth
                                                 // ✅ 완전 공개(누구나 접근 가능)
