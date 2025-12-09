@@ -1,7 +1,5 @@
 package com.itwill.security.config;
 
-import java.io.IOException;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
@@ -10,22 +8,17 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
 
 import com.itwill.security.config.handler.CustomAccessDeniedHandler;
 import com.itwill.security.config.handler.CustomAuthenticationFailureHandler;
 import com.itwill.security.config.handler.CustomAuthenticationSuccessHandler;
 import com.itwill.security.user.service.CustomUserDetailsService;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 @Configuration
@@ -86,12 +79,10 @@ public class SecurityConfiguration {
                                                 .logoutUrl("/logout")
                                                 .logoutSuccessUrl("/")
                                                 .permitAll())
-
                                 // 4. 예외(권한 부족) 처리
                                 .exceptionHandling(exception -> {
                                         exception.accessDeniedHandler(new CustomAccessDeniedHandler("/access-denied"));
                                 })
-
                                 // 5. 사용자 정보 서비스 설정
                                 .userDetailsService(userDetailsService);
 

@@ -10,7 +10,8 @@
 
 <div class="container center-contents">
     <div class="row">
-        <h1 class="title display-5 text-danger"> 접근 권한이 없습니다.<span th:text="[${param.message}]"> </span> </h1>
+        <h1 class="title display-5 text-danger"> 접근 권한이 없습니다. </h1>
+        <div th:text="${param.message}"> ERROR MESSAGE </div>
          
     </div>
     <div class="links">
