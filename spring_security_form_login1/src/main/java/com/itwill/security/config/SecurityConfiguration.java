@@ -1,14 +1,14 @@
 package com.itwill.security.config;
 
-
-
 import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
+import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -23,6 +23,7 @@ public class SecurityConfiguration {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
 		httpSecurity
+				.csrf((t) -> t.disable())
 				// 1. URL 권한 설정
 				.authorizeHttpRequests((auth) -> auth
 						.requestMatchers(
@@ -32,12 +33,12 @@ public class SecurityConfiguration {
 								"/context",
 								"/principle",
 								"/access-denied" // 접근 거부 페이지는 누구나 볼 수 있게
-								)
+						)
 						.permitAll()
 						.anyRequest().authenticated())
 
 				// 2. 로그인 설정
-				
+
 				.formLogin(form -> form
 						.loginPage("/login-form") // 커스텀 로그인 페이지
 						.loginProcessingUrl("/login") // 로그인 처리 URL (폼 action)
@@ -46,7 +47,7 @@ public class SecurityConfiguration {
 						.usernameParameter("username")// 아이디 파라미터 이름
 						.passwordParameter("password")// 패쓰워드 파라미터 이름
 						.permitAll())
-							
+
 				// 3. 로그아웃 설정
 				.logout(logout -> logout
 						.logoutUrl("/logout") // 로그아웃 요청 URL
@@ -75,7 +76,7 @@ public class SecurityConfiguration {
 					// ✔️ permitAll() 과 차이점
 					// permitAll() : SecurityFilterChain은 거치나 인증/인가만 검사 안 함
 					// ignoring() : SecurityFilter 자체를 아예 타지 않음 → 성능 향상
-					.requestMatchers("/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html")
+					.requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html")
 					.requestMatchers(PathRequest.toStaticResources().atCommonLocations());
 		};
 	}
@@ -89,8 +90,9 @@ public class SecurityConfiguration {
 	public InMemoryUserDetailsManager userDetailsService() {
 		UserDetails user1 = User.withUsername("user1").password(passwordEncoder().encode("1111")).roles("USER").build();
 		UserDetails user2 = User.withUsername("user2").password(passwordEncoder().encode("2222")).roles("USER").build();
-		UserDetails admin = User.withUsername("admin").password(passwordEncoder().encode("admin")).roles("ADMIN").build();
-		System.out.println("### "+user1);
+		UserDetails admin = User.withUsername("admin").password(passwordEncoder().encode("admin")).roles("ADMIN")
+				.build();
+		System.out.println("### " + user1);
 		return new InMemoryUserDetailsManager(user1, user2, admin);
 	}
 

@@ -10,6 +10,7 @@ import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 /*
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import jakarta.servlet.http.HttpSession;
 
+
 @Controller
 public class UserController {
 
@@ -29,8 +31,14 @@ public class UserController {
 		System.out.println(principal);
 		return "index";
 	}
-
+	@PostMapping("/login")
+	public String login(@RequestParam(name="username") String username,@RequestParam(name="password") String password){
+		
+		
+		return "";
+	}
 	
+
 
 	@GetMapping("/login-form")
 	public String loginForm(@RequestParam(value = "error", required = false) String error,
