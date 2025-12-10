@@ -30,7 +30,7 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
 
        String exceptionClassName = ex.getClass().getSimpleName();
        System.out.println(">>>>>>>>>>>>>>> "+exceptionClassName);
-       //InsufficientAuthenticationException
+       
                 
         ObjectMapper objectMapper = new ObjectMapper();
         LOGGER.info("[commence] 인증 실패로 response.sendError 발생");
