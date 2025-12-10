@@ -8,8 +8,8 @@ public class KakaoUserInfo implements Oauth2UserInfo{
     private Map<String, Object> attributesProfile;
 
     public KakaoUserInfo(Map<String, Object> attributes) {
-        /*
         System.out.println(attributes);
+        /*
             {id=2131420196,
             connected_at=2022-02-22T15:50:21Z,
             properties={nickname=이름},

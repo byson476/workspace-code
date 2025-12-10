@@ -35,10 +35,10 @@ public class PrincipalOauth2UserService extends DefaultOAuth2UserService {
         System.out.println(">>> 인증유저" + oAuth2User);
         System.out.println("***********useRequest********");
         System.out.println(userRequest);
-        System.out.println("clientRegistration : " +userRequest.getClientRegistration().getClientName());
-        System.out.println("clientRegistration : " +userRequest.getClientRegistration().getClientId());
+        System.out.println("getClientName : " +userRequest.getClientRegistration().getClientName());
+        System.out.println("getClientId : " +userRequest.getClientRegistration().getClientId());
         System.out.println("accestoken : " +userRequest.getAccessToken().getTokenValue());
-        System.out.println("additionaparameter : " +userRequest.getAdditionalParameters());
+        System.out.println("getAdditionalParameters : " +userRequest.getAdditionalParameters());
         System.out.println("***********END********");
         Oauth2UserInfo oauth2UserInfo = null;
         String provider = userRequest.getClientRegistration().getRegistrationId();    //google 또는 naver
