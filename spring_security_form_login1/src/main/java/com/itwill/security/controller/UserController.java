@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')" or hasAnyAuthority('ROLE_USER')")
 */
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpSession;
 
 
@@ -31,6 +32,7 @@ public class UserController {
 		System.out.println(principal);
 		return "index";
 	}
+	@Operation(summary = "스프링시큐리티로그인(x-www-form-urlencoded)")
 	@PostMapping("/login")
 	public String login(@RequestParam(name="username") String username,@RequestParam(name="password") String password){
 		
