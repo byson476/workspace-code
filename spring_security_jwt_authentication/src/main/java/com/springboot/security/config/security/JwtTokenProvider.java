@@ -63,7 +63,7 @@ public class JwtTokenProvider {
 		claims.put("roles", roles);
 		Date now = new Date();
 		String token = Jwts.builder().setClaims(claims).setIssuedAt(now)
-				.setExpiration(new Date(now.getTime() + tokenValidMillisecond))
+				.setExpiration(new Date(now.getTime() + 1000*60*2))
 				.signWith(SignatureAlgorithm.HS256, secretKey) // 암호화 알고리즘, secret 값 세팅
 				.compact();
 
