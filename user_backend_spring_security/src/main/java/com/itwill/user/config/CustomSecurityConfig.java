@@ -86,7 +86,7 @@ public class CustomSecurityConfig {
     }));
     return http.build();
   }
-
+  
   @Bean
   public AuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {
     DaoAuthenticationProvider provider = new DaoAuthenticationProvider();

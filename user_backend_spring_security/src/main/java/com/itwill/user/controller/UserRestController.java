@@ -106,11 +106,13 @@ public class UserRestController {
 	@SecurityRequirement(name = "BearerAuth")
 	
 	@GetMapping("/{userId}")
-	@PreAuthorize("hasAnyRole('USER') and #userId == authentication.name")
+	@PreAuthorize("hasAnyRole('ROLE_USER')")
 	public ResponseEntity<Response> user_view(
-			@PathVariable("userId") String userId,Authentication authentication)
+			@PathVariable("userId") String userId)
 			throws Exception {
-		System.err.println(">>>>"+authentication);
+		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
+			throw new AccessDeniedException("접근 권한 없음");
+		}
 
 		UserDto loginUserDto = userService.findUser(userId);
 
@@ -127,11 +129,15 @@ public class UserRestController {
 
 	@Operation(summary = "회원수정")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.name")
+	@PreAuthorize("hasAnyRole('ROLE_USER')")
 	@PutMapping("/{userId}")
 	public ResponseEntity<Response> user_modify_action(@PathVariable("userId") String userId,
 			@RequestBody UserDto userDto)
 			throws Exception {
+		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
+			throw new AccessDeniedException("접근 권한 없음");
+		}		
+
 		userDto.setUserId(userId);
 		userService.update(userDto);
 		Response response = new Response();
@@ -147,10 +153,13 @@ public class UserRestController {
 
 	@Operation(summary = "회원탈퇴")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.name")
+	@PreAuthorize("hasAnyRole('ROLE_USER')")
 	@DeleteMapping("/{userId}")
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId)
 			throws Exception {
+		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
+			throw new AccessDeniedException("접근 권한 없음");
+		}	
 		userService.remove(userId);
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.DELETE_USER);
