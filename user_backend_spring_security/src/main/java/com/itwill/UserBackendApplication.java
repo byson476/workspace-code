@@ -5,12 +5,12 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import com.itwill.user.entity.User;
 import com.itwill.user.entity.UserRole;
 import com.itwill.user.repository.UserRepository;
 
 @SpringBootApplication
+
 public class UserBackendApplication implements CommandLineRunner {
 	@Autowired
 	UserRepository userRepository;

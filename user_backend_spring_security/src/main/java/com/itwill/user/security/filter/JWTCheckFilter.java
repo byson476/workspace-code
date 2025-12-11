@@ -41,7 +41,8 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     if (path.startsWith("/swagger") ||
         path.startsWith("/v3/api-docs") ||
         path.startsWith("/swagger-ui") ||
-        path.startsWith("/api-docs") || path.startsWith("/error")) {
+        path.startsWith("/api-docs") || 
+        path.startsWith("/error")) {
       return true;
     }
 
@@ -117,10 +118,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
       PrintWriter printWriter = response.getWriter();
       printWriter.println(jsonStr);
       printWriter.close();
-
-    } finally {
-      SecurityContextHolder.clearContext();
-    }
+    } 
 
   }
 

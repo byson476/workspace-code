@@ -33,7 +33,7 @@ import lombok.extern.log4j.Log4j2;
 @Log4j2
 @RequiredArgsConstructor
 @EnableWebSecurity
-@EnableMethodSecurity
+@EnableMethodSecurity(prePostEnabled = true)
 public class CustomSecurityConfig {
   @Autowired
   private CustomUserDetailsService userDetailsService;

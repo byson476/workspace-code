@@ -106,7 +106,7 @@ public class UserRestController {
 	@SecurityRequirement(name = "BearerAuth")
 	
 	@GetMapping("/{userId}")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.username")
+	@PreAuthorize("hasAnyRole('USER') and #userId == authentication.name")
 	public ResponseEntity<Response> user_view(
 			@PathVariable("userId") String userId,Authentication authentication)
 			throws Exception {
@@ -127,7 +127,7 @@ public class UserRestController {
 
 	@Operation(summary = "회원수정")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.username")
+	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.name")
 	@PutMapping("/{userId}")
 	public ResponseEntity<Response> user_modify_action(@PathVariable("userId") String userId,
 			@RequestBody UserDto userDto)
@@ -147,7 +147,7 @@ public class UserRestController {
 
 	@Operation(summary = "회원탈퇴")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.username")
+	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.name")
 	@DeleteMapping("/{userId}")
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId)
 			throws Exception {

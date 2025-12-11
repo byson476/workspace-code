@@ -5,9 +5,6 @@ import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.itwill.user.dto.UserDto;
-import com.itwill.user.entity.User;
-import com.itwill.user.repository.UserRepository;
 
 @Configuration
 public class ApplicationConfig {
