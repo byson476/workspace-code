@@ -2,6 +2,8 @@ package com.itwill.security.user.service;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -41,7 +43,8 @@ public class CustomUserDetailsService implements UserDetailsService {
         Collection<? extends GrantedAuthority> authorities =
                 userEntity.getAuthorities().stream()
                         .map(auth -> new SimpleGrantedAuthority(auth.getAuthority()))
-                        .toList();
+                        .collect(Collectors.toSet());
+                        
 
         return new UserDetailsImpl(
                 userEntity.getUserId(),

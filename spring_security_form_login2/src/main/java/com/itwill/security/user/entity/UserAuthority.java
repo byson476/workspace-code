@@ -28,7 +28,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 @Table(name = "user_authority")
-public class UserAuthority implements GrantedAuthority {
+public class UserAuthority /*implements GrantedAuthority*/ {
 	@SequenceGenerator(name = "user_authority_no_seq", sequenceName = "user_authority_no_seq", initialValue = 1, allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "user_authority_no_seq")
 
@@ -43,7 +43,7 @@ public class UserAuthority implements GrantedAuthority {
 	@JoinColumn(name = "userid", referencedColumnName = "userid")
 	private User user;
 
-	@Override
+	//@Override
 	public String getAuthority() {
 		return authority;
 	}
