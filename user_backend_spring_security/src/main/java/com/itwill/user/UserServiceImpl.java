@@ -34,6 +34,7 @@ public class UserServiceImpl implements UserService {
 	private UserRepository userRepository;
 	@Autowired
 	public PasswordEncoder passwordEncoder;
+	/********************************************* */
 	@Autowired
 	private ModelMapper modelMapper;
 
@@ -67,6 +68,7 @@ public class UserServiceImpl implements UserService {
     	
 
 	}
+	/*************************************************** */
 	/*
 	 * 카카오API서버로부터 사용자이메일받아오기
 	 */

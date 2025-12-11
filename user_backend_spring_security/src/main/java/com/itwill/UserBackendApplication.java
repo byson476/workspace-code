@@ -54,6 +54,7 @@ public class UserBackendApplication implements CommandLineRunner {
 				.email("guard4@gmail.com")
 				.password(passwordEncoder.encode("4444")).social(false)
 				.build();
+		user4.addRole(UserRole.USER);
 		user4.addRole(UserRole.ADMIN);
 		
 		userRepository.save(user1);
