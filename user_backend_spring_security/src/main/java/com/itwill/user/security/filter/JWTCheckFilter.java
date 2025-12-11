@@ -103,21 +103,21 @@ public class JWTCheckFilter extends OncePerRequestFilter {
 
     } catch (Exception e) {
 
-      log.error("JWT Check Error..............");
-      log.error("예외객체타입  :" + e.getClass().getSimpleName());
-      log.error("예외객체메세지:" + e.getMessage());
+        log.error("JWT Check Error..............");
+        log.error("예외객체타입  :" + e.getClass().getSimpleName());
+        log.error("예외객체메세지:" + e.getMessage());
 
-      Response response2 = new Response();
-      response2.setStatus(ResponseStatusCode.ERROR_ACCESS_TOKEN);
-      response2.setMessage(ResponseMessage.ERROR_ACCESS_TOKEN);
+        Response response2 = new Response();
+        response2.setStatus(ResponseStatusCode.ERROR_ACCESS_TOKEN);
+        response2.setMessage(ResponseMessage.ERROR_ACCESS_TOKEN);
 
-      Gson gson = new Gson();
-      String jsonStr = gson.toJson(response2);
+        Gson gson = new Gson();
+        String jsonStr = gson.toJson(response2);
 
-      response.setContentType("application/json");
-      PrintWriter printWriter = response.getWriter();
-      printWriter.println(jsonStr);
-      printWriter.close();
+        response.setContentType("application/json");
+        PrintWriter printWriter = response.getWriter();
+        printWriter.println(jsonStr);
+        printWriter.close();
     } 
 
   }

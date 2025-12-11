@@ -39,7 +39,7 @@ layout
 
 div#header {
 	background-color: #F3F2ED;
-	background: #fff url('../image/nav_bg01.png');
+	background: #fff url('/image/nav_bg01.png');
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: 100%
