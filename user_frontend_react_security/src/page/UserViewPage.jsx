@@ -4,7 +4,8 @@ import * as userApi from "../api/userApi";
 import * as ResponseStatusCode from "../api/ResponseStatusCode";
 import * as ResponseMessage from "../api/ResponseMessage";
 import { UserContext } from "../App";
-import { removeCookie } from "../util/cookieUtil";
+import { removeCookie,getCookie } from "../util/cookieUtil";
+import { refreshJWT } from "../util/jwtUtil";
 export const UserViewPage = () => {
   const { loginStatus, setLoginStatus } = useContext(UserContext);
 
@@ -37,7 +38,18 @@ export const UserViewPage = () => {
             isLogin: false,
             loginUser: {}
           });
-          removeCookie("member");
+          //removeCookie("member");
+          const memberCookieValue = JSON.parse(getCookie("member"));
+          console.log(memberCookieValue);
+          console.log(memberCookieValue.accessToken);
+          console.log(memberCookieValue.refreshToken);
+
+          const result = await refreshJWT( memberCookieValue.accessToken, memberCookieValue.refreshToken )
+          console.log("refreshJWT RESULT", result)
+          memberCookieValue.accessToken = result.accessToken
+          memberCookieValue.refreshToken = result.refreshToken
+          setCookie("member", JSON.stringify(memberCookieValue), 1)
+           alert(responseJsonObject.message);
           window.location.href = "/";
           break;
       }
