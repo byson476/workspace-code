@@ -13,7 +13,7 @@ import io.swagger.v3.oas.annotations.Operation;
 @Controller
 public class MemberController {
 
-   @GetMapping("/")
+   @GetMapping(value={"/","/login"})
    public String index(){
         return "member/login";
     }
