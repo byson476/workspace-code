@@ -30,6 +30,10 @@ public class SecurityConfiguration {
 
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
+		
+		httpSecurity.formLogin((formLogin)-> formLogin.disable());
+
+
 		httpSecurity.httpBasic((httpBasicConfig) -> {
 			// REST API는 UI를 사용하지 않으므로 기본설정을 비활성화
 			httpBasicConfig.disable();
