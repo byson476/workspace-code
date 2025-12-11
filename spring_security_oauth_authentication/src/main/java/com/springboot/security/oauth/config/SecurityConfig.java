@@ -63,7 +63,7 @@ public class SecurityConfig {
             "/bootstrap@5.1.3/**",
 
             // 로그인/회원가입/비번 찾기 등
-            "/login", "/login/**",
+            "/login", "/login/**","/login**",
             "/join", "/joinOk",
             "/findPassword", "/findPasswordEmailSend",
 

@@ -18,7 +18,7 @@ public class MemberController {
         return "member/login";
     }
     //@GetMapping("/login")
-    @RequestMapping(value = {"/login"}, method = {RequestMethod.GET, RequestMethod.POST})
+    @RequestMapping(value = {"/login"},params = "error",method = {RequestMethod.GET, RequestMethod.POST})
     public String loginForm(){
         return "member/login";
     }
