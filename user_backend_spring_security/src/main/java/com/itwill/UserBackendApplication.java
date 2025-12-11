@@ -54,6 +54,7 @@ public class UserBackendApplication implements CommandLineRunner {
 				.password(passwordEncoder.encode("4444")).social(false)
 				.build();
 		user4.addRole(UserRole.ADMIN);
+		
 		userRepository.save(user1);
 		userRepository.save(user2);
 		userRepository.save(user3);

@@ -37,16 +37,8 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     if ("OPTIONS".equalsIgnoreCase(method)) {
       return true;
     }
-    // 2) Swagger & API Docs (굳이 JWT 필요 없음)
-    if (path.startsWith("/swagger") ||
-        path.startsWith("/v3/api-docs") ||
-        path.startsWith("/swagger-ui") ||
-        path.startsWith("/api-docs") || path.startsWith("/error")) {
-      return true;
-    }
-
     // 3) 로그인 페이지 + 로그인 처리 URL (formLogin)
-    if (path.startsWith("/user/login")) {
+    if (path.startsWith("/user/login")||path.startsWith("/error")) {
       return true;
     }
 
@@ -71,7 +63,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     log.info("1.------------------------JWTCheckFilter.......................");
     String authHeaderStr = request.getHeader("Authorization");
     log.info("2.------------------------JWTCheckFilter.......................");
-    try {
+   // try {
       String accessToken = "";
       if (StringUtils.hasText(authHeaderStr) && authHeaderStr.startsWith("Bearer")) {
         accessToken = authHeaderStr.substring(7);
@@ -99,7 +91,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
       SecurityContextHolder.getContext().setAuthentication(authenticationToken);
 
       filterChain.doFilter(request, response);
-
+/*
     } catch (Exception e) {
 
       log.error("JWT Check Error..............");
@@ -121,6 +113,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     } finally {
       SecurityContextHolder.clearContext();
     }
+      */
 
   }
 
