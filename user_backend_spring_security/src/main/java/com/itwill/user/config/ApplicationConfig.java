@@ -1,0 +1,29 @@
+package com.itwill.user.config;
+
+import org.modelmapper.ModelMapper;
+import org.modelmapper.convention.MatchingStrategies;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import com.itwill.user.dto.UserDto;
+import com.itwill.user.entity.User;
+import com.itwill.user.repository.UserRepository;
+
+@Configuration
+public class ApplicationConfig {
+	
+
+	@Bean
+	public ModelMapper getMapper() {
+		ModelMapper modelMapper = new ModelMapper();
+		modelMapper.getConfiguration()
+				.setFieldMatchingEnabled(true)
+				.setFieldAccessLevel(org.modelmapper.config.Configuration.AccessLevel.PRIVATE)
+				.setMatchingStrategy(MatchingStrategies.LOOSE);
+
+		return modelMapper;
+	}
+
+	
+
+}

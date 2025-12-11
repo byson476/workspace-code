@@ -1,0 +1,111 @@
+package com.itwill.user.config;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+
+import com.itwill.user.security.CustomUserDetailsService;
+import com.itwill.user.security.filter.JWTCheckFilter;
+import com.itwill.user.security.handler.APILoginFailHandler;
+import com.itwill.user.security.handler.APILoginSuccessHandler;
+import com.itwill.user.security.handler.CustomAccessDeniedHandler;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+
+@Configuration
+@Log4j2
+@RequiredArgsConstructor
+@EnableWebSecurity
+@EnableMethodSecurity
+public class CustomSecurityConfig {
+  @Autowired
+  private CustomUserDetailsService userDetailsService;
+
+  @Bean
+  public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+  }
+
+  @Bean
+  public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+    log.info("---------------------security config---------------------------");
+    http.httpBasic((httpBasic) -> {
+      httpBasic.disable();
+    });
+    http.sessionManagement(sessionConfig -> sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+    http.csrf(csrf -> csrf.disable());
+    
+    http.authorizeHttpRequests((authorize) -> {
+          authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                    .requestMatchers("/user/login","/user/context","/api/member/**","/error").permitAll()
+                    // 회원가입 POST 허용
+                    .requestMatchers(HttpMethod.POST, "/user").permitAll()
+                    .anyRequest().authenticated();
+    });
+    http.formLogin(config -> {
+      config.loginProcessingUrl("/user/login");
+      config.successHandler(new APILoginSuccessHandler());
+      config.failureHandler(new APILoginFailHandler());
+      config.usernameParameter("userId");
+      config.passwordParameter("password");
+      config.permitAll();
+    });
+
+     http.addFilterBefore(new JWTCheckFilter(),
+     UsernamePasswordAuthenticationFilter.class); // JWT체크
+
+    http.exceptionHandling(config -> {
+      config.accessDeniedHandler(new CustomAccessDeniedHandler());
+    });
+    http.userDetailsService(userDetailsService);
+     http.cors(cors -> cors.configurationSource(request -> {
+      CorsConfiguration config = new CorsConfiguration();
+      config.setAllowedOrigins(List.of("*"));
+      config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+      config.setAllowedHeaders(List.of("*"));
+      config.setAllowCredentials(true);
+      return config;
+    }));
+    return http.build();
+  }
+
+  @Bean
+  public AuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {
+    DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+    provider.setUserDetailsService(userDetailsService);
+    provider.setPasswordEncoder(passwordEncoder);
+    provider.setHideUserNotFoundExceptions(false); // UsernameNotFoundException 노출
+    return provider;
+  }
+
+  /**
+   * Swagger 페이지 접근에 대한 예외 처리
+   */
+  @Bean
+  public WebSecurityCustomizer webSecurityCustomizer() {
+    return (webSecurity) -> {
+      webSecurity.ignoring().requestMatchers("/swagger-ui/**",
+          "/v3/api-docs/**",
+          "/swagger-ui.html");
+      webSecurity.ignoring().requestMatchers(PathRequest.toStaticResources().atCommonLocations());
+    };
+  }
+}
