@@ -19,6 +19,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.itwill.user.security.CustomUserDetailsService;
 import com.itwill.user.security.filter.JWTCheckFilter;
@@ -52,13 +54,13 @@ public class CustomSecurityConfig {
     });
     http.sessionManagement(sessionConfig -> sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
     http.csrf(csrf -> csrf.disable());
-    
+
     http.authorizeHttpRequests((authorize) -> {
-          authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                    .requestMatchers("/user/login","/user/context","/api/member/**","/error").permitAll()
-                    // 회원가입 POST 허용
-                    .requestMatchers(HttpMethod.POST, "/user").permitAll()
-                    .anyRequest().authenticated();
+      authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+          .requestMatchers("/user/login", "/user/context", "/api/member/**", "/error").permitAll()
+          // 회원가입 POST 허용
+          .requestMatchers(HttpMethod.POST, "/user").permitAll()
+          .anyRequest().authenticated();
     });
     http.formLogin(config -> {
       config.loginProcessingUrl("/user/login");
@@ -69,30 +71,49 @@ public class CustomSecurityConfig {
       config.permitAll();
     });
 
-     http.addFilterBefore(new JWTCheckFilter(),
-     UsernamePasswordAuthenticationFilter.class); // JWT체크
+    http.addFilterBefore(new JWTCheckFilter(),
+        UsernamePasswordAuthenticationFilter.class); // JWT체크
 
     http.exceptionHandling(config -> {
       config.accessDeniedHandler(new CustomAccessDeniedHandler());
     });
     http.userDetailsService(userDetailsService);
-     http.cors(cors -> cors.configurationSource(request -> {
-      CorsConfiguration config = new CorsConfiguration();
-      config.setAllowedOrigins(List.of("*"));
-      config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-      config.setAllowedHeaders(List.of("*"));
-      config.setAllowCredentials(true);
-      return config;
-    }));
+    http.cors(cors -> cors.configurationSource(corsConfigurationSource()));
     return http.build();
   }
-  
+
+  @Bean
+  public CorsConfigurationSource corsConfigurationSource() {
+    CorsConfiguration configuration = new CorsConfiguration();
+
+    // 🔴 '*' + allowCredentials(true) 는 안 됨!
+    // configuration.setAllowedOrigins(List.of("*"));
+
+    // ✅ 크리덴셜 쓸 거면 Origin을 구체적으로
+    configuration.setAllowedOrigins(List.of("http://localhost:3000"));
+    // 또는 패턴으로 하고 싶으면 (Spring 6 이상)
+    // configuration.setAllowedOriginPatterns(List.of("http://localhost:3000"));
+
+    configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+    configuration.setAllowedHeaders(List.of("*"));
+    configuration.setExposedHeaders(List.of("Authorization"));
+    configuration.setAllowCredentials(true); // credentials: 'include' 쓸 거면 true
+
+    // 🔹 여기서 UrlBasedCorsConfigurationSource 사용
+    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+    // 모든 경로에 대해 위 설정 적용
+    source.registerCorsConfiguration("/**", configuration);
+
+    return source;
+  }
+
   @Bean
   public AuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {
     DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
     provider.setUserDetailsService(userDetailsService);
     provider.setPasswordEncoder(passwordEncoder);
     provider.setHideUserNotFoundExceptions(false); // UsernameNotFoundException 노출
+
     return provider;
   }
 
