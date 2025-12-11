@@ -104,11 +104,13 @@ public class UserRestController {
 
 	@Operation(summary = "회원정보보기")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.name")
+	
 	@GetMapping("/{userId}")
+	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.username")
 	public ResponseEntity<Response> user_view(
-			@PathVariable("userId") String userId)
+			@PathVariable("userId") String userId,Authentication authentication)
 			throws Exception {
+		System.err.println(">>>>"+authentication);
 
 		UserDto loginUserDto = userService.findUser(userId);
 
@@ -125,7 +127,7 @@ public class UserRestController {
 
 	@Operation(summary = "회원수정")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.name")
+	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.username")
 	@PutMapping("/{userId}")
 	public ResponseEntity<Response> user_modify_action(@PathVariable("userId") String userId,
 			@RequestBody UserDto userDto)
@@ -145,7 +147,7 @@ public class UserRestController {
 
 	@Operation(summary = "회원탈퇴")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.name")
+	@PreAuthorize("hasAnyRole('ROLE_USER') and #userId == authentication.username")
 	@DeleteMapping("/{userId}")
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId)
 			throws Exception {

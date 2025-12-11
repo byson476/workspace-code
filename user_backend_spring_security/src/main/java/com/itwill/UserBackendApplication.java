@@ -17,6 +17,7 @@ public class UserBackendApplication implements CommandLineRunner {
 	@Autowired
 	PasswordEncoder passwordEncoder;
 
+	
 	public static void main(String[] args) {
 		SpringApplication.run(UserBackendApplication.class, args);
 	}
