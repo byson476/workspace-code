@@ -90,7 +90,7 @@ public class CustomSecurityConfig {
     // configuration.setAllowedOrigins(List.of("*"));
 
     // ✅ 크리덴셜 쓸 거면 Origin을 구체적으로
-    configuration.setAllowedOrigins(List.of("http://localhost:3000"));
+    configuration.setAllowedOrigins(List.of("http://localhost:3000","http://localhost:5173"));
     // 또는 패턴으로 하고 싶으면 (Spring 6 이상)
     // configuration.setAllowedOriginPatterns(List.of("http://localhost:3000"));
 

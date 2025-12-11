@@ -217,13 +217,14 @@ export const UserModifyFormPage = () => {
                       style={{ paddingLeft: "10px" }}
                       align="left"
                     >
-                      <input
+                   {/*    <input
                         type="text"
                         style={{ width: "150px" }}
                         name="email"
                         value={user.email}
                         onChange={onChangeUserModifyForm}
-                      />
+                      /> */}
+                      {user.email}
                     </td>
                   </tr>
                 </tbody>
