@@ -23,7 +23,8 @@ import lombok.extern.log4j.Log4j2;
 public class APILoginSuccessHandler implements AuthenticationSuccessHandler {
 
 	@Override
-	public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
+	public void onAuthenticationSuccess(HttpServletRequest request, 
+		HttpServletResponse response,
 			Authentication authentication) throws IOException, ServletException {
 
 		SecurityUser securityUser = (SecurityUser) authentication.getPrincipal();

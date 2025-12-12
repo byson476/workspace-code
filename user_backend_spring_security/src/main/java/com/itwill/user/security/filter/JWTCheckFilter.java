@@ -82,6 +82,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
       log.info("4.------------------------JWTCheckFilter.......................");
       log.info("JWT claims: " + claims);
 
+      
       String userid = (String) claims.get("userId");
       String password = (String) claims.get("password");
       String name = (String) claims.get("name");
