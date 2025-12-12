@@ -225,6 +225,7 @@ export const UserModifyFormPage = () => {
                         name="email"
                         value={user.email}
                         onChange={onChangeUserModifyForm}
+                        
                       />
                     </td>
                   </tr>
