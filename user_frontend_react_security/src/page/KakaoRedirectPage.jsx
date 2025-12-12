@@ -19,7 +19,9 @@ const KakaoRedirectPage = () => {
         console.log("-------------------")
         console.log(responseJsonObject);
         if (responseJsonObject.status === ResponseStatusCode.LOGIN_SUCCESS) {
+
           setCookie("member", JSON.stringify(responseJsonObject.data), 1);
+          
           setLoginStatus({
             isLogin: true,
             loginUser: responseJsonObject.data
