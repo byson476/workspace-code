@@ -31,6 +31,7 @@ public class SocialController {
     log.info("access Token ");
     log.info(accessToken);
     UserDto userDto = userService.getKakaoMember(accessToken);
+    
     Map<String, Object> claims = userDto.getClaims();
     String jwtAccessToken = JWTUtil.generateToken(claims, 10);
     String jwtRefreshToken = JWTUtil.generateToken(claims, 60 * 24);
