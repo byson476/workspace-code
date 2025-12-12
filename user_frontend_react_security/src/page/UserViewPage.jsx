@@ -53,7 +53,7 @@ export const UserViewPage = () => {
             memberCookie.accessToken = responseJsonObject.accessToken;
             memberCookie.refreshToken = responseJsonObject.refreshToken;
             setCookie("member", JSON.stringify(memberCookie), 1)
-            window.location.href = "/";
+            //window.location.href = "/";
           });
 
           break;

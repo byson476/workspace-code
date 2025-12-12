@@ -3,6 +3,7 @@ import java.util.Map;
 
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.user.util.CustomJWTException;
@@ -17,7 +18,7 @@ import lombok.extern.log4j.Log4j2;
 public class APIRefreshController {
 
   @RequestMapping("/api/member/refresh")
-  public Map<String, Object> refresh(@RequestHeader("Authorization") String authHeader, String refreshToken){
+  public Map<String, Object> refresh(@RequestHeader("Authorization") String authHeader, @RequestParam("refreshToken") String refreshToken){
 
     if(refreshToken == null) {
       throw new CustomJWTException("NULL_REFRASH");
@@ -38,12 +39,12 @@ public class APIRefreshController {
     Map<String, Object> claims = JWTUtil.validateToken(refreshToken);
     log.info("refresh ... claims: " + claims);
     String newAccessToken = JWTUtil.generateToken(claims, 1);
-    String newRefreshToken =  checkTime((Integer)claims.get("exp")) == true? JWTUtil.generateToken(claims, 60*24) : refreshToken;
+    String newRefreshToken =  checkTime((Long)claims.get("exp")) == true? JWTUtil.generateToken(claims, 60*24) : refreshToken;
     return Map.of("accessToken", newAccessToken, "refreshToken", newRefreshToken);
   }
 
   //시간이 1시간 미만으로 남았다면
-  private boolean checkTime(Integer exp) {
+  private boolean checkTime(Long exp) {
 
     //JWT exp를 날짜로 변환
     java.util.Date expDate = new java.util.Date( (long)exp * (1000 ));
