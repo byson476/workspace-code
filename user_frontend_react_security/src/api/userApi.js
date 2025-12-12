@@ -197,7 +197,7 @@ export const userRefreshToken = async () => {
   const { accessToken, refreshToken } = member;
 
   const response = await fetch(
-    `${host}/api/member/refresh?refreshToken=${refreshToken}`,
+    `${BACKEND_SERVER}/api/member/refresh?refreshToken=${refreshToken}`,
     {
       method: "GET",
       headers: {

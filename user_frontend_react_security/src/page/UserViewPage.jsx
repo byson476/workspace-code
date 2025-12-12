@@ -2,12 +2,8 @@ import { useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import * as userApi from "../api/userApi";
 import * as ResponseStatusCode from "../api/ResponseStatusCode";
-import * as ResponseMessage from "../api/ResponseMessage";
 import { UserContext } from "../App";
 import { removeCookie, getCookie, setCookie } from "../util/cookieUtil";
-import { refreshJWT } from "../util/jwtUtil";
-import axios from "axios";
-import { BACKEND_SERVER } from "../api/userApi";
 
 export const UserViewPage = () => {
   const { loginStatus, setLoginStatus } = useContext(UserContext);
@@ -20,8 +16,6 @@ export const UserViewPage = () => {
     name: "",
     email: ""
   })
-
-
 
   useEffect(() => {
     (async () => {
@@ -43,22 +37,29 @@ export const UserViewPage = () => {
             loginUser: {}
           });
           removeCookie("member");
-          //window.location.href = "/";
+          window.location.href = "/";
           break;
         case ResponseStatusCode.ERROR_EXPIRED_TOKEN:
           alert(responseJsonObject.message);
-           console.log(responseJsonObject);
-          let responseJsonObject = userApi.userRefreshToken();
-          console.log("%%%%%%%%%%%%-->"+responseJsonObject);
-          //memberCookie.accessToken = result.data.accessToken
-          //memberCookie.refreshToken = result.data.refreshToken
-          //setCookie("member", JSON.stringify(memberCookie), 1)
-          //alert(responseJsonObject.message);
-          //window.location.href = "/";
+          console.log(responseJsonObject);
+          userApi.userRefreshToken().then((responseJsonObject) => {
+            console.log(responseJsonObject);
+            const memberCookie = JSON.parse(getCookie("member"));
+            console.log("old accessToken : "+memberCookie.accessToken);
+            console.log("old refreshToken: "+memberCookie.refreshToken);
+            console.log("new accessToken : "+responseJsonObject.accessToken);
+            console.log("new refreshToken: "+responseJsonObject.refreshToken);
+           
+            memberCookie.accessToken = responseJsonObject.accessToken;
+            memberCookie.refreshToken = responseJsonObject.refreshToken;
+            setCookie("member", JSON.stringify(memberCookie), 1)
+            window.location.href = "/";
+          });
+
           break;
       }
     })();
-  }, [userId]);
+  }, []);
 
 
 
