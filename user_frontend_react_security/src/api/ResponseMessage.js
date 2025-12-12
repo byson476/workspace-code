@@ -17,7 +17,9 @@ export const CREATE_FAIL_EXISTED_USER = "회원아이디중복";
 export const UNAUTHORIZED_USER = "인증받지않은요청입니다.";
 export const ERROR_ACCESSDENIED = "접근권한이 불충분합니다.";
 export const ERROR_ACCESS_TOKEN = "유효한토큰이 아닙니다.";
+
 export const CUSTOM_JWT_ERROR = "JWT ERROR";
+export const ERROR_EXPIRED_TOKEN = "만료된 토큰입니다";
 
 
 

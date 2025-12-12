@@ -106,10 +106,17 @@ public class JWTCheckFilter extends OncePerRequestFilter {
         log.error("JWT Check Error..............");
         log.error("예외객체타입  :" + e.getClass().getSimpleName());
         log.error("예외객체메세지:" + e.getMessage());
-
+        String message = e.getMessage();
         Response response2 = new Response();
-        response2.setStatus(ResponseStatusCode.ERROR_ACCESS_TOKEN);
-        response2.setMessage(ResponseMessage.ERROR_ACCESS_TOKEN);
+
+        if(message.equals("Expired")){
+          response2.setStatus(ResponseStatusCode.ERROR_EXPIRED_TOKEN);
+          response2.setMessage(ResponseMessage.ERROR_EXPIRED_TOKEN);
+        }else{
+          response2.setStatus(ResponseStatusCode.ERROR_ACCESS_TOKEN);
+          response2.setMessage(ResponseMessage.ERROR_ACCESS_TOKEN);
+        }
+        
 
         Gson gson = new Gson();
         String jsonStr = gson.toJson(response2);

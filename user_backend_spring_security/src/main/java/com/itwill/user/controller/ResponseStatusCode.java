@@ -23,6 +23,7 @@ public class ResponseStatusCode {
 	public static final int ERROR_ACCESSDENIED = 5500;
 	public static final int ERROR_ACCESS_TOKEN = 5600;
 	public static final int CUSTOM_JWT_ERROR = 5700;
+	public static final int ERROR_EXPIRED_TOKEN = 5800;
 
 	public static final int SPRING_SECURITY_NO_SEARCH_ELEMENT = 9000;
 	public static final int SPRING_METHOD_ARGUMENT_NOT_VALID = 9001;

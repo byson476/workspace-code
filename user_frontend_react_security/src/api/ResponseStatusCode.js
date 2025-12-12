@@ -19,7 +19,7 @@ export const UNAUTHORIZED_USER = 5400;
 export const ERROR_ACCESSDENIED = 5500;
 export const ERROR_ACCESS_TOKEN = 5600;
 export const CUSTOM_JWT_ERROR = 5700;
-
+export const ERROR_EXPIRED_TOKEN = 5800;
 
 
 export const SPRING_SECURITY_NO_SEARCH_ELEMENT = 9000;
