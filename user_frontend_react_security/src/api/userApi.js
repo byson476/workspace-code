@@ -2,7 +2,7 @@ import { getCookie, removeCookie } from "../util/cookieUtil";
 import * as ResponseStatusCode from "../api/ResponseStatusCode";
 import * as ResponseMessage from "../api/ResponseMessage";
 export const BACKEND_SERVER = 'http://localhost:8080';
-import { removeCookie, getCookie, setCookie } from "../util/cookieUtil";
+
 export const userWriteAction = async (sendJsonObject) => {
     const response = await fetch(`${BACKEND_SERVER}/user`, {
         method: 'POST',
@@ -204,6 +204,6 @@ export const userRefreshToken = async (accessToken,refreshToken) => {
     //setCookie("member", JSON.stringify(memberCookie), 1)
     //alert(responseJsonObject.message);
     //window.location.href = "/";
-        
+
 }         
 
