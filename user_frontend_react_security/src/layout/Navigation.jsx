@@ -19,7 +19,7 @@ function Navigation() {
         removeCookie("member");
     };
     */
-   const [userLogoutAction,loginStatus]=useCustomLogout();
+   const {userLogoutAction,loginStatus}=useCustomLogout();
 
     return (
         <div id="navigation">

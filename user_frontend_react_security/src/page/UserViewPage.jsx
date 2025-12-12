@@ -4,11 +4,13 @@ import * as userApi from "../api/userApi";
 import * as ResponseStatusCode from "../api/ResponseStatusCode";
 import * as ResponseMessage from "../api/ResponseMessage";
 import { UserContext } from "../App";
-import { removeCookie,getCookie,setCookie } from "../util/cookieUtil";
+import { removeCookie, getCookie, setCookie } from "../util/cookieUtil";
 import { refreshJWT } from "../util/jwtUtil";
+
+
 export const UserViewPage = () => {
   const { loginStatus, setLoginStatus } = useContext(UserContext);
-
+  const useRefreshToken = useRefreshToken();
   const navigate = useNavigate();
   const { userId } = useParams();
   const [user, setUser] = useState({
@@ -38,22 +40,12 @@ export const UserViewPage = () => {
             isLogin: false,
             loginUser: {}
           });
-          //removeCookie("member");
-          
-          const memberCookie = JSON.parse(getCookie("member"));
-          console.log(memberCookie);
-          console.log(memberCookie.accessToken);
-          console.log(memberCookie.refreshToken);
-
-          const result = await refreshJWT( memberCookie.accessToken, memberCookie.refreshToken )
-          console.log("refreshJWT RESULT", result)
-          memberCookie.accessToken = result.accessToken
-          memberCookie.refreshToken = result.refreshToken
-          setCookie("member", JSON.stringify(memberCookie), 1)
-
-          alert(responseJsonObject.message);
+          removeCookie("member");
           window.location.href = "/";
           break;
+        case ResponseStatusCode.ERROR_EXPIRED_TOKEN:
+             alert(responseJsonObject.message);
+          break;   
       }
     })();
   }, [userId]);

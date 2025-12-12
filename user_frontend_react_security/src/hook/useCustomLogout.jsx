@@ -15,7 +15,7 @@ const useCustomLogout = () => {
             loginUser: {}
         });
         removeCookie("member");
-        navigate('/user_main');
+        navigate('/user_main',{replace:true});
 
     };
 
