@@ -73,13 +73,13 @@ export const UserModifyFormPage = () => {
       f.name.focus();
       return;
     }
-    /*
+    
     if (f.email.value === "") {
       alert("이메일 주소를 입력하십시요.");
       f.email.focus();
       return;
     }
-    */
+    
     if (f.password.value !== f.password2.value) {
       alert("비밀번호와 비밀번호 확인은 일치하여야합니다.");
       f.password.focus();
@@ -219,14 +219,13 @@ export const UserModifyFormPage = () => {
                       style={{ paddingLeft: "10px" }}
                       align="left"
                     >
-                   {/*    <input
+                   <input
                         type="text"
                         style={{ width: "150px" }}
                         name="email"
                         value={user.email}
                         onChange={onChangeUserModifyForm}
-                      /> */}
-                      {user.email}
+                      />
                     </td>
                   </tr>
                 </tbody>

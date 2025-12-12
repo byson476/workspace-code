@@ -45,7 +45,7 @@ GET 	/user/social/{email}- GETs the details of the social user with {email}
 GET 	/user 			    - GETs the list of the user
 DELETE 	/user/{id} 			- Delete the user with id 
 */
-//@CrossOrigin(origins = "*")
+
 @RestController
 @RequestMapping("/user")
 public class UserRestController {
