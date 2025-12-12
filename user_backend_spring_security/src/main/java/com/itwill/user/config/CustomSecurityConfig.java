@@ -87,8 +87,7 @@ public class CustomSecurityConfig {
     CorsConfiguration configuration = new CorsConfiguration();
     // 또는 패턴으로 하고 싶으면 (Spring 6 이상)
     // 🔴 '*' + allowCredentials(true) 는 안 됨!
-    configuration.setAllowedOriginPatterns(List.of("http://localhost:3000",
-                                                  "http://localhost:5173"));
+    configuration.setAllowedOriginPatterns(List.of("*"));
     configuration.setAllowCredentials(false); // credentials: 'include' 쓸 거면 true
 
     configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
