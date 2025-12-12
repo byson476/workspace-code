@@ -27,6 +27,7 @@ import com.itwill.user.security.filter.JWTCheckFilter;
 import com.itwill.user.security.handler.APILoginFailHandler;
 import com.itwill.user.security.handler.APILoginSuccessHandler;
 import com.itwill.user.security.handler.CustomAccessDeniedHandler;
+import com.itwill.user.security.handler.CustomAuthenticationEntryPoint;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -76,6 +77,7 @@ public class CustomSecurityConfig {
 
     http.exceptionHandling(config -> {
       config.accessDeniedHandler(new CustomAccessDeniedHandler());
+      //config.authenticationEntryPoint(new CustomAuthenticationEntryPoint());
     });
     http.userDetailsService(userDetailsService);
     http.cors(cors -> cors.configurationSource(corsConfigurationSource()));

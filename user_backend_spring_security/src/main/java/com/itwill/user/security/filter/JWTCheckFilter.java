@@ -41,7 +41,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     if (path.startsWith("/swagger") ||
         path.startsWith("/v3/api-docs") ||
         path.startsWith("/swagger-ui") ||
-        path.startsWith("/api-docs") || 
+        path.startsWith("/api-docs") ||
         path.startsWith("/error")) {
       return true;
     }
@@ -82,7 +82,6 @@ public class JWTCheckFilter extends OncePerRequestFilter {
       log.info("4.------------------------JWTCheckFilter.......................");
       log.info("JWT claims: " + claims);
 
-      
       String userid = (String) claims.get("userId");
       String password = (String) claims.get("password");
       String name = (String) claims.get("name");
@@ -99,34 +98,33 @@ public class JWTCheckFilter extends OncePerRequestFilter {
       UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(securityUser,
           password, securityUser.getAuthorities());
       SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-
       filterChain.doFilter(request, response);
 
     } catch (Exception e) {
 
-        log.error("JWT Check Error..............");
-        log.error("예외객체타입  :" + e.getClass().getSimpleName());
-        log.error("예외객체메세지:" + e.getMessage());
-        String message = e.getMessage();
-        Response response2 = new Response();
+      log.error("JWT Check Error..............");
+      log.error("예외객체타입  :" + e.getClass().getSimpleName());
+      log.error("예외객체메세지:" + e.getMessage());
+      String message = e.getMessage();
+      Response response2 = new Response();
 
-        if(message.equals("Expired")){
-          response2.setStatus(ResponseStatusCode.ERROR_EXPIRED_TOKEN);
-          response2.setMessage(ResponseMessage.ERROR_EXPIRED_TOKEN);
-        }else{
-          response2.setStatus(ResponseStatusCode.ERROR_ACCESS_TOKEN);
-          response2.setMessage(ResponseMessage.ERROR_ACCESS_TOKEN);
-        }
-        
+      if (message.equals("Expired")) {
+        response2.setStatus(ResponseStatusCode.ERROR_EXPIRED_TOKEN);
+        response2.setMessage(ResponseMessage.ERROR_EXPIRED_TOKEN);
+      } else {
+        response2.setStatus(ResponseStatusCode.ERROR_ACCESS_TOKEN);
+        response2.setMessage(ResponseMessage.ERROR_ACCESS_TOKEN);
+      }
 
-        Gson gson = new Gson();
-        String jsonStr = gson.toJson(response2);
+      Gson gson = new Gson();
+      String jsonStr = gson.toJson(response2);
 
-        response.setContentType("application/json");
-        PrintWriter printWriter = response.getWriter();
-        printWriter.println(jsonStr);
-        printWriter.close();
-    } 
+      response.setContentType("application/json");
+      PrintWriter printWriter = response.getWriter();
+      printWriter.println(jsonStr);
+      printWriter.close();
+
+    }
 
   }
 
