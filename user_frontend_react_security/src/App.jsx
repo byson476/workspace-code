@@ -8,6 +8,7 @@ import { UserMainPage } from "./page/UserMainPage";
 import { UserWriteFormPage } from "./page/UserWriteFormPage";
 import { UserLoginFormPage } from "./page/UserLoginFormPage";
 import { UserViewPage } from "./page/UserViewPage";
+
 import { UserModifyFormPage } from "./page/UserModifyFormPage";
 import { UserNonPage } from "./page/UserNonePage";
 import React, { useEffect, useState } from "react";
@@ -64,6 +65,7 @@ function App() {
                 element={(!loginStatus.isLogin) ? <UserWriteFormPage /> : <UserMainPage />} />
               <Route path="/user_login_form"
                 element={(!loginStatus.isLogin) ? <UserLoginFormPage /> : <UserMainPage />} />
+           
               <Route path="/user_view/:userId"
                 element={(loginStatus.isLogin) ? <UserViewPage /> : <UserMainPage />} />
               <Route path="/user_modify_form/:userId"

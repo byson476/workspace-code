@@ -21,15 +21,13 @@ const KakaoRedirectPage = () => {
         if (responseJsonObject.status === ResponseStatusCode.LOGIN_SUCCESS) {
 
           setCookie("member", JSON.stringify(responseJsonObject.data), 1);
-          
+
           setLoginStatus({
             isLogin: true,
             loginUser: responseJsonObject.data
           });
-
         }
-        const loginUser = responseJsonObject.data;
-
+        const loginUser = responseJsonObject.data
         if (loginUser && !loginUser.social) {
           //소셜 회원이 아니라면
           navigate({ pathname: "/" }, { replace: true })

@@ -79,7 +79,6 @@ export const userView = async (userId) => {
     return responseJsonObject;
 }
 export const userViewEmail = async (email) => {
-
     /******login check[cookie check]******/
     const member = JSON.parse(getCookie("member"));
     if (!member) {
