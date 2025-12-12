@@ -28,8 +28,6 @@ export const UserLoginFormPage = () => {
       [e.target.name]: e.target.value
     });
   }
-
-
   const userLoginAction = async () => {
     const f = loginFormRef.current;
     if (f.userId.value === "") {

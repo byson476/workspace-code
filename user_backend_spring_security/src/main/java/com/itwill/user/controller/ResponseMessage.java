@@ -20,12 +20,11 @@ public class ResponseMessage {
     public static final String UNAUTHORIZED_USER = "인증받지않은요청입니다.";
     public static final String ERROR_ACCESSDENIED = "접근권한이 불충분합니다";
     public static final String ERROR_ACCESS_TOKEN = "유효한토큰이 아닙니다.";
-    public static final String ERROR_EXPIRED_TOKEN = "만료된 토큰입니다";
     public static final String CUSTOM_JWT_ERROR = "JWT ERROR";
+    public static final String ERROR_NOT_FOUND_ACCESS_TOKEN = "로그인 해야 합니다.";
+    public static final String ERROR_EXPIRED_TOKEN = "만료된 토큰입니다";
 
-    /*
-     * spring security error
-     */
+   
     public static final String SPRING_SECURITY_NO_SEARCH_ELEMENT = "NoSuchElementException";
     public static final String SPRING_METHOD_ARGUMENT_NOT_VALID = "MethodArgumentNotValidException";
     public static final String UNKNOWN_EXCEPTION = "고객님 죄송합니다..";

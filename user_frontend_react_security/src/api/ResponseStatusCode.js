@@ -19,12 +19,12 @@ export const UNAUTHORIZED_USER = 5400;
 export const ERROR_ACCESSDENIED = 5500;
 export const ERROR_ACCESS_TOKEN = 5600;
 export const CUSTOM_JWT_ERROR = 5700;
-export const ERROR_EXPIRED_TOKEN = 5800;
+export const ERROR_NOT_FOUND_ACCESS_TOKEN = 5800;
+export const ERROR_EXPIRED_TOKEN = 5900;
 
 
 export const SPRING_SECURITY_NO_SEARCH_ELEMENT = 9000;
 export const SPRING_METHOD_ARGUMENT_NOT_VALID = 9001;
 export const UNKNOWN_EXCEPTION = 9999;
 
-/***************react**************/
-export const ERROR_NOT_FOUND_ACCESS_TOKEN = 5800;
+

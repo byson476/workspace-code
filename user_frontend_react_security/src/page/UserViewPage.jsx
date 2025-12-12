@@ -6,7 +6,8 @@ import * as ResponseMessage from "../api/ResponseMessage";
 import { UserContext } from "../App";
 import { removeCookie, getCookie, setCookie } from "../util/cookieUtil";
 import { refreshJWT } from "../util/jwtUtil";
-
+import axios from "axios";
+import { BACKEND_SERVER } from "../api/userApi";
 
 export const UserViewPage = () => {
   const { loginStatus, setLoginStatus } = useContext(UserContext);
@@ -36,16 +37,25 @@ export const UserViewPage = () => {
         case ResponseStatusCode.ERROR_ACCESS_TOKEN:
         case ResponseStatusCode.ERROR_NOT_FOUND_ACCESS_TOKEN:
           alert(responseJsonObject.message);
+          console.log(responseJsonObject);
           setLoginStatus({
             isLogin: false,
             loginUser: {}
           });
           removeCookie("member");
-          window.location.href = "/";
+          //window.location.href = "/";
           break;
         case ResponseStatusCode.ERROR_EXPIRED_TOKEN:
-             alert(responseJsonObject.message);
-          break;   
+          alert(responseJsonObject.message);
+           console.log(responseJsonObject);
+          let responseJsonObject = userApi.userRefreshToken();
+          console.log("%%%%%%%%%%%%-->"+responseJsonObject);
+          //memberCookie.accessToken = result.data.accessToken
+          //memberCookie.refreshToken = result.data.refreshToken
+          //setCookie("member", JSON.stringify(memberCookie), 1)
+          //alert(responseJsonObject.message);
+          //window.location.href = "/";
+          break;
       }
     })();
   }, [userId]);
