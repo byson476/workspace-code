@@ -10,7 +10,7 @@ import { refreshJWT } from "../util/jwtUtil";
 
 export const UserViewPage = () => {
   const { loginStatus, setLoginStatus } = useContext(UserContext);
-  //const useRefreshToken = useRefreshToken();
+  const useRefreshToken = useRefreshToken();
   const navigate = useNavigate();
   const { userId } = useParams();
   const [user, setUser] = useState({

@@ -2,6 +2,7 @@ import { getCookie, removeCookie } from "../util/cookieUtil";
 import * as ResponseStatusCode from "../api/ResponseStatusCode";
 import * as ResponseMessage from "../api/ResponseMessage";
 export const BACKEND_SERVER = 'http://localhost:8080';
+import { removeCookie, getCookie, setCookie } from "../util/cookieUtil";
 export const userWriteAction = async (sendJsonObject) => {
     const response = await fetch(`${BACKEND_SERVER}/user`, {
         method: 'POST',
@@ -178,3 +179,31 @@ export const userLogoutAction = async () => {
     console.log(">>> userApi.userLogoutAction()-->response:", responseJsonObject);
     return responseJsonObject;
 }
+
+
+export const userRefreshToken = async (accessToken,refreshToken) => {
+    
+  
+
+    //const memberCookie = JSON.parse(getCookie("member"));
+    //console.log(memberCookie);
+    //console.log(memberCookie.accessToken);
+    //console.log(memberCookie.refreshToken);
+    
+    const header = { headers: { Authorization: `Bearer ${accessToken}` } };
+    const result = await axios.get(
+        `${host}/api/member/refresh?refreshToken=${refreshToken}`,
+        header
+   );
+    console.log("----------------------");
+
+    console.log("refreshJWT RESULT", result.data)
+    
+    //memberCookie.accessToken = result.data.accessToken
+    //memberCookie.refreshToken = result.data.refreshToken
+    //setCookie("member", JSON.stringify(memberCookie), 1)
+    //alert(responseJsonObject.message);
+    //window.location.href = "/";
+        
+}         
+
