@@ -90,14 +90,15 @@ public class CustomSecurityConfig {
     // configuration.setAllowedOrigins(List.of("*"));
 
     // ✅ 크리덴셜 쓸 거면 Origin을 구체적으로
-    configuration.setAllowedOrigins(List.of("http://localhost:3000","http://localhost:5173"));
+    //configuration.setAllowedOrigins(List.of("http://localhost:3000","http://localhost:5173"));
+    configuration.setAllowedOrigins(List.of("*"));
     // 또는 패턴으로 하고 싶으면 (Spring 6 이상)
     // configuration.setAllowedOriginPatterns(List.of("http://localhost:3000"));
 
     configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
     configuration.setAllowedHeaders(List.of("*"));
     configuration.setExposedHeaders(List.of("Authorization"));
-    configuration.setAllowCredentials(true); // credentials: 'include' 쓸 거면 true
+    configuration.setAllowCredentials(false); // credentials: 'include' 쓸 거면 true
 
     // 🔹 여기서 UrlBasedCorsConfigurationSource 사용
     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
