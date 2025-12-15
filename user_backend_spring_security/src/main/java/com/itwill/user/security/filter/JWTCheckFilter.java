@@ -98,6 +98,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
       UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(securityUser,
           password, securityUser.getAuthorities());
       SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+      
       filterChain.doFilter(request, response);
 
     } catch (Exception e) {

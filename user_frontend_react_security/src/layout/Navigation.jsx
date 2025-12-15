@@ -5,7 +5,7 @@ import * as userApi from '../api/userApi';
 import { removeCookie } from '../util/cookieUtil';
 import useCustomLogout from '../hook/useCustomLogout';
 function Navigation() {
-    /*
+    
     const { loginStatus, setLoginStatus } = useContext(UserContext);
     console.log(">>> Navigation.jsx update")
     console.log(">>> Navigation loginStatus:", loginStatus);
@@ -18,8 +18,8 @@ function Navigation() {
         });
         removeCookie("member");
     };
-    */
-   const {userLogoutAction,loginStatus}=useCustomLogout();
+    
+   //const {userLogoutAction,loginStatus}=useCustomLogout();
 
     return (
         <div id="navigation">

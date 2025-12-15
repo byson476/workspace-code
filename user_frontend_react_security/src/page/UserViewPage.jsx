@@ -30,6 +30,7 @@ export const UserViewPage = () => {
           break;
         case ResponseStatusCode.ERROR_ACCESS_TOKEN:
         case ResponseStatusCode.ERROR_NOT_FOUND_ACCESS_TOKEN:
+        case ResponseStatusCode.ERROR_EXPIRED_TOKEN:
           alert(responseJsonObject.message);
           console.log(responseJsonObject);
           setLoginStatus({
@@ -39,8 +40,7 @@ export const UserViewPage = () => {
           removeCookie("member");
           window.location.href = "/";
           break;
-        case ResponseStatusCode.ERROR_EXPIRED_TOKEN:
-          alert(responseJsonObject.message);
+          /*
           console.log(responseJsonObject);
           userApi.userRefreshToken().then((responseJsonObject) => {
             console.log(responseJsonObject);
@@ -55,8 +55,8 @@ export const UserViewPage = () => {
             setCookie("member", JSON.stringify(memberCookie), 1)
             //window.location.href = "/";
           });
-
-          break;
+          */
+         
       }
     })();
   }, []);
