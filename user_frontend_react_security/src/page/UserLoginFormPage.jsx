@@ -8,6 +8,7 @@ import { setCookie } from "../util/cookieUtil";
 import KakaoLoginComponent from "../component/KakaoLoginComponent";
 
 export const UserLoginFormPage = () => {
+  /*
   const { loginStatus, setLoginStatus } = useContext(UserContext);
   const loginFormRef = useRef();
   const navigate = useNavigate();
@@ -61,6 +62,7 @@ export const UserLoginFormPage = () => {
         });
         break;
     }
+    */
   }
   return (
     <table border="0" cellPadding="0" cellSpacing="0">
