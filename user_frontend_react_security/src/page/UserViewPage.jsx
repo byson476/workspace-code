@@ -59,7 +59,7 @@ export const UserViewPage = () => {
          
       }
     })();
-  }, []);
+  }, [userId]);
 
 
 

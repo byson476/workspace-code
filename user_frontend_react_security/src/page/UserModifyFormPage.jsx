@@ -35,6 +35,7 @@ export const UserModifyFormPage = () => {
           break;
         case ResponseStatusCode.ERROR_ACCESS_TOKEN:
         case ResponseStatusCode.ERROR_NOT_FOUND_ACCESS_TOKEN:
+        case ResponseStatusCode.ERROR_EXPIRED_TOKEN:
           alert(responseJsonObject.message);
           setLoginStatus({
             isLogin: false,
