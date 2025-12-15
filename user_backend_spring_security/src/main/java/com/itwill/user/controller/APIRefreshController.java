@@ -29,7 +29,9 @@ public class APIRefreshController {
     }
 
     String accessToken = authHeader.substring(7);
-
+    log.info("authHeader: " + authHeader);
+    log.info("accessToken: " + accessToken);
+    log.info("refreshToken: " + refreshToken);
     //Access 토큰이 만료되지 않았다면 
     if(checkExpiredToken(accessToken) == false ) {
       return Map.of("accessToken", accessToken, "refreshToken", refreshToken);
@@ -39,7 +41,8 @@ public class APIRefreshController {
     Map<String, Object> claims = JWTUtil.validateToken(refreshToken);
     log.info("refresh ... claims: " + claims);
     String newAccessToken = JWTUtil.generateToken(claims, 1);
-    String newRefreshToken =  checkTime((Long)claims.get("exp")) == true? JWTUtil.generateToken(claims, 60*24) : refreshToken;
+
+    String newRefreshToken =  checkTime((Long)claims.get("exp")) == true ? JWTUtil.generateToken(claims, 60*24) : refreshToken;
     return Map.of("accessToken", newAccessToken, "refreshToken", newRefreshToken);
   }
 
