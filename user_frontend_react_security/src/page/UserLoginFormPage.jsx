@@ -9,7 +9,6 @@ import KakaoLoginComponent from "../component/KakaoLoginComponent";
 
 export const UserLoginFormPage = () => {
   const { loginStatus, setLoginStatus } = useContext(UserContext);
-
   const loginFormRef = useRef();
   const navigate = useNavigate();
   const [user, setUser] = useState({
