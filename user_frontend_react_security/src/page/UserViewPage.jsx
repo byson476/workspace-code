@@ -40,7 +40,9 @@ export const UserViewPage = () => {
           window.location.href = "/";
           break;
         case ResponseStatusCode.ERROR_EXPIRED_TOKEN:  
+          alert(responseJsonObject.message+" 토큰재발행 쿠키갱신");
           console.log(responseJsonObject);
+
           userApi.userRefreshToken().then((responseJsonObject) => {
             console.log(responseJsonObject);
             const memberCookie = JSON.parse(getCookie("member"));
