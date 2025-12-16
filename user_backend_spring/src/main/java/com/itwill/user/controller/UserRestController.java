@@ -37,7 +37,7 @@ PUT 	/user/{userId} 			- 회원수정
 GET 	/user/{userId} 			- 회원정보보기
 DELETE 	/user/{userId} 			- Delete the user with {userId} 
 */
-@CrossOrigin(origins = "*") 
+
 @RestController
 @RequestMapping("/user")
 public class UserRestController {
