@@ -1,5 +1,8 @@
 
-
+export const metadata = {
+  title: "메인",
+ 
+};
 export default function UserMainPage() {
   return (
     <div>
