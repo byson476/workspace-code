@@ -1,7 +1,4 @@
 import Navigation from "@/components/navigation";
-import Link from "next/link";
-
-
 export const metadata = {
   title: {
     template:" %s | 회원관리",
@@ -15,10 +12,10 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body >
         -------------------/ layout start---------------------<br/>
-        <h4>회원관리헤더</h4><hr/>
+        
         <Navigation/>
         {children}
-        <h4>회원관리푸터</h4><hr/>
+       
         -------------------/ layout end  ---------------------<br/>
 
       </body>
