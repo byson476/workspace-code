@@ -1,3 +1,4 @@
+import Navigation from "@/components/navigation";
 import Link from "next/link";
 
 
@@ -14,16 +15,12 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body >
         -------------------/ layout start---------------------<br/>
-        <div>
-            <ul style={{style:"none"}}>
-              <li style={{display:'inline'}}><Link href="/user_login_form">로그인 | </Link></li>
-              <li style={{display:'inline'}}><Link href="/">메인 | </Link></li>
-              <li style={{display:'inline'}}><Link href="/user_main">유저 메인 | </Link></li>
-              <li style={{display:'inline'}}><Link href="/user_view/guard">내정보</Link></li>
-            </ul>
-        </div>
+        <h4>회원관리헤더</h4><hr/>
+        <Navigation/>
         {children}
+        <h4>회원관리푸터</h4><hr/>
         -------------------/ layout end  ---------------------<br/>
+
       </body>
     </html>
   );
