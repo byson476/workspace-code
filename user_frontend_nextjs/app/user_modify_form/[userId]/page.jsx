@@ -73,7 +73,8 @@ export default function UserWriteFormPage() {
                         name="password"
                         style={{ width: "150px" }}
                         defaultValue="1111"
-                      />
+                      />  &nbsp;&nbsp;
+                      <font color="red"></font>
                     </td>
                   </tr>
 
@@ -98,6 +99,8 @@ export default function UserWriteFormPage() {
                         style={{ width: "150px" }}
                         defaultValue="1111"
                       />
+                        &nbsp;&nbsp;
+                      <font color="red"></font>
                     </td>
                   </tr>
 
@@ -121,7 +124,8 @@ export default function UserWriteFormPage() {
                         name="name"
                         style={{ width: "150px" }}
                         defaultValue="김경호1"
-                      />
+                      />  &nbsp;&nbsp;
+                      <font color="red"></font>
                     </td>
                   </tr>
 
@@ -145,7 +149,8 @@ export default function UserWriteFormPage() {
                         name="email"
                         style={{ width: "150px" }}
                         defaultValue="guard1@korea.com"
-                      />
+                      />  &nbsp;&nbsp;
+                      <font color="red"></font>
                     </td>
                   </tr>
                 </tbody>

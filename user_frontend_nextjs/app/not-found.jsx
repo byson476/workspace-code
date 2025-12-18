@@ -1,3 +1,7 @@
+export const metadata = {
+  title: "Not Found",
+ 
+};
 export default function NonFoundPage() {
   return (
         <img

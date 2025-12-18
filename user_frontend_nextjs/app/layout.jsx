@@ -4,7 +4,10 @@ import Navigation from "@/components/navigation";
 import "@/styles/styles.css";
 import "@/styles/user.css";
 export const metadata = {
-  title: '사용자 관리',
+  title: {
+    template: '%s | 사용자 관리',
+    default: '사용자 관리',
+  },
   // 다른 메타 정보들 (예: description, openGraph 등)을 추가할 수 있습니다.
   description: '사용자를 관리하는 페이지입니다.',
 };
