@@ -3,10 +3,15 @@ export const metadata = {
   title: "메인",
  
 };
+
 export default function UserMainPage() {
   return (
-    <div>
-      <h1>메인 페이지[/user_main , /]</h1>
-    </div>
-  );
+        <img
+        src="/image/enter.png"
+        alt="메인이미지"
+        width={540}
+        height={350}
+        style={{ margin: "10px" }}
+      />
+    );
 }

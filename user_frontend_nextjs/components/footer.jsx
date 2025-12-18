@@ -1,7 +1,9 @@
 export default function Footer() {
-    return (
-        <>
-            <h4>회원관리푸터</h4><hr/>
-        </>
-    );
+  return (
+    <div id="footer">
+      <p align="center">
+        Copyright (©) By Kimkyoungho.[김경호] All rights reserved.
+      </p>
+    </div>
+  );
 }

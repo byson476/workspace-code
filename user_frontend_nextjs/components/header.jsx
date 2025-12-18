@@ -1,7 +1,13 @@
+import Link from "next/link";
+
 export default function Header() {
-    return (
-        <>
-            <h4>회원관리헤더</h4><hr />
-        </>
-    );
+  return (
+    <div id="header">
+      <h1>
+        <Link href="/user_main">
+          회원관리 NEXT.JS FRONTEND
+        </Link>
+      </h1>
+    </div>
+  );
 }
