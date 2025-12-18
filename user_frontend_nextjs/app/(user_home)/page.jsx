@@ -1,6 +1,6 @@
 import UserMainPage from "../user_main/page";
 export const metadata = {
-  title: "/",
+  title: "메인",
  
 };
 
