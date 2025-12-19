@@ -5,15 +5,15 @@ import { use, useEffect, useState } from "react";
 import * as guestApi from "@/lib/api/guestApiAxios";
 export default function GuestListPage() {
   const router = useRouter();
-  const [guests,setGuests]=useState([]);
+  const [guests, setGuests] = useState([]);
   // 여기에 방명록 리스트를 가져오는 로직을 추가할 수 있습니다.
   useEffect(() => {
-    
-    (async() => {  
+
+    (async () => {
       const responseJsonObject = await guestApi.guestList();
       console.log(responseJsonObject);
-      setGuests([responseJsonObject.data]);
-      
+      setGuests(responseJsonObject.data);
+
     })();
   }, []);
   return (
@@ -62,27 +62,30 @@ export default function GuestListPage() {
                         날짜
                       </td>
                     </tr>
+                    {guests.map((guest) => {
+                      return (
+                        <tr className="guest_item" key={guest.guestNo}>
+                          <td width={50} align="center" style={{ backgroundColor: "#ffffff" }} height={20}>
+                            {guest.guestNo}
+                          </td>
+                          <td width={300} style={{ backgroundColor: "#ffffff", paddingLeft: 10 }}>
 
-                    <tr className="guest_item">
-                      <td width={50} align="center" style={{ backgroundColor: "#ffffff" }} height={20}>
-                        1
-                      </td>
-                      <td width={300} style={{ backgroundColor: "#ffffff", paddingLeft: 10 }}>
+                            <Link href={`/guest_view/${guest.guestNo}`}>
+                               {guest.guestTitle}
+                            </Link >
 
-                        <Link href="/guest_view/1">
-                          방명록제목1
-                        </Link >
-
-                      </td>
-                      <td width={120} align="center" style={{ backgroundColor: "#ffffff" }}>
-                        김경호1
-                      </td>
-                      <td width={120} align="center" style={{ backgroundColor: "#ffffff" }}>
-                        025-11-28
-                      </td>
-                    </tr>
-
-
+                          </td>
+                          <td width={120} align="center" style={{ backgroundColor: "#ffffff" }}>
+                            {guest.guestName}
+                          </td>
+                          <td width={120} align="center" style={{ backgroundColor: "#ffffff" }}>
+                             {guest.guestDate.substring(0,10)}
+                          </td>
+                        </tr>
+                      )
+                    }
+                    )
+                    }
                   </tbody>
                 </table>
               </form>
@@ -91,8 +94,8 @@ export default function GuestListPage() {
                 <tbody>
                   <tr>
                     <td align="right">
-                      <input id="btn_guest_write_form" type="button" value="방명록 쓰기" 
-                      onClick={() => router.push('/guest_write_form')} />
+                      <input id="btn_guest_write_form" type="button" value="방명록 쓰기"
+                        onClick={() => router.push('/guest_write_form')} />
                     </td>
                   </tr>
                 </tbody>
