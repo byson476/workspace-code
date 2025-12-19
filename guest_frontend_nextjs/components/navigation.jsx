@@ -13,7 +13,7 @@ export default function Navigation() {
         <ul>
           <li><a href="/guest_main">방명록홈</a></li>
           <li><a href="/guest_list">방명록리스트</a></li>
-          <li><a href="guest_write_form">방명록쓰기</a></li>
+          <li><a href="/guest_write_form">방명록쓰기</a></li>
         </ul>
       </div>
     </div>

@@ -56,7 +56,7 @@ export default function GuestListPage() {
                       <td width={300} style={{ backgroundColor: "#ffffff", paddingLeft: 10 }}>
 
                         <Link href="/guest_view/1">
-                        방명록제목1
+                          방명록제목1
                         </Link >
 
                       </td>

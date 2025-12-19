@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+
 import "@/styles/styles.css";
 import "@/styles/guest.css";
 import Footer from "@/components/footer";
