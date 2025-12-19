@@ -246,7 +246,7 @@ export default function GuestWriteFormPage() {
                         id="btn_guest_list_btn"
                         value="방명록목록"
                         onClick={() => {
-                          navigate('/guest_list')
+                          router.push('/guest_list');
                         }}
                       />
                     </td>
