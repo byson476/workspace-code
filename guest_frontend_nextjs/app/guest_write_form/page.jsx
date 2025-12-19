@@ -63,8 +63,9 @@ export default function GuestWriteFormPage() {
     // 방명록 쓰기 로직은 나중에 추가 
     setTimeout(() => {
       alert('방명록이 성공적으로 작성되었습니다.');
-      router.push("/guest_list");
       setSubmitting(false);
+      router.push("/guest_list");
+     
     }, 3000);
 
   };
