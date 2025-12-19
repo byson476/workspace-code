@@ -6,13 +6,14 @@ import * as guestApi from "@/lib/api/guestApiAxios";
 export default function GuestListPage() {
   const router = useRouter();
   const [guests,setGuests]=useState([]);
-
+  // 여기에 방명록 리스트를 가져오는 로직을 추가할 수 있습니다.
   useEffect(() => {
-    // 여기에 방명록 리스트를 가져오는 로직을 추가할 수 있습니다.
+    
     (async() => {  
       const responseJsonObject = await guestApi.guestList();
       console.log(responseJsonObject);
-      setGuests(responseJsonObject.data);
+      setGuests([responseJsonObject.data]);
+      
     })();
   }, []);
   return (
