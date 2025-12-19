@@ -1,7 +1,9 @@
-import Image from "next/image";
+"use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function GuestListPage() {
+  const router = useRouter();
   return (
     <>
       <table border={0} cellPadding={0} cellSpacing={0}>
@@ -77,7 +79,8 @@ export default function GuestListPage() {
                 <tbody>
                   <tr>
                     <td align="right">
-                      <input id="btn_guest_write_form" type="button" value="방명록 쓰기" />
+                      <input id="btn_guest_write_form" type="button" value="방명록 쓰기" 
+                      onClick={() => router.push('/guest_write_form')} />
                     </td>
                   </tr>
                 </tbody>
