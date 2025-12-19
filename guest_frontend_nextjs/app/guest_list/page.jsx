@@ -1,0 +1,92 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export default function GuestListPage() {
+  return (
+    <>
+      <table border={0} cellPadding={0} cellSpacing={0}>
+        <tbody>
+          <tr>
+            <td>
+              <br />
+
+              <table
+                border={0}
+                cellPadding={0}
+                cellSpacing={0}
+                style={{ paddingLeft: 10 }}
+              >
+                <tbody>
+                  <tr>
+                    <td style={{ backgroundColor: "#f4f4f4" }} height={22}>
+                      &nbsp;&nbsp;<b>방명록 관리 - 리스트</b>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <form name="f" method="post">
+                <table
+                  border={0}
+                  cellPadding={0}
+                  cellSpacing={1}
+                  width={590}
+                  style={{ backgroundColor: "#BBBBBB" }}
+                >
+                  <tbody>
+                    <tr>
+                      <td width={50} align="center" style={{ backgroundColor: "#E6ECDE" }} height={22}>
+                        번호
+                      </td>
+                      <td width={300} align="center" style={{ backgroundColor: "#E6ECDE" }}>
+                        제목
+                      </td>
+                      <td width={120} align="center" style={{ backgroundColor: "#E6ECDE" }}>
+                        이름
+                      </td>
+                      <td width={120} align="center" style={{ backgroundColor: "#E6ECDE" }}>
+                        날짜
+                      </td>
+                    </tr>
+
+                    <tr className="guest_item">
+                      <td width={50} align="center" style={{ backgroundColor: "#ffffff" }} height={20}>
+                        1
+                      </td>
+                      <td width={300} style={{ backgroundColor: "#ffffff", paddingLeft: 10 }}>
+
+                        <Link href="/guest_view/1">
+                        방명록제목1
+                        </Link >
+
+                      </td>
+                      <td width={120} align="center" style={{ backgroundColor: "#ffffff" }}>
+                        김경호1
+                      </td>
+                      <td width={120} align="center" style={{ backgroundColor: "#ffffff" }}>
+                        025-11-28
+                      </td>
+                    </tr>
+
+
+                  </tbody>
+                </table>
+              </form>
+
+              <table border={0} cellPadding={0} cellSpacing={1} width={590}>
+                <tbody>
+                  <tr>
+                    <td align="right">
+                      <input id="btn_guest_write_form" type="button" value="방명록 쓰기" />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </>
+  );
+}
