@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
 
 export default function GuestViewPage() {
+  const { guestNo } = useParams();
   const router = useRouter();
+
+  const [loading, setLoading] = useState(true);
 
   const [guest, setGuest] = useState({
     guestNo: 1,
@@ -15,6 +18,16 @@ export default function GuestViewPage() {
     guestDate: "2024-06-01",
     guestContent: "방명록내용1",
   });
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      setTimeout(() => {
+        setLoading(false);
+      }, 3000);
+    })();
+  }, [guestNo]);
+
 
   /******************삭제함수**************/
   const guestRemoveAction = async () => {
@@ -41,7 +54,9 @@ export default function GuestViewPage() {
                 </tr>
               </tbody>
             </table>
-
+            {loading ? <p style={{ padding: "10px" }}>loading...</p> : null}
+            {!loading ? 
+              <>
             <form name="f" method="post">
               <input type="hidden" name="guest_no" value="3" />
               <table border="0" cellPadding="0" cellSpacing="1" width="590" bgcolor="BBBBBB">
@@ -142,6 +157,7 @@ export default function GuestViewPage() {
                 </tr>
               </tbody>
             </table>
+            </> : null}
           </td>
         </tr>
       </tbody>
