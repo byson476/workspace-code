@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-
+import * as guestApi from "@/lib/api/guestApiAxios";
 export default function GuestViewPage() {
   const { guestNo } = useParams();
   const router = useRouter();
@@ -22,9 +22,9 @@ export default function GuestViewPage() {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      setTimeout(() => {
-        setLoading(false);
-      }, 3000);
+      const responseJsonObject = await guestApi.guestView(guestNo);
+      setGuest(responseJsonObject.data[0]);
+      setLoading(false);
     })();
   }, [guestNo]);
 
