@@ -60,7 +60,6 @@ export default function UserWriteFormPage() {
                       <font color="red"></font>
                     </td>
                   </tr>
-
                   <tr>
                     <td
                       width="100"
