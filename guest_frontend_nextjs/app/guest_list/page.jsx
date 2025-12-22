@@ -17,7 +17,7 @@ export default function GuestListPage() {
         const responseJsonObject = await guestApi.guestList();
         console.log(responseJsonObject);
         setGuests(responseJsonObject.data);
-
+        throw new Error("에러발생!!!");
       }catch(e){
         alert(e.message);
         //alert(e.name);
