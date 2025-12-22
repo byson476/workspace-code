@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import * as guestApi from "@/lib/api/guestApiAxios";
 export default function GuestWriteFormPage() {
   const router = useRouter();
   const [guest, setGuest] = useState({
@@ -61,13 +62,10 @@ export default function GuestWriteFormPage() {
     if (!validateGuestWriteForm()) return;
     setSubmitting(true);
     // 방명록 쓰기 로직은 나중에 추가 
-    setTimeout(() => {
-      alert('방명록이 성공적으로 작성되었습니다.');
-      setSubmitting(false);
-      router.push("/guest_list");
-     
-    }, 3000);
-
+    const responseJsonObject = await guestApi.guestWriteAction(guest);
+    console.log(responseJsonObject);
+    setSubmitting(false);
+    router.push("/guest_list");
   };
   return (
     <>

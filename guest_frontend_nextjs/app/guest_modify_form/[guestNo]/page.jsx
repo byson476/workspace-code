@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import * as guestApi from "@/lib/api/guestApiAxios"
 
 export default function GuestModifyFormPage() {
-
+  const {guestNo}=useParams();
   const router = useRouter();
   const [guest, setGuest] = useState({
     guestNo: 1,
@@ -24,8 +25,11 @@ export default function GuestModifyFormPage() {
     guestContent: ""
   });
   useEffect(() => {
-
-  }, []);
+    (async () => {
+      const responseJsonObject = await guestApi.guestView(guestNo);
+      setGuest(responseJsonObject.data[0]);
+    })();
+  }, [guestNo]);
 
   const onChangeGuestForm = (e) => {
     setGuest({
@@ -62,13 +66,14 @@ export default function GuestModifyFormPage() {
   };
   /**************************수정함수**************************/
   const guestModifyAction = async () => {
-    
+
     if (!validateGuestModifyForm()) {
       return;
     }
     // 수정 로직은 나중에 추가
-   router.push(`/guest_view/1`)
-
+    const responseJsonObject = await guestApi.guestModifyAction(guest);
+    console.log(responseJsonObject);
+    router.push(`/guest_view/${responseJsonObject.data[0].guestNo}`)
   }
   /************************************************************/
   return (
@@ -91,11 +96,12 @@ export default function GuestModifyFormPage() {
                 </tr>
               </tbody>
             </table>
-            <form  name="f" method="post">
+            <form name="f" method="post">
               <input
                 type="hidden"
                 name="guestNo"
                 value={guest.guestNo}
+               
               />
               <table
                 border="0"
@@ -132,6 +138,7 @@ export default function GuestModifyFormPage() {
                         type="text"
                         style={{ width: "150px" }}
                         name="guestName"
+                       
                         value={guest.guestName}
                         onChange={onChangeGuestForm}
                       />
@@ -152,6 +159,7 @@ export default function GuestModifyFormPage() {
                         type="text"
                         style={{ width: "150px" }}
                         name="guestHomepage"
+                       
                         value={guest.guestHomepage}
                         onChange={onChangeGuestForm}
                       />
@@ -173,6 +181,7 @@ export default function GuestModifyFormPage() {
                         style={{ width: "240px" }}
                         name="guestEmail"
                         value={guest.guestEmail}
+                       
                         onChange={onChangeGuestForm}
                       />
                       &nbsp;&nbsp;<font color="red">{message.guestEmail}</font>
@@ -193,6 +202,7 @@ export default function GuestModifyFormPage() {
                         style={{ width: "240px" }}
                         name="guestTitle"
                         value={guest.guestTitle}
+                       
                         onChange={onChangeGuestForm}
                       />
                       &nbsp;&nbsp;<font color="red">{message.guestTitle}</font>
@@ -215,8 +225,9 @@ export default function GuestModifyFormPage() {
                         name="guestContent"
                         value={guest.guestContent}
                         onChange={onChangeGuestForm}
+                        
                       >
-                        우리들세상
+                        
                       </textarea>
                       &nbsp;&nbsp;<font color="red">{message.guestContent}</font>
                     </td>
