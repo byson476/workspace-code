@@ -1,8 +1,8 @@
 export const metadata = {
-  title: "회원가입",
+  title: "회원수정폼",
 };
 
-export default function UserWriteFormPage() {
+export default function UserModifyFormPage() {
   return (
     <table width="0" border="0" cellPadding="0" cellSpacing="0">
       <tbody>
