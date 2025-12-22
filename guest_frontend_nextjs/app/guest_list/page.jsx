@@ -12,9 +12,16 @@ export default function GuestListPage() {
   // 여기에 방명록 리스트를 가져오는 로직을 추가할 수 있습니다.
   useEffect(() => {
     (async () => {
-      const responseJsonObject = await guestApi.guestList();
-      console.log(responseJsonObject);
-      setGuests(responseJsonObject.data);
+
+      try{
+        const responseJsonObject = await guestApi.guestList();
+        console.log(responseJsonObject);
+        setGuests(responseJsonObject.data);
+
+      }catch(e){
+        alert(e.message);
+        //alert(e.name);
+      }
 
     })();
   }, []);
