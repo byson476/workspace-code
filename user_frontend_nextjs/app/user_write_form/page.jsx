@@ -1,3 +1,4 @@
+import { useState } from "react";
 
 
 export const metadata = {
@@ -5,6 +6,15 @@ export const metadata = {
 };
 
 export default function UserWriteFormPage() {
+   const [user, setUser] = useState({
+    userId: "",
+    password: "",
+    password2: "",
+    name: "",
+    email: "",
+  });
+
+
   return (
     <table width="0" border="0" cellPadding="0" cellSpacing="0">
       <tbody>
