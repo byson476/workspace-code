@@ -1,4 +1,5 @@
 "use client"
+import { Router } from "next/router";
 import { useState } from "react";
 
 
@@ -202,9 +203,10 @@ export default function UserWriteFormPage() {
                       type="button"
                       id="btn_user_write_action"
                       value="회원 가입"
+                      onClick={userWriteAction}
                     />
                     &nbsp;
-                    <input type="button" value="로그인폼" />
+                    <input type="button" value="로그인폼" onClick={()=>router.push("/user_login_form")}/>
                   </td>
                 </tr>
               </tbody>
