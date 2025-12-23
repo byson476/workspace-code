@@ -17,7 +17,7 @@ export default function UserWriteFormPage() {
     email: "",
   });
   const [message, setMessage] = useState({
-    common:"",
+    common: "",
     userId: "",
     password: "",
     password2: "",
@@ -71,9 +71,18 @@ export default function UserWriteFormPage() {
   }
   const userWriteAction = async () => {
     if (!validateUserWriteForm()) return;
-
-
-
+    const responseJsonObject =
+      await userApi.userWriteAction(user);
+    console.log(">>> UserWriteFormPage userWriteAction :", responseJsonObject);
+    switch (responseJsonObject.status) {
+      case responseStatusCode.CREATED_USER:
+        router.push('/user_login_form');
+        router.refresh();
+        break;
+      case responseStatusCode.CREATE_FAIL_EXISTED_USER:
+        setMessage({userId:responseMessage.CREATE_FAIL_EXISTED_USER});
+        break;  
+    }
 
   }
 
@@ -237,10 +246,10 @@ export default function UserWriteFormPage() {
                       <font color="red">{message.email}</font>
                     </td>
                   </tr>
-                  
+
                 </tbody>
               </table>
-              
+
             </form>
             <font color="red">{message.common}</font>
             <br />
