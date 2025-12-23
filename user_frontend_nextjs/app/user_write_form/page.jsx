@@ -1,9 +1,7 @@
+"use client"
 import { useState } from "react";
 
 
-export const metadata = {
-  title: "회원가입",
-};
 
 export default function UserWriteFormPage() {
    const [user, setUser] = useState({
@@ -13,6 +11,23 @@ export default function UserWriteFormPage() {
     name: "",
     email: "",
   });
+
+ const handleOnChangeUserWriteForm=(e)=>{
+  const {name,value} = e.target;
+ /*  setUser({
+    ...user,
+    [name]:value
+    }); */
+
+   setUser((prevUser)=>{
+      return {
+        ...prevUser,
+        [name]:value
+      }
+   }); 
+
+ }
+
 
 
   return (
@@ -64,6 +79,7 @@ export default function UserWriteFormPage() {
                         type="text"
                         style={{ width: "150px" }}
                         name="userId"
+                        onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -88,6 +104,7 @@ export default function UserWriteFormPage() {
                         type="password"
                         style={{ width: "150px" }}
                         name="password"
+                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -113,6 +130,7 @@ export default function UserWriteFormPage() {
                         type="password"
                         style={{ width: "150px" }}
                         name="password2"
+                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -138,6 +156,7 @@ export default function UserWriteFormPage() {
                         type="text"
                         style={{ width: "150px" }}
                         name="name"
+                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -163,6 +182,7 @@ export default function UserWriteFormPage() {
                         type="text"
                         style={{ width: "150px" }}
                         name="email"
+                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
