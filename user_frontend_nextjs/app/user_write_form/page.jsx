@@ -49,7 +49,7 @@ export default function UserWriteFormPage() {
     }
 
     if (!user.password2.trim()) {
-      setMessage({ password: "비밀번호확인을 입력하십시요" });
+      setMessage({ password2: "비밀번호확인을 입력하십시요" });
       return false;
     }
     if (!user.name.trim()) {
@@ -152,7 +152,7 @@ export default function UserWriteFormPage() {
                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
-                      <font color="red"></font>
+                      <font color="red">{message.password}</font>
                     </td>
                   </tr>
 
@@ -178,7 +178,7 @@ export default function UserWriteFormPage() {
                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
-                      <font color="red"></font>
+                      <font color="red">{message.password2}</font>
                     </td>
                   </tr>
 
@@ -204,7 +204,7 @@ export default function UserWriteFormPage() {
                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
-                      <font color="red"></font>
+                      <font color="red">{message.name}</font>
                     </td>
                   </tr>
 
@@ -230,7 +230,7 @@ export default function UserWriteFormPage() {
                         onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
-                      <font color="red"></font>
+                      <font color="red">{message.email}</font>
                     </td>
                   </tr>
                 </tbody>
