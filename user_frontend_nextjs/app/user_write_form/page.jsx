@@ -6,7 +6,7 @@ import { useState } from "react";
 
 
 export default function UserWriteFormPage() {
-  const router =useRouter();
+  const router = useRouter();
   const [user, setUser] = useState({
     userId: "",
     password: "",
@@ -21,36 +21,57 @@ export default function UserWriteFormPage() {
     name: "",
     email: "",
   });
- const handleOnChangeUserWriteForm=(e)=>{
-  const {name,value} = e.target;
- /*  setUser({
-    ...user,
-    [name]:value
-    }); */
+  const handleOnChangeUserWriteForm = (e) => {
+    const { name, value } = e.target;
+    /*  setUser({
+       ...user,
+       [name]:value
+       }); */
 
-   setUser((prevUser)=>{
+    setUser((prevUser) => {
       return {
         ...prevUser,
-        [name]:value
+        [name]: value
       }
-   }); 
-
- }
- const validateUserWriteForm=()=>{
-  if(!user.userId.trim()){
-
-    return false;
+    });
+    setMessage({
+      [name]: ""
+    });
   }
-  
-  
-  return true;
- }
- const userWriteAction =async()=>{
-  if(!validateUserWriteForm()) return;
-  
-    
+  const validateUserWriteForm = () => {
+    if (!user.userId.trim()) {
+      setMessage({ userId: "사용자 아이디를 입력하세요" });
+      return false;
+    }
+    if (!user.password.trim()) {
+      setMessage({ password: "비밀번호를 입력하십시요." });
+      return false;
+    }
 
- }
+    if (!user.password2.trim()) {
+      setMessage({ password: "비밀번호확인을 입력하십시요" });
+      return false;
+    }
+    if (!user.name.trim()) {
+      setMessage({ name: "이름을 입력하십시요." });
+      return false;
+    }
+    if (!user.email.trim()) {
+      setMessage({ email: "이메일 주소를 입력하십시요.", });
+      return false;
+    }
+    if (user.password !== user.password2) {
+      setMessage({ common: "비밀번호와 비밀번호 확인은 일치하여야합니다." });
+      return false;
+    }
+    return true;
+  }
+  const userWriteAction = async () => {
+    if (!validateUserWriteForm()) return;
+
+
+
+  }
 
 
   return (
@@ -128,7 +149,7 @@ export default function UserWriteFormPage() {
                         type="password"
                         style={{ width: "150px" }}
                         name="password"
-                         onChange={handleOnChangeUserWriteForm}
+                        onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -154,7 +175,7 @@ export default function UserWriteFormPage() {
                         type="password"
                         style={{ width: "150px" }}
                         name="password2"
-                         onChange={handleOnChangeUserWriteForm}
+                        onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -180,7 +201,7 @@ export default function UserWriteFormPage() {
                         type="text"
                         style={{ width: "150px" }}
                         name="name"
-                         onChange={handleOnChangeUserWriteForm}
+                        onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -206,7 +227,7 @@ export default function UserWriteFormPage() {
                         type="text"
                         style={{ width: "150px" }}
                         name="email"
-                         onChange={handleOnChangeUserWriteForm}
+                        onChange={handleOnChangeUserWriteForm}
                       />
                       &nbsp;&nbsp;
                       <font color="red"></font>
@@ -229,7 +250,7 @@ export default function UserWriteFormPage() {
                       onClick={userWriteAction}
                     />
                     &nbsp;
-                    <input type="button" value="로그인폼" onClick={()=>router.push("/user_login_form")}/>
+                    <input type="button" value="로그인폼" onClick={() => router.push("/user_login_form")} />
                   </td>
                 </tr>
               </tbody>
