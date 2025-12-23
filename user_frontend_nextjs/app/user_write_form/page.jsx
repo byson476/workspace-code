@@ -15,6 +15,7 @@ export default function UserWriteFormPage() {
     email: "",
   });
   const [message, setMessage] = useState({
+    common:"",
     userId: "",
     password: "",
     password2: "",
@@ -233,10 +234,12 @@ export default function UserWriteFormPage() {
                       <font color="red">{message.email}</font>
                     </td>
                   </tr>
+                  
                 </tbody>
               </table>
+              
             </form>
-
+            <font color="red">{message.common}</font>
             <br />
 
             <table border="0" cellPadding="0" cellSpacing="1">
