@@ -1,18 +1,26 @@
 "use client"
-import { Router } from "next/router";
+
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 
 
 export default function UserWriteFormPage() {
-   const [user, setUser] = useState({
+  const router =useRouter();
+  const [user, setUser] = useState({
     userId: "",
     password: "",
     password2: "",
     name: "",
     email: "",
   });
-
+  const [message, setMessage] = useState({
+    userId: "",
+    password: "",
+    password2: "",
+    name: "",
+    email: "",
+  });
  const handleOnChangeUserWriteForm=(e)=>{
   const {name,value} = e.target;
  /*  setUser({
@@ -28,7 +36,21 @@ export default function UserWriteFormPage() {
    }); 
 
  }
+ const validateUserWriteForm=()=>{
+  if(!user.userId.trim()){
 
+    return false;
+  }
+  
+  
+  return true;
+ }
+ const userWriteAction =async()=>{
+  if(!validateUserWriteForm()) return;
+  
+    
+
+ }
 
 
   return (
@@ -81,9 +103,10 @@ export default function UserWriteFormPage() {
                         style={{ width: "150px" }}
                         name="userId"
                         onChange={handleOnChangeUserWriteForm}
+                        value={user.userId}
                       />
                       &nbsp;&nbsp;
-                      <font color="red"></font>
+                      <font color="red">{message.userId}</font>
                     </td>
                   </tr>
                   <tr>
