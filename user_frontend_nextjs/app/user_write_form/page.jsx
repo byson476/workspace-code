@@ -11,7 +11,6 @@ export default function UserWriteFormPage() {
         <tr>
           <td>
             <br />
-
             <table
               style={{ paddingLeft: "10px" }}
               border="0"
